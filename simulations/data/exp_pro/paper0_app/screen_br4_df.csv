@@ -1,0 +1,20 @@
+set,model,method,process,blocks,df,maxeig
+br4,M2 subject trial slope,ML,O,7923,7622,NaN
+br4,M2 subject trial slope,ML,O_Word,7869,7579,0.999999943285108
+br4,M2 subject trial slope,ML,O_Subject,7923,7622,NaN
+br4,B50 M2 + subject-block intercepts (50),ML,O,7923,7054,NaN
+br4,B50 M2 + subject-block intercepts (50),ML,O_block50,7923,7054,NaN
+br4,B50 M2 + subject-block intercepts (50),ML,O_Word,7869,7018,0.999986253375903
+br4,B50 M2 + subject-block intercepts (50),ML,O_Subject,7923,7054,NaN
+br4,B100 M2 + subject-block intercepts (100),ML,O,7923,7348,NaN
+br4,B100 M2 + subject-block intercepts (100),ML,O_block100,7923,7348,NaN
+br4,B100 M2 + subject-block intercepts (100),ML,O_Word,7869,7309,0.999996993775331
+br4,B100 M2 + subject-block intercepts (100),ML,O_Subject,7923,7348,NaN
+br4,B25 M2 + subject-block intercepts (25),ML,O,7923,6475,NaN
+br4,B25 M2 + subject-block intercepts (25),ML,O_block25,7923,6475,NaN
+br4,B25 M2 + subject-block intercepts (25),ML,O_Word,7869,6445,0.9999237125762211
+br4,B25 M2 + subject-block intercepts (25),ML,O_Subject,7923,6475,NaN
+br4,B1 M1 + subject-block intercepts (50),ML,O,7923,7112,NaN
+br4,B1 M1 + subject-block intercepts (50),ML,O_block50,7923,7112,NaN
+br4,B1 M1 + subject-block intercepts (50),ML,O_Word,7869,7072,0.9334271382274868
+br4,B1 M1 + subject-block intercepts (50),ML,O_Subject,7923,7112,NaN

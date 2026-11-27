@@ -1,0 +1,10 @@
+# Numbers for the text, written by scripts/paper0_app_displays.jl from data/exp_pro/paper0_app/app_*.csv
+
+panel a (main, D1 random intercepts, O_Subject): df 1555, CvM p (Ind.) 0.019, max |primary| 0.834 at ordering 6.244, max |secondary 1-50| 0.870, secondary paths exceeding the primary maximum: 3 of 50
+panel b (main, D3 + subject length slope, O_Subject): df 1516, CvM p (Ind.) 0.400, max |primary| 0.593 at ordering 6.207, max |secondary 1-50| 0.827, secondary paths exceeding the primary maximum: 19 of 50
+panel c (main, D3 + subject length slope, O_Word): df 1516, CvM p (Ind.) 0.005, max |primary| 1.073 at ordering 6.332, max |secondary 1-50| 0.904, secondary paths exceeding the primary maximum: 0 of 50
+panel d (inverse, S3 + subject length slope, O_Word): df 1516, CvM p (Ind.) 0.205, max |primary| 0.764 at ordering -1.828, max |secondary 1-50| 0.974, secondary paths exceeding the primary maximum: 5 of 50
+
+largest |p(normalised) - p(old normalisation)| over all cells of O, O_subj, O_word (every scale and rule, KS and CvM): 0.004
+range of d over all fits: 0.9997 to 1.0014
+Box-Cox profile (D3, ML): lambda_hat -1.2; 2(l(-1) - l(0)) = 265.5; 2(l(max) - l(-1)) = 7.7

@@ -1,0 +1,10 @@
+set,model,method,process,blocks,df,maxeig
+lex1,L1 intercepts,ML,O,1659,1558,NaN
+lex1,L1 intercepts,ML,O_Word,1607,1525,0.9970587462234723
+lex1,L1 intercepts,ML,O_Subject,1659,1558,NaN
+lex1,L2 subject trial slope,ML,O,1659,1538,NaN
+lex1,L2 subject trial slope,ML,O_Word,1607,1522,0.9999986634726878
+lex1,L2 subject trial slope,ML,O_Subject,1659,1538,NaN
+lex1,L3 subject trial and length slopes,ML,O,1659,1519,NaN
+lex1,L3 subject trial and length slopes,ML,O_Word,1607,1513,0.9999333080022649
+lex1,L3 subject trial and length slopes,ML,O_Subject,1659,1519,NaN

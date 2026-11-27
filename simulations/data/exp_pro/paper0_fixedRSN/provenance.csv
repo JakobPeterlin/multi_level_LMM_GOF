@@ -1,0 +1,2 @@
+blas,goflmm,host,julia,threads,files,first_date,last_date,max_rss_GiB
+"LBTConfig([ILP64] libopenblas64_.dylib, [LP64] Accelerate, [ILP64] Accelerate)","Vendored from GOFLMM.jl, branch `perf/fused-pipeline` (the row-blocked evaluation of the test,",Cube.mef.uni-lj.si,1.12.7,1,292,2026-11-17T15:29:05.504,2026-11-17T15:45:05.821,2.5969390869140625

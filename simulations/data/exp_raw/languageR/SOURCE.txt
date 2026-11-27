@@ -1,0 +1,29 @@
+languageR 1.6 (R package; R. H. Baayen and E. Shafaei-Bajestan; licence GPL (>= 2); Date/Publication 2025-06-10),
+the data sets of Baayen (2008), Analyzing Linguistic Data: A Practical Introduction to Statistics using R,
+Cambridge University Press.
+
+URL:        https://cran.r-project.org/src/contrib/languageR_1.6.tar.gz
+Downloaded: 2026-11-17T08:22:51Z (curl), into this folder.
+SHA-256:    37e3e283b7d8226a1a7ebb5cb8dde32421c516f2ed4983834950de3c3640f974  languageR_1.6.tar.gz
+MD5:        a9d30570fdc2cc0c0e96ba673b6afc18 (equals the MD5sum of CRAN's src/contrib/PACKAGES entry for languageR 1.6)
+
+Exported CSV files (data only; read by scripts/paper0_app_common.jl, load_app):
+fa43e8aa8d0201ec71554ab9340bf03c0fba3ebf9e3d1bc36c2bfca76444056e  lexdec.csv
+79957e8adfefc2fd2fc53a5dba1176af41e8bc6130a3739d20a80ac1e684f4ac  beginningReaders.csv
+
+Export (R 4.5.1, base R only): the two .rda files were extracted from the tarball into a temporary folder,
+  tar -xzf languageR_1.6.tar.gz -C <tmp> languageR/data/beginningReaders.rda languageR/data/lexdec.rda
+and written with
+  Rscript --vanilla -e 'a <- commandArgs(TRUE); for (nm in c("beginningReaders", "lexdec")) { e <- new.env();
+    load(file.path(a[1], paste0(nm, ".rda")), envir = e); d <- get(nm, envir = e);
+    write.csv(d, file.path(a[2], paste0(nm, ".csv")), row.names = FALSE) }' <tmp>/languageR/data data/exp_raw/languageR
+
+lexdec (1659 x 28): lexical decision latencies (log RT) of 21 subjects for 79 English concrete nouns; source in the
+  package documentation: "Data collected with Jen Hay, University of Canterbury, Christchurch, New Zealand, 2004";
+  analysed with mixed models in Baayen (2008), Section 7.1 (the model sequence lexdec.lmer, lexdec.lmerA, lexdec.lmerB
+  and the trimmed refit lexdec.lmerC are in the package's help page for lexdec).
+beginningReaders (7923 x 13): visual lexical decision latencies of 59 beginning readers (8-year-old Dutch children)
+  for 184 words; reference in the documentation: Perdijk, Schreuder, Verhoeven and Baayen (2006), manuscript, Radboud
+  University Nijmegen (screened, not chosen).
+Licence: the package (code and data) is distributed under GPL (>= 2), which allows redistribution of the data
+  files with this notice.

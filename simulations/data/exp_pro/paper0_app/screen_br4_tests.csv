@@ -1,0 +1,193 @@
+process,weights,KS,CvM,c_sel_KS,c_sel_CvM,KS_norm,CvM_norm,set,model,oscale
+F,indicator,0.205,0.079,NaN,NaN,0.205,0.079,br4,M2 subject trial slope,sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,indicator,0.003,0.001,NaN,NaN,0.003,0.001,br4,M2 subject trial slope,sigma
+F,c=1,0.064,0.157,NaN,NaN,0.064,0.157,br4,M2 subject trial slope,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,c=1,0.001,0.002,NaN,NaN,0.001,0.002,br4,M2 subject trial slope,sigma
+F,c=2,0.053,0.063,NaN,NaN,0.053,0.063,br4,M2 subject trial slope,sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+F,c=10,0.171,0.075,NaN,NaN,0.171,0.075,br4,M2 subject trial slope,sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,c=10,0.003,0.001,NaN,NaN,0.003,0.001,br4,M2 subject trial slope,sigma
+F,c=100,0.221,0.08,NaN,NaN,0.221,0.08,br4,M2 subject trial slope,sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,c=100,0.003,0.001,NaN,NaN,0.003,0.001,br4,M2 subject trial slope,sigma
+F,c=1000,0.209,0.079,NaN,NaN,0.209,0.079,br4,M2 subject trial slope,sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,c=1000,0.003,0.001,NaN,NaN,0.003,0.001,br4,M2 subject trial slope,sigma
+F,adaptive,0.209,0.082,1000.0,1000.0,0.209,0.082,br4,M2 subject trial slope,sigma
+F,minp,0.093,0.1,2.0,2.0,0.093,0.1,br4,M2 subject trial slope,sigma
+O,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,M2 subject trial slope,sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,M2 subject trial slope,sigma
+O_Subject,adaptive,0.003,0.001,1000.0,1000.0,0.003,0.001,br4,M2 subject trial slope,sigma
+O_Subject,minp,0.003,0.002,1.0,2.0,0.003,0.002,br4,M2 subject trial slope,sigma
+F,indicator,0.237,0.093,NaN,NaN,0.237,0.093,br4,B50 M2 + subject-block intercepts (50),sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,indicator,0.137,0.04,NaN,NaN,0.132,0.039,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,indicator,0.194,0.008,NaN,NaN,0.185,0.007,br4,B50 M2 + subject-block intercepts (50),sigma
+F,c=1,0.09,0.22,NaN,NaN,0.09,0.22,br4,B50 M2 + subject-block intercepts (50),sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,c=1,0.003,0.016,NaN,NaN,0.003,0.016,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+F,c=2,0.075,0.06,NaN,NaN,0.075,0.06,br4,B50 M2 + subject-block intercepts (50),sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,c=2,0.028,0.009,NaN,NaN,0.025,0.009,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,c=2,0.008,0.004,NaN,NaN,0.008,0.003,br4,B50 M2 + subject-block intercepts (50),sigma
+F,c=10,0.173,0.085,NaN,NaN,0.173,0.085,br4,B50 M2 + subject-block intercepts (50),sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,c=10,0.185,0.042,NaN,NaN,0.179,0.037,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,c=10,0.125,0.008,NaN,NaN,0.121,0.007,br4,B50 M2 + subject-block intercepts (50),sigma
+F,c=100,0.245,0.094,NaN,NaN,0.245,0.094,br4,B50 M2 + subject-block intercepts (50),sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,c=100,0.145,0.039,NaN,NaN,0.14,0.039,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,c=100,0.173,0.008,NaN,NaN,0.167,0.007,br4,B50 M2 + subject-block intercepts (50),sigma
+F,c=1000,0.226,0.093,NaN,NaN,0.226,0.093,br4,B50 M2 + subject-block intercepts (50),sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,c=1000,0.129,0.04,NaN,NaN,0.123,0.039,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,c=1000,0.177,0.008,NaN,NaN,0.171,0.007,br4,B50 M2 + subject-block intercepts (50),sigma
+F,adaptive,0.226,0.097,1000.0,1000.0,0.226,0.097,br4,B50 M2 + subject-block intercepts (50),sigma
+F,minp,0.131,0.1,2.0,2.0,0.131,0.1,br4,B50 M2 + subject-block intercepts (50),sigma
+O,adaptive,0.001,0.001,1.0,1000.0,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,adaptive,0.13,0.04,1000.0,1000.0,0.124,0.039,br4,B50 M2 + subject-block intercepts (50),sigma
+O_block50,minp,0.006,0.022,1.0,2.0,0.006,0.022,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,adaptive,0.038,0.008,1.0,1000.0,0.037,0.007,br4,B50 M2 + subject-block intercepts (50),sigma
+O_Subject,minp,0.003,0.003,1.0,1.0,0.003,0.003,br4,B50 M2 + subject-block intercepts (50),sigma
+F,indicator,0.188,0.073,NaN,NaN,0.188,0.073,br4,B100 M2 + subject-block intercepts (100),sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,indicator,0.279,0.289,NaN,NaN,0.269,0.28,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,indicator,0.129,0.024,NaN,NaN,0.124,0.021,br4,B100 M2 + subject-block intercepts (100),sigma
+F,c=1,0.073,0.222,NaN,NaN,0.073,0.222,br4,B100 M2 + subject-block intercepts (100),sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,c=1,0.104,0.132,NaN,NaN,0.103,0.132,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,c=1,0.001,0.004,NaN,NaN,0.001,0.004,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,c=1,0.003,0.012,NaN,NaN,0.003,0.012,br4,B100 M2 + subject-block intercepts (100),sigma
+F,c=2,0.055,0.043,NaN,NaN,0.055,0.043,br4,B100 M2 + subject-block intercepts (100),sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,c=2,0.188,0.137,NaN,NaN,0.182,0.132,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,c=2,0.021,0.011,NaN,NaN,0.019,0.011,br4,B100 M2 + subject-block intercepts (100),sigma
+F,c=10,0.178,0.066,NaN,NaN,0.178,0.066,br4,B100 M2 + subject-block intercepts (100),sigma
+O,c=10,0.002,0.001,NaN,NaN,0.002,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,c=10,0.387,0.275,NaN,NaN,0.378,0.272,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,c=10,0.119,0.029,NaN,NaN,0.115,0.025,br4,B100 M2 + subject-block intercepts (100),sigma
+F,c=100,0.238,0.073,NaN,NaN,0.238,0.073,br4,B100 M2 + subject-block intercepts (100),sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,c=100,0.248,0.284,NaN,NaN,0.243,0.28,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,c=100,0.136,0.026,NaN,NaN,0.132,0.022,br4,B100 M2 + subject-block intercepts (100),sigma
+F,c=1000,0.176,0.074,NaN,NaN,0.176,0.074,br4,B100 M2 + subject-block intercepts (100),sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,c=1000,0.272,0.291,NaN,NaN,0.263,0.28,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,c=1000,0.127,0.025,NaN,NaN,0.121,0.021,br4,B100 M2 + subject-block intercepts (100),sigma
+F,adaptive,0.178,0.075,1000.0,1000.0,0.178,0.075,br4,B100 M2 + subject-block intercepts (100),sigma
+F,minp,0.104,0.074,2.0,2.0,0.104,0.074,br4,B100 M2 + subject-block intercepts (100),sigma
+O,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O,minp,0.002,0.001,1.0,1.0,0.002,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,adaptive,0.272,0.291,1000.0,1000.0,0.263,0.28,br4,B100 M2 + subject-block intercepts (100),sigma
+O_block100,minp,0.185,0.213,1.0,1.0,0.183,0.213,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Word,minp,0.001,0.002,1.0,2.0,0.001,0.002,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,adaptive,0.127,0.025,1000.0,1000.0,0.121,0.021,br4,B100 M2 + subject-block intercepts (100),sigma
+O_Subject,minp,0.009,0.025,1.0,2.0,0.009,0.025,br4,B100 M2 + subject-block intercepts (100),sigma
+F,indicator,0.137,0.061,NaN,NaN,0.137,0.061,br4,B25 M2 + subject-block intercepts (25),sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,indicator,0.016,0.062,NaN,NaN,0.016,0.058,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,indicator,0.262,0.023,NaN,NaN,0.257,0.021,br4,B25 M2 + subject-block intercepts (25),sigma
+F,c=1,0.041,0.15,NaN,NaN,0.041,0.15,br4,B25 M2 + subject-block intercepts (25),sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,c=1,0.031,0.052,NaN,NaN,0.03,0.051,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,c=1,0.001,0.005,NaN,NaN,0.001,0.004,br4,B25 M2 + subject-block intercepts (25),sigma
+F,c=2,0.041,0.035,NaN,NaN,0.041,0.035,br4,B25 M2 + subject-block intercepts (25),sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,c=2,0.015,0.027,NaN,NaN,0.015,0.026,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,c=2,0.031,0.008,NaN,NaN,0.029,0.008,br4,B25 M2 + subject-block intercepts (25),sigma
+F,c=10,0.138,0.058,NaN,NaN,0.138,0.058,br4,B25 M2 + subject-block intercepts (25),sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,c=10,0.054,0.048,NaN,NaN,0.05,0.043,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,c=10,0.155,0.023,NaN,NaN,0.152,0.022,br4,B25 M2 + subject-block intercepts (25),sigma
+F,c=100,0.163,0.066,NaN,NaN,0.163,0.066,br4,B25 M2 + subject-block intercepts (25),sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,c=100,0.016,0.062,NaN,NaN,0.012,0.058,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,c=100,0.237,0.023,NaN,NaN,0.231,0.022,br4,B25 M2 + subject-block intercepts (25),sigma
+F,c=1000,0.141,0.061,NaN,NaN,0.141,0.061,br4,B25 M2 + subject-block intercepts (25),sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,c=1000,0.016,0.062,NaN,NaN,0.016,0.059,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,c=1000,0.272,0.023,NaN,NaN,0.262,0.023,br4,B25 M2 + subject-block intercepts (25),sigma
+F,adaptive,0.141,0.066,1000.0,1000.0,0.141,0.066,br4,B25 M2 + subject-block intercepts (25),sigma
+F,minp,0.076,0.063,1.0,2.0,0.076,0.063,br4,B25 M2 + subject-block intercepts (25),sigma
+O,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,adaptive,0.016,0.063,1000.0,1000.0,0.016,0.06,br4,B25 M2 + subject-block intercepts (25),sigma
+O_block25,minp,0.037,0.044,2.0,2.0,0.03,0.043,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,adaptive,0.104,0.023,1.0,1000.0,0.097,0.023,br4,B25 M2 + subject-block intercepts (25),sigma
+O_Subject,minp,0.004,0.01,1.0,1.0,0.004,0.009,br4,B25 M2 + subject-block intercepts (25),sigma
+F,indicator,0.167,0.085,NaN,NaN,0.167,0.085,br4,B1 M1 + subject-block intercepts (50),sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,indicator,0.02,0.002,NaN,NaN,0.019,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,indicator,0.013,0.001,NaN,NaN,0.013,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+F,c=1,0.101,0.202,NaN,NaN,0.101,0.202,br4,B1 M1 + subject-block intercepts (50),sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,c=1,0.001,0.003,NaN,NaN,0.001,0.003,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,c=1,0.001,0.002,NaN,NaN,0.001,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+F,c=2,0.065,0.062,NaN,NaN,0.065,0.062,br4,B1 M1 + subject-block intercepts (50),sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,c=2,0.002,0.001,NaN,NaN,0.002,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,c=2,0.002,0.002,NaN,NaN,0.001,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+F,c=10,0.101,0.076,NaN,NaN,0.101,0.076,br4,B1 M1 + subject-block intercepts (50),sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,c=10,0.01,0.002,NaN,NaN,0.01,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,c=10,0.01,0.002,NaN,NaN,0.01,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+F,c=100,0.147,0.085,NaN,NaN,0.147,0.085,br4,B1 M1 + subject-block intercepts (50),sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,c=100,0.018,0.002,NaN,NaN,0.018,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,c=100,0.012,0.001,NaN,NaN,0.012,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+F,c=1000,0.165,0.085,NaN,NaN,0.165,0.085,br4,B1 M1 + subject-block intercepts (50),sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,c=1000,0.018,0.002,NaN,NaN,0.017,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,c=1000,0.013,0.001,NaN,NaN,0.013,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+F,adaptive,0.165,0.085,1000.0,1000.0,0.165,0.085,br4,B1 M1 + subject-block intercepts (50),sigma
+F,minp,0.117,0.101,2.0,2.0,0.117,0.101,br4,B1 M1 + subject-block intercepts (50),sigma
+O,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,adaptive,0.018,0.002,1.0,1000.0,0.017,0.002,br4,B1 M1 + subject-block intercepts (50),sigma
+O_block50,minp,0.002,0.003,1.0,2.0,0.002,0.003,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,adaptive,0.013,0.001,1000.0,1000.0,0.013,0.001,br4,B1 M1 + subject-block intercepts (50),sigma
+O_Subject,minp,0.003,0.002,1.0,100.0,0.003,0.002,br4,B1 M1 + subject-block intercepts (50),sigma

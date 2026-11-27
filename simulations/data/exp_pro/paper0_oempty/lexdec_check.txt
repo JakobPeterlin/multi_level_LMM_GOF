@@ -1,0 +1,11 @@
+main     D1 random intercepts         F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+main     D2 + subject trial slope     F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+main     D3 + subject length slope    F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+reml     D1 random intercepts         F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+reml     D2 + subject trial slope     F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+reml     D3 + subject length slope    F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+inverse  S1 random intercepts         F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+inverse  S2 + subject trial slope     F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+inverse  S3 + subject length slope    F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+trimmed  D3 + subject length slope    F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv
+word slope D4 + word native-language slope F, O, factor processes: 32 of 32 p-value pairs identical to app_tests.csv

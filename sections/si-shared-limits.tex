@@ -1,0 +1,632 @@
+\section{Oracle, primary and secondary Gaussian limits}
+\label{sec:results}\label{sec:si-asymptotic}
+
+The argument proceeds from the oracle process to the fitted test.
+Theorem~\ref{thm:oracle} establishes the oracle limit;
+Theorem~\ref{thm:estimated} accounts for estimation in the primary
+process; and Theorem~\ref{thm:secondary} gives the matching conditional
+secondary limit. Propositions~\ref{prop:pvalues}
+and~\ref{prop:implemented-pvalues} then transfer these limits to
+statistics and $p$-values, distinguishing whole paths from their fitted-grid
+evaluations, and Proposition~\ref{prop:minp-scales} extends them to the
+minimum-$p$ rule. These results are summarised in
+Section~\ref{M-sec:theory} of the paper.
+Throughout, $\lambda\in(0,\infty]$ is fixed, $\Sigf{\bm v}{t}$ is the
+weight vector of Section~\ref{sec:processes}, and the empirical-process
+lemmas of Section~\ref{app:lemmas} are referred to by number.
+
+\subsection{Oracle processes}
+\label{sec:oracle-results}
+
+Conditionally on the ordering, the oracle process is Gaussian. Its
+finite-dimensional limits therefore follow from covariance convergence;
+the modulus bound controls the remaining variation over thresholds.
+
+\begin{theorem}[Oracle processes]
+\label{thm:oracle}
+Assume \textup{(M1)--(M2)}, \textup{(O2)}, and either \textup{(O3)} or
+\textup{(O3-L)}.  Then $\mathbb G^a$ has a Borel measurable, tight version
+in $\ell^\infty(\R)$ and
+\[
+ W_n^a\wconv\mathbb G^a\quad\text{in }\ell^\infty(\R).
+\]
+If \textup{(O3)} holds, almost all sample paths of $\mathbb G^a$ are
+uniformly $\rho_{0,a}$-continuous.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:orthogonality} makes each finite vector conditionally
+Gaussian with covariance $(K_n^a(t_i,t_j))_{ij}$. By (O2) and
+Lemma~\ref{lem:finite-gaussian-limit}, its unconditional law converges to
+the prescribed Gaussian mixture; those finite laws are consistent.
+
+The contraction in Lemma~\ref{lem:modulus} and the pattern/separability
+conventions of Section~\ref{sec:setting} permit conditional application of
+Lemma~\ref{lem:dyadic-modulus}:
+\begin{equation}
+ \Pr\left\{\sup_{\rho_{n,a}(s,t)\le2^{-k}}|W_n^a(s)-W_n^a(t)|
+ >(96k+160)2^{-k}\mid\bm y_n^a,\Dn\right\}\le60\cdot2^{-k}.
+ \label{eq:conditional-modulus}
+\end{equation}
+For (O3), choose $k$ so that both right-hand tolerances are small and
+$\delta=2^{-k}/\sqrt2$. On $\{\zeta_n^a\le\delta^2\}$,
+$\rho_{0,a}(s,t)<\delta$ implies $\rho_{n,a}(s,t)\le2^{-k}$, hence
+\begin{equation}
+ \Pro\left\{\sup_{\rho_{0,a}(s,t)<\delta}|W_n^a(t)-W_n^a(s)|
+ >(96k+160)2^{-k}\right\}
+ \le\Pr(\zeta_n^a>\delta^2)+60\cdot2^{-k}.
+ \label{eq:AEC}
+\end{equation}
+This is asymptotic uniform equicontinuity. The inclusion in a measurable
+conditional-modulus event justifies the outer-probability bound.
+Lemma~\ref{lem:constructed-functional} gives the tight measurable limit
+and its uniformly $\rho_{0,a}$-continuous version.
+
+Under (O3-L), use $\rho_{\gamma,a}$ instead, adding
+$\Pr(E_{n,\gamma}^c)$ to the bound and replacing $\zeta_n^a$ by
+$\zeta_{n,\gamma}^a$. First choose $\gamma$ small, then $k$ large, then
+$n$ large. A countable sequence $\gamma\downarrow0$ satisfies
+Lemma~\ref{lem:localized-geometries}, which supplies one tight limit
+with the same finite laws.
+\end{proof}
+
+\begin{corollary}[Group counts in the oracle limit]
+\label{cor:FO}
+For $F$, $K_n^F(s,t)=F_n^F(s\wedge t)$ when $\lambda=\infty$.  For every
+$S\subseteq S_\star$, including the full $O$, every $O_l$ and $O_\varnothing$, the
+residual covariance is the same projection $\bm R_n$.  Consequently
+Theorem~\ref{thm:oracle} imposes no lower bound on the number of groups
+$m_{n,l}$ at any level: one or more levels may have finitely many groups,
+provided \textup{(O2)} and \textup{(O3)} or \textup{(O3-L)} hold; this is
+an oracle statement and does not supply consistent estimation of the
+covariance parameters of such a level.
+\end{corollary}
+\begin{proof}[Proof of Corollary~\ref{cor:FO}]
+For $F$ and $\lambda=\infty$, $\bm\Sigma_n^F=\bm I_n$ gives
+$K_n^F(s,t)=n^{-1}\Sigf{\bm y_n^F}{s}^{\mathsf T}\Sigf{\bm y_n^F}{t}
+=F_n^F(s\wedge t)$.  The rest is Lemma~\ref{lem:modulus}: the proof of
+Theorem~\ref{thm:oracle} uses the group structure only through
+$\norm{\bm\Sigma_n^a}_{\mathrm{op}}\le1$.
+\end{proof}
+
+\subsection{Primary processes and parameter estimation}
+\label{sec:estimated-results}
+
+The primary process equals the oracle process plus an explicit
+fixed-effect correction and negligible remainders. For projected
+processes the direct fixed-effect correction vanishes and, for the residual-length scale,
+replacement (E4) holds under (E3) whenever $r_n\to\infty$
+(Section~\ref{sec:estimated}); replacement of the fitted ordering still
+requires control.
+
+\begin{theorem}[Primary processes with estimated parameters]
+\label{thm:estimated}
+Assume \textup{(M1)--(M2)}, \textup{(O2)}, either \textup{(O3)} or
+\textup{(O3-L)}, and \textup{(E1)--(E4)}.  Then
+\begin{equation}
+ \widehat W_n^a(t)=W_n^a(t)-\bm A^a(t)^{\mathsf T}\bm T_n+o_p(1)
+ \quad\text{in }\ell^\infty(\R),
+ \label{eq:primary-expansion}
+\end{equation}
+and
+\[
+ \widehat W_n^a\wconv\widehat{\mathbb G}^{\,a},\qquad
+ \widehat{\mathbb G}^{\,a}(t)=\mathbb G^a(t)-\bm A^a(t)^{\mathsf T}\bm T,
+\]
+where $\widehat{\mathbb G}^{\,a}$ has a Borel measurable tight version in
+$\ell^\infty(\R)$ with the finite-dimensional laws determined by the joint
+limit in \textup{(E2)}.
+\end{theorem}
+
+No joint functional convergence of $(W_n^a,\bm T_n,\bm A_n^a)$ is assumed:
+the joint finite-dimensional limit in (E2) and the tightness of the three
+components suffice.
+
+\begin{proof}
+Put $\bm D_n=\sigma^{-1}\bm N_n\bm\delta_n$. In maximum norms,
+\[
+ \|(\bm A_n^a)^{\mathsf T}\bm D_n-(\bm A^a)^{\mathsf T}\bm T_n\|_\infty
+ \le p\{\|\bm A_n^a-\bm A^a\|_\infty\|\bm D_n\|
+       +\|\bm A^a\|_\infty\|\bm D_n-\bm T_n\|\}=o_p(1),
+\]
+by (E1)--(E2). The exact identity \eqref{eq:feasible-identity} and
+(E3)--(E4) give \eqref{eq:primary-expansion}.
+
+Theorem~\ref{thm:oracle}, tightness of $\bm T_n$ and of $\bm A^a$, and
+uniform convergence of $\bm A_n^a$ give tight marginal processes. Their
+joint finite laws are fixed by (E2). To pass to a joint functional limit,
+use Lemma~\ref{lem:tight-finite-approximation} on each path component and
+take a common refinement of the finite maps. On $\{\|\bm T_n\|\le R\}$,
+the error in approximating $(\bm A^a)^{\mathsf T}\bm T_n$ is at most
+$pR$ times the coefficient-path error. Letting $R$ increase controls the
+remaining tail. The converse part of that lemma and continuous mapping
+therefore give the claimed limit. Its measurable tight version is the
+continuous image of the joint tight limit; the uniform $o_p(1)$
+replacements transfer convergence \citep[Theorem~1.3.4]{vdVW}.
+\end{proof}
+
+\subsection{Secondary processes}
+\label{sec:secondary-results}
+
+The secondary analogue must reproduce the primary correction as well as
+the oracle covariance. Conditional convergence is essential because the
+secondary processes are generated with the observed data held fixed.
+
+\begin{theorem}[Secondary processes]
+\label{thm:secondary}
+Assume \textup{(M1)--(M2)}, \textup{(O2)}, \textup{(O3)}, the joint limit
+in \textup{(E2)}, and \textup{(S0)}, \textup{(S1)}, \textup{(S3)},
+\textup{(S4)}.  Then
+\[
+ \sup_{h\in\BL}
+ \bigl|\Es\{h(\widehat W_n^{a\#})\}
+   -\E{h(\widehat{\mathbb G}^{\,a})\mid\mathcal U}\bigr|
+ \convP0.
+\]
+\end{theorem}
+
+Thus the secondary process converges conditionally to the same tight limit
+as the primary process, in the bounded-Lipschitz formulation of
+conditional weak convergence used by \citet[Sections~1.12 and~2.9]{vdVW}
+and \citet[Chapter~10]{kosorokBook}.  When the limiting kernel and
+correction are deterministic the conditional expectation in the display is
+an ordinary expectation.  If $\bm\beta$ and the covariance parameters are
+known, the re-estimation conditions reduce to
+$\bm T_n^\#=\bm T=\bm0$.  When $\mathcal U$ is nontrivial the theorem
+compares the secondary law to the specified random limit law; conditional
+test-size claims then additionally require compatible conditional or
+stable convergence of the primary process, which ordinary weak convergence
+does not provide.  The next proposition therefore restricts attention to
+deterministic limits.
+
+\begin{proof}
+Write $\rho_0=\rho_{0,a}$ and
+$\bm S_n^\#=\widehat\sigma^{-1}\widehat{\bm N}_n(\widehat{\bm\beta}^{\#}-\widehat{\bm\beta})$.
+The exact identity is
+\begin{equation}
+ \widehat W_n^{a\#}=W_n^{a\#}
+       -(\widehat{\bm A}_n^a)^{\mathsf T}\bm S_n^\#.
+ \label{eq:secondary-identity}
+\end{equation}
+Choose a deterministic finite $\delta$-net for the totally bounded
+$(\R,\rho_0)$ and a nearest-net map $\Pi_\delta$. Put
+$V_{n,\delta}=W_n^{a\#}\circ\Pi_\delta
+ -(\bm A^a\circ\Pi_\delta)^{\mathsf T}\bm T_n^\#$ and
+$\omega_\delta(w)=\sup_{\rho_0(s,t)\le\delta}|w(s)-w(t)|$.
+The bounded-Lipschitz distance $D_n$ in the statement satisfies
+\begin{equation}
+\begin{split}
+D_n\le{}&\Es\min\{2,\|\widehat W_n^{a\#}-V_{n,\delta}\|_\infty\}\\
+ &+d_{\rm BL}\{\mathcal L_\#(V_{n,\delta}),
+       \mathcal L(\widehat{\mathbb G}^{\,a}\circ\Pi_\delta\mid\mathcal U)\}\\
+ &+\E{\min\{2,\omega_\delta(\widehat{\mathbb G}^{\,a})\}\mid\mathcal U}.
+\end{split}
+\label{eq:three-terms}
+\end{equation}
+For the first term, the process norm is bounded by
+\[
+\omega_\delta(W_n^{a\#})+
+ (\|\widehat{\bm A}_n^a-\bm A^a\|_\infty+\omega_\delta(\bm A^a))
+       \|\bm S_n^\#\|
+ +\|\bm A^a\|_\infty\|\bm S_n^\#-\bm T_n^\#\|,
+\]
+using compatible finite-dimensional norms. Quantile covering and Gaussian
+chaining \citep[Corollary~2.2.8]{vdVW} give
+$\Es\omega_\delta(W_n^{a\#})\le\varphi(\sqrt2\delta)$ on
+$\{\widehat\zeta_n^{\,a}\le\delta^2\}$, where
+$\varphi(r)=C\int_0^r\sqrt{\log(1+4/u^2)}\,du\downarrow0$.
+The exceptional probability vanishes by (S4). Conditional tightness in
+(S1), coefficient convergence and uniform continuity in (S4) make the
+other two truncated expectations vanish in the order $n\to\infty$,
+$\delta\downarrow0$: first bound the coefficient and estimator tails,
+then their uniform errors.
+
+For fixed $\delta$, (S3) controls the middle term. The finite-dimensional
+map $(w,\tau)\mapsto w-(\bm A^a\circ\Pi_\delta)^{\mathsf T}\tau$
+is $\mathcal U$-measurable with Lipschitz constant at most
+$1+\|\bm A^a\|_\infty$; localising that finite random constant permits
+its use in the conditional bounded-Lipschitz bound.
+The last term vanishes in probability as $\delta\downarrow0$ by dominated
+convergence and Markov's inequality, because the limit and coefficient
+paths are uniformly $\rho_0$-continuous. Taking $n\to\infty$ at fixed
+$\delta$, then $\delta\downarrow0$, proves $D_n\to_p0$.
+\end{proof}
+
+\subsection{Test statistics and $p$-values}
+\label{sec:pvalues}
+
+\begin{proposition}[Asymptotic validity of the $p$-values]
+\label{prop:pvalues}
+Assume the conditions of Theorems~\ref{thm:estimated}
+and~\ref{thm:secondary} with \textup{(O3)}, and let the limits $F^a$,
+$K^a$ and $\bm A^a$ be deterministic, so that $\mathcal U$ is trivial.
+\begin{enumerate}[label=(\roman*)]
+\item For $T=\Tks$: $\Tks(\widehat W_n^a)\wconv\Tks(\widehat{\mathbb G}^{\,a})$
+and the conditional law of $\Tks(\widehat W_n^{a\#})$ converges in
+probability, in bounded-Lipschitz distance, to the law of
+$\Tks(\widehat{\mathbb G}^{\,a})$.
+\item For $T=\Tcvm$: assume in addition \textup{(O1)} and \textup{(S2)},
+that $F^a$ is continuous, and that \textup{(O3)} holds with
+$\rho_{0,a}^2(s,t)=|F^a(t)-F^a(s)|$.  Then the conclusions of \textup{(i)}
+hold with $\Tcvm(\widehat{\mathbb G}^{\,a})=\{\int(\widehat{\mathbb G}^{\,a})^2\,dF^a\}^{1/2}$
+in place of $\Tks(\widehat{\mathbb G}^{\,a})$.
+\item In either case, if the distribution function $\Phi$ of
+$T(\widehat{\mathbb G}^{\,a})$ is continuous, then
+$p_n^a=1-\Phi\bigl(T(\widehat W_n^a)\bigr)+o_p(1)$ and
+$\Pr(p_n^a\le\alpha)\to\alpha$ for every $\alpha\in(0,1)$.  For the Monte
+Carlo $p$-value \eqref{eq:mc-p-value} with a fixed number $B$ of secondary
+processes, $\Pr(\widehat p_n^a\le\alpha)\to\lfloor\alpha(B+1)\rfloor/(B+1)$.
+\end{enumerate}
+\end{proposition}
+
+The distribution of the supremum of a centered Gaussian process with
+bounded paths is continuous except possibly for an atom at the left
+endpoint of its support \citep{Tsirelson76}; for the Cram\'er--von Mises
+functional the Karhunen--Lo\`eve expansion writes its square
+$\int(\widehat{\mathbb G}^{\,a})^2dF^a$ as a weighted sum of independent
+chi-square variables, whose distribution is continuous unless the limit
+vanishes in $L^2(F^a)$.  Continuity of $\Phi$ is therefore a nondegeneracy
+condition on the limit, which fails when the projection annihilates the
+weight vectors of the ordering (Section~\ref{sec:implemented-statistics}).
+The condition on $\rho_{0,a}$ in (ii) holds, by
+Proposition~\ref{prop:O3-sufficient}(a), whenever $F^a$ is deterministic.
+
+\begin{proof}
+The KS map is 1-Lipschitz, giving (i) by the primary and conditional
+secondary limits. For (ii), write $\Phi_n(w)=\int w^2\,d\widehat F_n^a$
+and $\Phi(w)=\int w^2\,dF^a$. A finite quantile partition of continuous
+$F^a$ into sets of small $\rho_{0,a}$-diameter gives uniform step-function
+approximations to any compact set $K$ of bounded, uniformly
+$\rho_{0,a}$-continuous paths. The integral of each step function changes
+by at most its finite coefficient sum times
+$2\|\widehat F_n^a-F^a\|_\infty$. Thus (S2) gives
+$\sup_{w\in K}|\Phi_n(w)-\Phi(w)|\to_p0$.
+The bound
+$|\Phi_n(w)-\Phi_n(v)|\le\|w-v\|_\infty(\|w\|_\infty+\|v\|_\infty)$
+extends this to small uniform neighbourhoods of $K$. Tightness places both
+primary and conditional secondary paths in those neighbourhoods with
+arbitrarily high probability. Continuous mapping, also conditionally
+\citep[Theorem~1.3.4]{vdVW}, gives convergence of the integrals of squared paths;
+continuity of the square root gives the root-CvM limits.
+
+For (iii), let $\Phi_n^\#$ be the conditional cdf of the secondary statistic and $\Phi$
+the continuous limit cdf. Conditional weak convergence and P\'olya's
+theorem give $\|\Phi_n^\#-\Phi\|_\infty\to_p0$ (apply the subsequence
+criterion to the conditional bounded-Lipschitz distance). Hence
+$p_n^a=1-\Phi_n^\#(T(\widehat W_n^a)-)
+       =1-\Phi(T(\widehat W_n^a))+o_p(1)\wconv U(0,1)$.
+Given the data the Monte Carlo exceedance count is
+$\mathrm{Bin}(B,p_n^a)$. Integrating its bounded continuous tail
+probability against the uniform limit gives
+\[
+\lim_n\Pr(\widehat p_n^a\le\alpha)
+ =\int_0^1\Pr\{\mathrm{Bin}(B,u)\le\lfloor\alpha(B+1)\rfloor-1\}\,du
+ =\frac{\lfloor\alpha(B+1)\rfloor}{B+1}.
+\]
+\end{proof}
+
+\subsection{Statistics on the fitted-value grid}
+\label{sec:implemented-statistics}
+
+The implementation evaluates paths on the fitted-value grid. For
+indicator weights this gives the whole-line supremum and empirical
+integral exactly. For smooth weights, the grid maximum and raw empirical
+integral need separate treatment. Write $u_i=\widehat y_{n,i}^a$,
+$Q_n(t)=n^{-1}\sum_i1\{u_i\le t\}$, and define
+\begin{equation}
+ K_n(w)=\max_{1\le i\le n}|w(u_i)|,\qquad
+ C_n(w)=\frac1n\sum_{i=1}^n w(u_i)^2=\int w^2\,dQ_n.
+ \label{eq:implemented-statistics}
+\end{equation}
+The root statistic of the paper is $C_n(w)^{1/2}$; the process already
+contains the factor $n^{-1/2}$. Taking the square root preserves
+single-scale and minimum-$p$ ranks, including ties. Smoothing changes $w$, not $Q_n$.
+In particular, $Q_n$ is not the smooth cdf $\widehat F_{n,\lambda}^a$.
+
+Lemma~\ref{lem:implemented-indicator} gives the exact tied-grid identity for indicator weights.
+
+Identical fixed-design rows have equal linear predictors, and so have
+identical random-design rows within one group, so ties in the orderings are
+structural and are kept as complete blocks. If marks sum to zero within each cell of a finite
+partition, every weight vector constant on those cells has zero weighted
+sum. This follows by summing within cells first, for both indicator and
+smooth weights. In particular, if the random-design span contains all
+cell indicators and the ordering is constant within cells, projection
+annihilates the entire corresponding process. The nondegenerate,
+continuous-statistic-law premise of the calibration result then fails.
+
+For smooth weights, a grid maximum need not be the whole-line supremum,
+even in the limit. The appropriate target is a specified deterministic
+set $\mathcal T\subseteq\R$. In a comparison semimetric $d$, let $h_n$ be the
+larger of the two directed distances between the grid $\{u_i\}$ and $\mathcal T$.
+Write $\omega_d(w,\delta)=\sup_{d(s,t)\le\delta}|w(s)-w(t)|$.
+
+\begin{lemma}[Sampled supremum]
+\label{lem:sampled-ks}
+Let $n\ge1$, $w\in\ell^\infty(\R)$, $\mathcal T\ne\varnothing$ and $\delta\ge0$.
+If every grid point has a point of $\mathcal T$ within $d$-distance $\delta$ and
+every point of $\mathcal T$ has a grid point within that distance, then
+\[
+ \left|K_n(w)-\sup_{t\in\mathcal T}|w(t)|\right|
+ \le\omega_d(w,\delta).
+\]
+Consequently $h_n\to_p0$, asymptotic $d$-equicontinuity of the primary
+process and conditional asymptotic $d$-equicontinuity of the secondary
+process imply that their grid statistics differ from their respective
+$\mathcal T$-suprema by $o_p(1)$ and conditional $o_p(1)$.
+\end{lemma}
+\begin{proof}
+For either supremum choose a nearby point in the other set and bound the
+difference by the modulus. The event that the statistic error exceeds
+$\varepsilon$ is contained in the union of a coverage failure and a
+modulus event. First fix $\delta$, then let $n$ increase and $\delta$
+decrease. The identical inclusion under the secondary law gives the
+conditional assertion. No independence of the fitted grid and marks is
+needed. If the distances are infima rather than attained minima, use
+any slightly larger $\delta$.
+\end{proof}
+
+\begin{proposition}[Calibration of the implemented statistics]
+\label{prop:implemented-pvalues}
+Assume the primary and conditional secondary process limits of
+Theorems~\ref{thm:estimated} and~\ref{thm:secondary} with the same deterministic
+limit law. Assume measurable finite-sample threshold paths and measurable
+secondary paths as random elements of the bounded-path space conditional
+on each observed dataset.
+For $K_n$, assume the coverage and equicontinuity hypotheses of
+Lemma~\ref{lem:sampled-ks}. Then both statistics converge, in their
+respective senses, to $\sup_{t\in\mathcal T}|\widehat{\mathbb G}^{\,a}(t)|$.
+For indicator weights the exact identity of
+Lemma~\ref{lem:implemented-indicator} instead permits the whole-line
+supremum directly, with no grid-coverage assumption.
+
+For $C_n$, suppose $Q_n$ converges uniformly in probability to a
+continuous deterministic cdf $Q$ and the tight measurable limit process
+has almost surely uniformly continuous paths for
+$d_Q(s,t)=|Q(s)-Q(t)|^{1/2}$. Then the primary and conditional secondary
+statistics converge to $\int(\widehat{\mathbb G}^{\,a})^2\,dQ$.
+Alternatively, let $\mu$ be any deterministic probability measure on
+$\R$, suppose the tight measurable limit paths are almost surely uniformly
+continuous in ordinary distance, and assume, for every $\varepsilon,\delta>0$,
+\begin{equation}
+ \Pro\left\{\begin{array}{l}
+ \exists\hbox{ measurable }g:\ |g|\le1,\quad
+ |g(s)-g(t)|\le\varepsilon/3\ \hbox{if }|s-t|\le\delta,\\
+ \displaystyle\left|n^{-1}\sum_i g(u_i)-\int g\,d\mu\right|>\varepsilon
+ \end{array}\right\}\longrightarrow0.
+ \label{eq:empirical-integration}
+\end{equation}
+Then the same CvM conclusions hold with $\int(\widehat{\mathbb G}^{\,a})^2\,d\mu$;
+$\mu$ may have atoms. The root statistic has the square root
+of the applicable limit. If the relevant limiting statistic has a continuous cdf, its ideal
+conditional $p$-value tends to the uniform law. For $B$ conditionally
+independent secondary draws, the fixed-$B$ rejection limit is
+$\lfloor\alpha(B+1)\rfloor/(B+1)$.
+\end{proposition}
+\begin{proof}
+The $\mathcal T$-supremum is Lipschitz in the uniform norm; apply
+Lemma~\ref{lem:sampled-ks} and continuous mapping. For CvM apply the
+empirical-measure version of the quantile-partition argument in the proof
+of Proposition~\ref{prop:pvalues}, now to the raw cdf $Q_n$ and geometry
+$d_Q$. Tightness permits approximation by a compact set of uniformly
+continuous limit paths; the partition controls the empirical integral
+uniformly on that set. The same argument is conditional for the secondary
+process. For the alternative route, \eqref{eq:empirical-integration}
+replaces the cdf partition estimate in the same compact-path argument.
+The square-root map is continuous on $[0,\infty)$, and its
+strict monotonicity preserves all exceedance counts. Finally use uniform
+conditional cdf convergence, the probability integral transform and the
+Monte Carlo argument of Proposition~\ref{prop:pvalues}.
+\end{proof}
+
+The raw-cdf continuity hypothesis in the last proposition is a sufficient
+route, not a consequence of the smooth process assumptions: $d_Q$ identifies
+points in flat regions of $Q$, where a smooth path may still vary.
+In particular, bounded or gapped support does not justify this hypothesis
+automatically. A more general route uses ordinary distance and the explicit empirical-integration condition
+\eqref{eq:empirical-integration}. This is an independent premise, not a
+claim that the numerical designs automatically satisfy it. Neither route identifies $C_n$ with integration
+against the smoothed Stieltjes measure. Likewise, $\mathcal T=\R$ in the KS result
+requires actual whole-line coverage in the chosen geometry.
+
+\subsection{The minimum-$p$ rule across scales}
+\label{sec:shared-minp-scales}
+
+Section~\ref{sec:si-rank} proves the exchangeable-row bounds and their
+fixed- and growing-draw extensions. Here the issue is verification of the
+joint process and statistic hypotheses for fitted relative scales.
+
+\begin{proposition}[Joint calibration over scales]
+\label{prop:minp-scales}
+Fix $a\in\lab$, one of the two statistics in its implemented form
+(Section~\ref{sec:implemented-statistics}) or in its ideal form
+(Proposition~\ref{prop:pvalues}), and $J$ scale columns, each either a fixed
+finite scale $\lambda_j$ or a relative scale $\lambda_{n,j}=c_j/I_n^a$ with
+$c_j>0$. Assume, for each column, the hypotheses of
+Proposition~\ref{prop:pvalues} or of
+Proposition~\ref{prop:implemented-pvalues}, including the continuity of the
+distribution function $\Phi_j$ of its limiting statistic, together with the
+joint versions of \textup{(O2)}, \textup{(E2)} and \textup{(S3)} across
+the columns, and \textup{(S4)} for every column: the finite-dimensional
+limits of the primary processes at the $J$ scales are joint, and the
+conditional laws of the secondary vectors converge to the same joint law. For a relative scale the per-column hypotheses are those of the fixed
+scale $\lambda_{0,j}=c_j/I^a$, and assume moreover
+that $I_n^a\convP I^a\in(0,\infty)$, that the indicator-weight primary
+process $\widehat W_{n,\infty}^a$ has $O_p(1)$ supremum, and
+\textup{(S0)}, \textup{(S1)} and \textup{(P0)}. Then:
+\begin{enumerate}[label=(\alph*)]
+\item the vector of primary statistics converges in distribution to
+$(T_1,\ldots,T_J)$ and the conditional law of every secondary vector
+converges in probability to the same law;
+\item for fixed $B$ and $0<\alpha<1$,
+$\limsup_n\Pr(\widehat p_{\rm dd}\le\alpha)\le\lfloor\alpha N\rfloor/N$ for
+the minimum-$p$ value $\widehat p_{\rm dd}$ of \eqref{M-eq:minp-main}, and
+$\liminf_n\Pr(\widehat p_{\rm dd}\le\alpha)\ge\max\{0,k_\alpha+1-J\}/N$,
+the limiting statistics within each column being almost surely distinct
+since every $\Phi_j$ is continuous;
+\item for $B=B_n\to\infty$, $\widehat p_{\rm dd}\wconv\mathrm{Unif}(0,1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Scale replacement.} With $q(z)=30z^2(1-z)^2\,1\{0\le z\le1\}$ and
+$k_\lambda(v)=\lambda q(\lambda v)$ for $v\ge0$, every process with the
+quintic weights $\sigma_\lambda$, arbitrary ordering values and arbitrary
+marks satisfies
+\begin{align*}
+ W_\lambda(t)&=\int_0^\infty k_\lambda(v)W_\infty(t+v)\,dv,\\
+ \|W_\lambda-W_\mu\|_\infty
+ &\le C|\log(\lambda/\mu)|\,\|W_\infty\|_\infty,
+ \qquad C=\int_0^1|q(z)+zq'(z)|\,dz,
+\end{align*}
+the first identity by integrating $1\{y_i\le t+v\}$ against $k_\lambda$,
+the second by integrating the $L^1$ derivative of $k_\lambda$ with respect
+to $\log\lambda$; $q$ vanishes at both endpoints, so there are no boundary
+terms. Applied with the fitted orderings and the fitted marks, the primary
+process at $\lambda_{n,j}$ differs from the one at $\lambda_{0,j}=c_j/I^a$
+by at most $C|\log(\lambda_{n,j}/\lambda_{0,j})|\,\|\widehat W_{n,\infty}^a\|_\infty
+=o_p(1)$, since $I_n^a\convP I^a>0$. Applied to the secondary marks, whose
+indicator-weight supremum is conditionally tight by
+Lemma~\ref{lem:anchored-supremum}, \textup{(S1)} and \textup{(P0)}, as in
+the proof of Theorem~\ref{thm:power}, the same bound gives the secondary
+replacement in conditional probability. On the common fitted grid both
+implemented statistics are 1-Lipschitz in the supremum norm (for root CvM
+by the reverse triangle inequality in $L^2$ of the grid measure); the ideal
+KS statistic is 1-Lipschitz and the ideal CvM functional is continuous
+under the measure conditions of Proposition~\ref{prop:pvalues}: the
+integral of the squared path satisfies
+$|\Phi(w)-\Phi(v)|\le\|w-v\|_\infty(\|w\|_\infty+\|v\|_\infty)$,
+and the square root is continuous. Thus
+the replacement passes to the statistics by tightness. The scale columns may therefore be taken fixed.
+
+\emph{(a)} Tightness of every component gives tightness of the finite
+product, and the stipulated joint finite-dimensional limits identify the
+joint law; the same argument holds conditionally. The scalar mapping
+results of Propositions~\ref{prop:pvalues} and~\ref{prop:implemented-pvalues}
+apply to each coordinate with their grid or integration conditions, and
+the joint limit follows.
+
+\emph{(b)} All operations in \eqref{M-eq:minp-main} commute with
+permutations of the $N$ rows, and the rank bounds of
+Proposition~\ref{M-prop:finite-rank-main} hold for every array with
+exchangeable rows. By (a) and the conditional independence of the secondary
+rows, the array of statistics converges in distribution to an array with
+$N$ independent rows of the law of $(T_1,\ldots,T_J)$, whose marginals are
+continuous, and the indicator of $\{\widehat p_{\rm dd}\le\alpha\}$ is a
+continuous function of the array outside the null set of ties; the bounds
+of the limiting array, which are those of the proposition with
+$J$ scales, therefore bound the limiting rejection probability.
+
+\emph{(c)} Let $\Phi_{n,j}$ be the conditional cdf of the secondary statistic and
+$\widehat\Phi_{n,j}$ its empirical version from $B_n$ secondary rows.
+By (a), P\'olya's theorem and the conditional
+Dvoretzky--Kiefer--Wolfowitz bound,
+\[
+\epsilon_n=\max_j\|\widehat\Phi_{n,j}-\Phi_j\|_\infty\to_p0,
+\qquad
+\Pr(\|\widehat\Phi_{n,j}-\Phi_{n,j}\|_\infty>\varepsilon\mid\text{data})
+ \le2e^{-2B_n\varepsilon^2}.
+\]
+Writing $T_{n,b,j}$ for each statistic, the inclusive marginal ranks
+satisfy $|p_{bj}-\{1-\widehat\Phi_{n,j}(T_{n,b,j}-)\}|\le2/N$.
+Consequently, with $\widetilde M_b=\min_j\{1-\Phi_j(T_{n,b,j})\}$,
+$\max_b|M_b-\widetilde M_b|\le\epsilon_n'=\epsilon_n+2/N=o_p(1)$.
+The conditional law of $\widetilde M_1$ converges to that of
+$M=\min_j\{1-\Phi_j(T_j)\}$, whose cdf $H$ is continuous: an atom of
+the minimum would require an atom of one of its finitely many uniform
+marginals. Also $\widetilde M_0\wconv M$. Applying P\'olya and the same
+conditional empirical-cdf bound to the secondary minima gives
+$\|\widehat H_n-H\|_\infty\to_p0$.
+The final inclusive rank lies within $1/N$ of
+\[
+[\widehat H_n(\widetilde M_0-2\epsilon_n'),\,
+ \widehat H_n(\widetilde M_0+2\epsilon_n')].
+\]
+Uniform continuity of $H$ therefore yields
+$\widehat p_{\rm dd}=H(\widetilde M_0)+o_p(1)\wconv H(M)\sim U(0,1)$.
+\end{proof}
+
+\subsection{Verification of the estimation conditions for the fixed-part process}
+\label{sec:ml-F}
+
+The conditions of the asymptotic theory are stated on the
+primary processes. The following proposition derives (E3)--(E4) for the
+fixed-part process from the rates of the estimates in the regime of a
+growing number of independent groups of bounded size, in which ML and REML
+estimates are root-$n$ consistent \citep[Section~2.2]{jiang2017}; the
+rates themselves are hypotheses.
+
+\begin{proposition}[ML and REML with bounded group sizes: the fixed-part process]
+\label{prop:ml-F}
+Assume \textup{(M1)--(M2)} with bounded covariates and
+$\sup_n\max_l\norm{\bm Z_{n,l}}_{\mathrm{op}}<\infty$, which holds when the
+group sizes at every level and the random-effect covariates are bounded.
+Let $\bm\theta$ collect the free entries of $\bm D_1,\ldots,\bm D_L$, let
+$\widehat{\bm\theta}$ be an estimate with $\widehat{\bm D}_l\succeq\bm0$
+for all $l$ and $\widehat\sigma>0$, and suppose
+$\sqrt n\,\bm\delta_n=O_p(1)$, $\sqrt n(\widehat\sigma-\sigma)=O_p(1)$ and
+$\sqrt n(\widehat{\bm\theta}-\bm\theta)=O_p(1)$. Then \textup{(E3)} and
+\textup{(E4)} hold for $a=F$ and every finite $\lambda$, and for
+$\lambda=\infty$ under the band condition
+\textup{(D$_{1/2}$)}: for every $c>0$ there is $C<\infty$ such that
+$\sup_t\#\{i:|(\bm X_n\bm\beta)_i-t|\le cn^{-1/2}\}\le Cn^{1/2}$ for all
+large $n$. The estimates may be ML, REML with the GLS fixed effects at the
+REML covariance, or any other estimates with these rates.
+\end{proposition}
+\begin{proof}
+Write $\bm\delta_n=\widehat{\bm\beta}-\bm\beta$ and
+$\bm m_n=\bm V_n^{-1/2}\bm e_n/\sigma\sim N(0,\bm I_n)$ conditionally
+on the design. Bounded covariates give
+$\|\bm X_n\bm\delta_n\|_\infty=O_p(n^{-1/2})$ and
+$\|\bm X_n\bm\delta_n\|=O_p(1)$.
+
+\emph{Ordering replacement.} For finite $\lambda$, Taylor expansion of
+the weights gives a linear combination, with coefficients
+$\delta_{n,k}=O_p(n^{-1/2})$, of
+$n^{-1/2}\sum_i\sigma'_\lambda(y^F_{n,i}-t)x_{n,ik}\overline e^F_{n,i}$.
+Each has $O_p(1)$ supremum: the derivative bump is the difference of two
+bounded monotone functions, its Gaussian marked part satisfies
+Lemma~\ref{lem:anchored-supremum}, and the fixed-effect shift has bounded
+Euclidean norm. The second-order remainder is bounded by
+$C n^{-1/2}\sum_i(\bm X_n\bm\delta_n)_i^2|\overline e^F_{n,i}|
+=O_p(n^{-1/2})$, proving (E3).
+
+For indicators, on $\{\sqrt n\|\bm\delta_n\|\le c\}$ the flipped
+indices lie in a band of width $O(n^{-1/2})$, with at most $Cn^{1/2}$
+indices under (D$_{1/2}$). Over all thresholds and affine perturbations,
+there are at most $(2n+1)^{p+2}$ possible sign patterns by Sauer--Shelah.
+Each fixed pattern's normalised Gaussian sum has variance $O(n^{-1/2})$;
+a union bound over this deterministic class gives
+$O_p(n^{-1/4}\sqrt{\log n})$. The fixed-effect shift contributes at most
+$O_p(n^{-1/4})$ by Cauchy--Schwarz. Localising $c$ proves (E3) without
+conditioning on a data-selected pattern.
+
+\emph{Scale and covariance replacement.} Bounded random-effect design
+operators and $\bm V_n\succeq\bm I_n$ give uniformly bounded first and
+second operator derivatives of the inverse square root. Taylor expansion
+at the true parameters yields
+\[
+\widehat\sigma^{-1}\widehat{\bm V}_n^{-1/2}
+ -\sigma^{-1}\bm V_n^{-1/2}
+ =\sum_k\gamma_{n,k}\bm M_{n,k}+\bm E_n,
+\]
+where $\gamma_{n,k}=O_p(n^{-1/2})$,
+$\|\bm M_{n,k}\bm V_n^{1/2}\|_{\rm op}
++n^{-1/2}\|\bm M_{n,k}\bm X_n\|_{\rm op}=O(1)$ and
+$\sqrt n\|\bm E_n\bm V_n^{1/2}\|_{\rm op}=o_p(1)$.
+At the deterministic oracle ordering the Gaussian linear terms have
+$O_p(1)$ supremum by the same chaining bound. Moving to the fitted ordering
+adds $O_p(1)$ for smooth weights, by their Lipschitz constant and
+$\|\bm M_{n,k}\bm e_n\|=O_p(\sqrt n)$; for indicators the band cardinality
+and Cauchy--Schwarz bound it by $O_p(n^{1/4})$. Fixed-effect corrections
+are $O_p(1)$. Multiplication by $\gamma_{n,k}$ makes every term $o_p(1)$,
+and the remainder is bounded by
+$\|\bm E_n\bm V_n^{1/2}\|_{\rm op}
+ (\sigma\|\bm m_n\|+\|\bm X_n\bm\delta_n\|)=o_p(1)$.
+This proves (E4).
+\end{proof}
+
+The proposition concerns the fixed-part process. For the projected
+processes the direct fixed-effect correction vanishes, and their
+test with Gaussian draws is calibrated through its relation to the rotation test
+(Section~\ref{sec:si-exact}, Proposition~\ref{prop:gaussian-O}), which
+uses neither (E3) nor any property of the covariance fit beyond its
+measurability.

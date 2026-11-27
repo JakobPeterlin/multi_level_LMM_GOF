@@ -1,0 +1,10 @@
+Control: law gauss through the new code path (GOFLMM.ERROR_LAW = :gauss, data/sims/paper0_nongauss_gaussRSN) against the stored
+chunks of the same replicates (data/sims/paperRSN: F where stored, O, O_l; data/sims/paper0_oemptyRSN: O0).
+Rows: replicate x weights (indicator, five scales, adaptive, minp) x statistic (KS, CvM).
+  O, O_l:                        rows of the new run   768000, compared   768000, equal p-values   768000, equal selected scales   768000, max |dp| 0
+  O0:                            rows of the new run   288000, compared   288000, equal p-values   288000, equal selected scales   288000, max |dp| 0
+  F (stored at n <= 2000 only):  rows of the new run   288000, compared   192000, equal p-values   192000, equal selected scales   192000, max |dp| 0
+  projected processes, every (design, n, process) cell fully compared and equal: true (33 cells; replicates per cell 2000)
+  singular flags equal in every compared row: true
+  F not compared (no stored raw F at this n): single n=4000, crossed n=4000, finite n=4000
+  F, crossed design, CvM rate of the new run / stored benchmark rate on replicates 1-2000 (stored/data/exp_pro/extraARS/lrt_rates.csv): n = 250 indicator 0.0510 / 0.0510, minimum-p 0.0560 / 0.0560; n = 1000 indicator 0.0450 / 0.0450, minimum-p 0.0465 / 0.0465; n = 4000 indicator 0.0520 / 0.0520, minimum-p 0.0505 / 0.0505

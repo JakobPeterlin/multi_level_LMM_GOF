@@ -1,0 +1,652 @@
+\section{Simulation study and application: protocol and tables}
+\label{sec:si-simulations}
+% Of the two generated tables of null rates under ML, tables/sim-size.tex
+% (five sample sizes) is shown and tables/sim-size-full.tex (all eight) is
+% not. The generated captions of other tables refer to the label of the
+% latter; this alias resolves it to the table that is shown.
+\makeatletter
+\expandafter\let\csname r@tab:sim-size-full\expandafter\endcsname
+ \csname r@tab:sim-size\endcsname
+\makeatother
+% Tables that fill less than four fifths of a page go to the top of a text
+% page instead of a page of their own (reset at the end of the section).
+\renewcommand{\floatpagefraction}{0.8}
+
+\subsection{Balanced design with skewed errors}
+\label{sec:si-profile-sim}
+In the experiment of Section~\ref{M-sec:profile-sim} the fixed slope is
+one, $x=-2,-1,0,1,2$ and the observation errors are independent
+exponentials of mean one shifted down by one. The mean alternative adds
+$0.04x^2$. There are 120 complete profiles. In the nested design each of
+40 centres has three subjects with five observations per subject. In the
+crossed design 40 subjects each meet the same three items at all five
+values.
+The full fixed and random intercept contribution may be set to zero in
+this computation: its projection vanishes, and any change in the fitted
+common intercept shifts the entire grid without changing the statistic.
+The GLS slope is computed at each replication and its sign determines the
+ordering. The code removes the subject means (nested design) or the
+additive subject and item means (crossed design), and the fitted linear
+trend, before estimating the residual standard deviation. Each
+construction uses the same observed data for a replication.
+The Gaussian, sign and Mammen draws can be summed within profile
+before multiplying by the projected weights. For the two-point Mammen
+law, the larger support point $(1+\sqrt5)/2$ has probability
+$(\sqrt5-1)/(2\sqrt5)$ and the other point is $(1-\sqrt5)/2$.
+The unit multipliers multiply the 40 observed centre or subject
+scores. The base R script \texttt{paper0\_fixed\_reference.R}
+(seeded with 19112026) writes the counts to
+\texttt{fixed\_reference.csv}. Rates use the rank including the data
+and all ties. The following subsections describe the separate, larger
+study with Gaussian draws.
+
+\subsection{Designs and protocol}
+\label{sec:si-sim-protocol}
+Every data set has the fixed mean $1+x_1+x_2+\beta_qx_1^2$, where $x_1$ and
+$x_2$ are independent $U(0,1)$ covariates, $\sigma=1$, and Gaussian random
+effects independent of standard Gaussian errors. Random intercepts have
+standard deviation 1 for every factor, except the item intercepts of the
+three-level design (0.7); random slopes have standard deviation 0.75. The
+data always contain every random slope of their design; an alternative
+omits a term from the fitted model only. The designs are as follows.
+\begin{description}[style=sameline,leftmargin=1.5em,font=\normalfont\itshape,nosep]
+\item[One level:] $n/10$ subjects of 10 observations; random intercept and
+slope on $x_1$ per subject.
+\item[Nested:] $n/5$ subjects of 5 observations within $n/50$ centres;
+random intercept and slope on $x_1$ per subject, random intercept and slope
+on $x_2$ per centre.
+\item[Crossed:] about $\sqrt n$ subjects crossed with about $\sqrt n$
+items, each pair observed once; random intercept and slope on $x_1$ per
+subject, random intercept and slope on $x_2$ per item.
+\item[Five centres:] $n/10$ subjects of 10 observations within 5 centres
+at every $n$; random intercept and slope on $x_1$ per subject, random
+intercept per centre.
+\item[Three-level:] $n/10$ subjects within $n/50$ centres, crossed at
+random with about $\sqrt n$ items; subjects and centres as in the nested
+design, random intercept per item.
+\item[Crossed with 10 items:] $n/10$ subjects, each observed once with each
+of 10 items at every $n$; random intercept and slope on $x_1$ per subject,
+random intercept and slope on $x_2$ per item.
+\end{description}
+Table~\ref{tab:sim-limits}(a) gives the numbers of groups at $n=250$ and
+500. Under the null hypothesis the fitted model is the data-generating
+model with $\beta_q=0$. The alternatives omit from the fitted model the
+quadratic term (data with $\beta_q=1$), the subject slope (slope 1), the
+slope of the second factor (slope 2: centres or items), both slopes, the
+quadratic term together with the subject slope, or a whole factor: the
+centres with their intercept and slope (nested), the items (crossed), the
+centre intercept (five centres) or the item intercept (three-level). One
+further alternative omits the interaction $x_1x_2$ from data that contain
+it with coefficient 1 (Section~\ref{sec:si-sim-oempty}). The processes are
+$O_\varnothing$, ordered by the fixed prediction $\bm X\widehat{\bm\beta}$;
+$O$, ordered by the fitted values; and the factor processes $O_1$
+(subjects), $O_2$ (centres or items) and $O_3$ (the items of the
+three-level design). In the one-level design $O_1=O$.
+
+Models are fitted by ML, or by REML where stated, with
+\texttt{MixedModels.jl} 5.9 under Julia 1.12; singular fits are kept. Every
+test uses the primary marks \eqref{M-eq:fitted-process-main} and $B=999$
+secondary processes from Gaussian draws \eqref{M-eq:secondary-main}, one draw shared
+by all processes and scales, at level $\alpha=0.05$. A cell is a process
+with a statistic, KS or CvM \eqref{M-eq:statistics-main}, and with
+indicator weights, one of the relative scales $c/I_n$,
+$c\in\{1,2,10,100,1000\}$, or the minimum-$p$ rule \eqref{M-eq:minp-main}
+over these five scales: 14 cells per process. Each replicate has its own
+recorded seed, a function of the design, the sample size and the replicate
+number, so that runs made at different times use the same data sets and
+secondary draws.
+
+\paragraph{Grid and replicates.}
+In the first five designs the null hypothesis was run under ML at $n=250$,
+500, 1000, 2000, 4000, 8000, $16\,000$ and $32\,000$ with 5000 replicates,
+and under REML at $n=250$, 1000, 4000 and $16\,000$ with 1000. Under ML the
+alternatives have 5000 replicates at $n\le4000$ and 2000 at $n\ge8000$ (at
+$n=32\,000$, $O$ and the factor processes have 3000 in the three-level
+design and 2400 for the quadratic term in the nested design). They have
+rates at every $n$ for the quadratic term, either slope and both slopes in
+the nested, crossed and three-level designs, at $n=250$, 1000, 4000,
+$16\,000$ and $32\,000$ in the five-centre design, and at $n=1000$, 4000
+and $16\,000$ otherwise. Under REML only the quadratic term and the slopes
+were run, with 1000 replicates. The design with 10 items has the null
+hypothesis at $n=250$, 1000, 4000, 8000 and $16\,000$ with 2000 replicates
+(5000 for $O_\varnothing$) and the quadratic term and the two slopes at
+$n=250$, 1000 and 4000 with 2000 replicates and at $n=16\,000$ with 400;
+under REML it has the null hypothesis only, with 1000 replicates at
+$n\le4000$ and 400 at $n=16\,000$. $O$ and the factor processes were
+computed in every cell, $O_\varnothing$ under the null hypothesis and under
+the alternatives that omit a fixed term
+(Section~\ref{sec:si-sim-oempty}).
+
+The benchmark (Table~\ref{tab:sim-benchmark};
+Figure~\ref{fig:sim-benchmark}) uses replicates 1 to 2000 of
+the nested and crossed designs at $n=250$, 1000, 4000 and $16\,000$, under
+the null hypothesis, the quadratic term, slope 1 and slope 2; all tests of
+a cell use the same data sets. The likelihood-ratio test of the omitted
+term uses the boundary mixture of \citet{StramLee1994} for a slope, and
+RESET \citep{Ramsey1969} is the likelihood-ratio test, with ML fits, of
+the fitted model against the fitted model augmented by the squares and
+cubes of its centred fixed-part fitted values. The two constructed cases of
+Table~\ref{tab:sim-limits}(b) have 2000 replicates each: $n=100$ in 20
+subjects of 5 with a random intercept and $p=20$ fixed columns (an
+intercept and 19 standard normal covariates), and $n=150$ in 50 subjects of
+3 with a random intercept and slope and $p=2$.
+
+Each comparison of normalisations uses the same simulated responses and
+secondary draws. The simulation archive records seeds, sample sizes, fitting
+failures and singular fits for each design.
+
+\paragraph{Monte Carlo standard errors.}
+At $p=0.05$ the standard error of a rejection rate from $m=5000$, 2000,
+1000 and 400 replicates is 0.0031, 0.0049, 0.0069 and 0.0109, and the 99\%
+binomial bands around 0.05 are $\pm0.0079$, $\pm0.0126$, $\pm0.0178$ and
+$\pm0.028$; at $p=0.5$ the standard errors are 0.0071, 0.0112, 0.0158 and
+0.025. Cells of one design and sample size share their data sets and are
+not independent.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=.82\textwidth]{sim-size.pdf}
+\caption{Null rejection rates of the tests (CvM, minimum-$p$ rule, ML,
+Gaussian draws with $B=999$) against $n$ (log scale). Grey band:
+$0.05\pm1.96$ Monte Carlo standard errors (5000 replicates; 2000 in the
+10-item design, where $O_\varnothing$ has 5000). The five-centre and the
+10-item designs keep the number of centres and of items fixed as $n$ grows.
+In the one-level design $O$ and $O_1$ coincide.}
+\label{fig:sim-size}
+\end{figure}
+
+\subsection{Size}
+\label{sec:si-sim-size}
+Table~\ref{tab:sim-size} summarises the null rejection rates under ML at
+five of the eight sample sizes; the numbers of this paragraph are over all
+eight, and in the one-level design $O_1=O$ is counted once. Over all 2128
+cells of the first five designs the rates lie between 0.0394 and 0.0596
+with median 0.0492. Outside the 99\% band lie 38 cells, 29 below
+and 9 above, against 21.3 expected if the cells were independent. Of the 29
+below, 18 are cells of $O$ and the factor processes at $n=250$ (nested 9,
+five centres 6, three-level 3), where these tests are slightly
+conservative: the median of the cells at $n=250$ is 0.0453 in the nested
+and 0.0459 in the three-level design, which have the smallest residual
+dimensions ($r=145$ and 180), against 0.0514, 0.0487 and 0.0496 in the
+one-level, crossed and five-centre designs ($r=199$, 187 and 199). Of the 9
+above, 8 are cells of $O_\varnothing$ in the one-level design
+(Section~\ref{sec:si-sim-oempty}) and one is a cell of $O_2$ in the nested
+design at $n=1000$. For CvM with the minimum-$p$ rule, the cells of the
+first five panels of Figure~\ref{fig:sim-size}, the 152
+rates lie between 0.0418 and 0.0574 with median 0.0482, and one is outside the band (1.5 expected):
+0.0418 for $O_2$ in the nested design at $n=4000$. Singular fits are
+frequent at $n=250$ (27.2\%, 65.5\%, 47.0\%, 36.1\% and 65.3\% in the five
+designs) and below 0.5\% from $n=4000$ on.
+
+\input{tables/sim-size.tex}
+\input{tables/sim-size-maxdev.tex}
+\input{tables/sim-fixed-levels.tex}
+\input{tables/sim-size-reml.tex}
+Under REML (Table~\ref{tab:sim-size-reml}) the 1064 cells of the first
+five designs lie between 0.0290 and 0.0710 with median 0.0500, and 16 lie
+outside their 99\% band $\pm0.0178$ (10.6 expected). The 224 REML cells of
+the design with 10 items lie between 0.0350 and 0.0700 with median 0.0510,
+one of them outside the band of its replicates (2.2 expected).
+
+Table~\ref{tab:sim-fixed-levels} shows the designs in which one factor
+keeps its number of groups. With five centres the CvM minimum-$p$ rates of
+the four processes lie between 0.043 and 0.053 over all eight sample sizes,
+and those of the centre process $O_2$ between 0.043 and 0.049, although the
+centre variance is estimated from five groups at every $n$. In the design
+with 10 items the 280 null cells lie between 0.0380 and 0.0600 with median
+0.0498; 7 lie outside the band of their replicates (2.8 expected), all of
+them cells of $O_\varnothing$ at $n=4000$
+(Section~\ref{sec:si-sim-oempty}). At $n=8000$ and $16\,000$ the CvM
+minimum-$p$ rates of the four processes lie between 0.044 and 0.054.
+
+Table~\ref{tab:sim-size-maxdev} gives, per process, the largest
+standardised deviation $|z|=|\text{rate}-0.05|/\mathrm{SE}$ over the sample
+sizes, for CvM with the minimum-$p$ rule and over all cells. In the first
+five designs under ML the largest values are 2.66 and 3.44 (both $O_2$);
+in the design with 10 items $O_\varnothing$ has 3.89, the cell at $n=4000$,
+and the other processes at most 2.15; under REML the largest are 2.76 and
+3.05. The target of the minimum-$p$ rule under exchangeable rows is the
+interval $[0.046,0.050]$ rather than 0.05
+(Proposition~\ref{M-prop:finite-rank-main}); the deviations are measured
+from 0.05. Table~\ref{tab:sim-limits}(a) splits the null rates of
+$O_\varnothing$ and $O$ at $n=250$ and 500 by singular and nonsingular
+fits: the 40 entries lie between 0.039 and 0.057, and the singular
+subgroups have between 651 and 3273 replicates (standard error at most
+0.0085 at 0.05).
+
+\subsection{The normalisation of the projected marks}
+\label{sec:si-sim-norm}
+Replacing the likelihood estimate $\widehat\sigma$ by
+$\widetilde\sigma=\|Ry\|/\sqrt r$ changed the ML null rejection rate by
+at most 0.0066 across 1778 paired cells. The largest change occurred at
+$n=250$. For $n\ge1000$ the maximum was 0.0020. The paired rates,
+including REML and the alternatives, are in the archived table
+\texttt{tables/sim-norm-compare.tex}. The small-rank examples below
+show when the radial difference matters.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=.85\textwidth]{sim-power.pdf}
+\caption{Rejection rates under four alternatives (CvM, minimum-$p$ rule,
+ML; 5000 replicates per point, 2000 to 3000 at $n\ge8000$) against $n$ (log
+scale); thin line: 0.05. Slope 1 is the subject slope, slope 2 the centre
+slope (nested, three-level) or the item slope (crossed). $O_1$ orders by
+subjects, $O_2$ by centres or items, $O_3$ by items (three-level);
+$O_\varnothing$ was run under the alternatives that omit the quadratic
+term.}
+\label{fig:sim-power}
+\end{figure}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=.78\textwidth]{sim-benchmark.pdf}
+\caption{Benchmark on the same 2000 replicates per cell (ML): rejection
+rates against $n$ (log scale) of the likelihood-ratio test of the omitted
+term (LRT), the RESET test and the tests of this paper (CvM, minimum-$p$
+rule, Gaussian draws with $B=999$); thin line: 0.05. Slopes and
+processes as in Figure~\ref{fig:sim-power}.}
+\label{fig:sim-benchmark}
+\end{figure}
+
+\subsection{Power, scales and the limits of Gaussian draws}
+\label{sec:si-sim-power}
+Table~\ref{tab:sim-power} gives the rejection rates under every alternative
+at $n=1000$, 4000 and $16\,000$ for CvM with the minimum-$p$ rule, and
+Table~\ref{tab:sim-fixed-levels} those of the two designs with a fixed
+number of groups. Against the omitted quadratic term $O_\varnothing$ is the
+most powerful process in every design and at every $n$ of these tables (at
+$n=4000$ it rejects in 0.481 to 0.830 of the replicates, $O$ in 0.063 to
+0.215). Against one omitted slope the process of that factor is the most
+powerful. When both slopes are omitted $O$ leads in the nested design and
+the two factor processes lead in the crossed and three-level designs. An
+omitted factor is detected in the nested design only ($O$ without the
+centre factor). The 21 entries of Table~\ref{tab:sim-power} for the
+omitted items of the crossed design, the omitted item intercept of the
+three-level design and the omitted centre intercept lie between 0.043 and
+0.062. For the centres this is exact: their indicators lie in the span of
+the subject intercepts, so these data satisfy the null hypothesis $H_0$ of
+Section~\ref{M-sec:theory} for the fitted model. For the crossed items,
+Proposition~\ref{M-prop:mean-main}(c) gives a drift only if the
+mark--ordering covariances vary with the location of the ordering values;
+that crossing at random averages such variation out is a heuristic
+explanation, not a result.
+
+KS is less powerful than CvM. Over the 207 cells of
+Table~\ref{tab:sim-power} (each process once) the rate of CvM with the
+minimum-$p$ rule minus that of KS has median 0.024 and maximum 0.131; KS is
+ahead in 17 cells, by at most 0.006, of which 16 have rates below 0.1 for
+both statistics and one is at the ceiling. Under REML the CvM minimum-$p$
+rates of $O$ and the factor processes at these three sample sizes differ
+from the ML rates of Table~\ref{tab:sim-power} by at most 0.031 over 114
+cells (median difference $-0.001$; the standard error of a REML rate is at
+most 0.016).
+
+\FloatBarrier
+% Slightly tighter rows for the long tables of this section.
+\begingroup\renewcommand{\arraystretch}{0.9}
+\input{tables/sim-power.tex}
+\endgroup
+\input{tables/sim-scales.tex}
+\input{tables/sim-benchmark.tex}
+\input{tables/sim-limits.tex}
+
+Table~\ref{tab:sim-scales} compares the minimum-$p$ rule with single scales
+at $n=4000$ for the process aimed at the omitted term, fixed in advance:
+$O_\varnothing$ when the quadratic term is omitted, $O_l$ for the slope of
+factor $l$, $O$ for both slopes and for a whole factor. The widest window,
+$c=1$, is the best single scale in 21 of the 23 alternatives, among them
+all eight with the quadratic term omitted and all eight with one slope
+omitted; the other two are alternatives that no process detects. Against
+the best single scale, chosen after seeing the results, the minimum-$p$
+rule loses at most 0.091 at $n=4000$ (nested, slope 1; the median loss is
+0.036 over the 20 alternatives whose best scale has power between 0.1 and
+0.95), 0.063 at $n=1000$ and 0.028 at $n=16\,000$. Against indicator
+weights it gains up to 0.163, 0.345 and 0.371 at $n=1000$, 4000 and
+$16\,000$ and loses at most 0.003. Against the data-driven rule of
+\citet{LMMpaper} (column Adapt.) it gains up to 0.148, 0.264 and 0.253 and
+loses at most 0.004; under the null hypothesis the 304 cells of that rule
+in the first five designs lie between 0.0398 and 0.0574.
+
+Table~\ref{tab:sim-benchmark} gives the benchmark of
+Section~\ref{M-sec:sim-power}, with the null rates and the indicator
+weights that Figure~\ref{fig:sim-benchmark} leaves out. Its
+64 null entries lie between 0.037 and 0.066. Against the omitted quadratic
+term the likelihood-ratio test that names the term is the most powerful;
+$O_\varnothing$ is behind RESET in the nested design (by 0.05 and 0.20 at
+$n=1000$ and 4000) and ahead of it in the crossed design (by 0.04 and
+0.05). Against an omitted slope RESET stays at the level (0.040 to 0.066 over
+the 16 cells), as $O_\varnothing$ does (Section~\ref{sec:si-sim-oempty}),
+while at $n=1000$ the likelihood-ratio test of the slope rejects in 0.641
+to 0.917 of the replicates and the process of the factor in 0.191 to
+0.373.
+
+Table~\ref{tab:sim-limits}(b) shows the two constructed null cases of
+Section~\ref{M-sec:sim-limits}, in which Gaussian draws (G) and their
+rotations (E; Section~\ref{M-sec:exact-link}) use the same data and
+draws, for $O$. With many fixed effects the mean of $d$ is 1.14, since the
+ML estimate $\widehat\sigma$ underestimates $\sigma$ with 20 fixed effects
+in 100 observations, and Gaussian draws with the marks divided by
+$\widehat\sigma$ rejected in 0.110 to 0.117 of the replicates; the
+normalisation by $\widetilde\sigma$ removes this. With a small residual
+dimension Gaussian draws are conservative with either normalisation. The
+two tests differ only by the radial factors $\|\bm R\bm\xi_b\|/\sqrt r$
+of the Gaussian draws, so the conservativeness at small $r$ is a property
+of Gaussian draws, not of the normalisation.
+
+\subsection{The process $O_\varnothing$}
+\label{sec:si-sim-oempty}
+$O_\varnothing$ orders the marks of the other projected processes by the
+fitted fixed part $\bm X\widehat{\bm\beta}$, with equal values kept
+together, and uses their scales, statistics, minimum-$p$ rule and secondary
+draws. It was computed in runs of its own from the recorded seeds, so its
+rates are paired with those of $O$ and the factor processes on the same
+replicates (Table~\ref{tab:sim-oempty}). These runs cover the null
+hypothesis and the omitted quadratic term, alone or with the subject slope
+(Section~\ref{sec:si-sim-protocol}). The omitted interaction
+$x_1x_2$ uses other data sets, which contain $x_1x_2$ with coefficient 1
+and are fitted with the null model, with 5000 replicates at $n=1000$ and
+4000 and every process computed. With only a slope omitted,
+$O_\varnothing$ was run on the benchmark's replicates (nested and crossed
+designs, slope 1 and slope 2, $n=250$, 1000, 4000 and $16\,000$; 2000
+replicates) and in a pilot with 1000 replicates at $n=4000$ (ten cells
+over the six designs).
+
+\paragraph{Size.}
+Under the null hypothesis and ML the CvM minimum-$p$ rate of
+$O_\varnothing$ lies between 0.0446 and 0.0574 in the first five designs at
+every $n$, and between 0.0444 and 0.0524 in the design with 10 items,
+except 0.0380 at $n=4000$ (standard error 0.0031). There all 14 cells lie
+between 0.0380 and 0.0482, and 7 of them lie below the band. On the first
+2000 of these replicates, those of the other processes in
+Table~\ref{tab:sim-fixed-levels}, $O_\varnothing$ rejects in 0.040 and $O$
+in 0.055 (difference $-0.015$, standard error 0.007). Since this is the
+largest standardised deviation of Table~\ref{tab:sim-size-maxdev} (3.9),
+the cell was run again on replicates 5001 to $10\,000$, which have new
+seeds: there the CvM minimum-$p$ rate is 0.0512 and the six single-column CvM
+rates lie between 0.0496 and 0.0524. The low rate was not reproduced; the
+tables keep the first 5000 replicates, as for every other cell.
+
+In the one-level design 8 of the 112 cells of $O_\varnothing$ lie above
+the band; in the other four designs none does, and 2 KS cells of the
+five-centre design lie below it (both 0.042). Five of the 8 are at
+$n=1000$, the cells $c=1$ and $c=2$ of both statistics and KS with the
+minimum-$p$ rule (0.0584 to 0.0596), where $O$ rejects in 0.046 to 0.054 on
+the same replicates. These are the first 5000 of the $10\,000$ replicates
+of a pilot run, on which the 14 cells lie between 0.0519 and 0.0553, inside
+the band $0.05\pm0.0056$ of $10\,000$ replicates. Three are at $n=32\,000$
+(CvM with $c=2$ and $c=10$, KS with $c=2$; 0.0586 to 0.0588), where $O$
+rejects in 0.048 to 0.051; no larger $n$ was run. Under REML the CvM
+minimum-$p$ rates lie between 0.039 and 0.068, and 7 of the 336 cells lie
+outside the 99\% band of their own number of replicates (3.4 expected for
+independent cells), five of them CvM cells of the nested design at $n=4000$
+(0.068 to 0.071), where ML gives 0.0524 with 5000 replicates.
+
+\paragraph{A misspecified mean.}
+Against the omitted quadratic term (Table~\ref{tab:sim-oempty}(b), CvM
+with the minimum-$p$ rule) $O_\varnothing$ rejects more often than $O$ by
+0.099 to 0.880 at $n=1000$, 4000 and $16\,000$, and against $x_1x_2$ by
+0.214 to 0.419 at $n=1000$ and by 0.713 to 0.891 at $n=4000$, where it
+rejects in 0.826 to 0.982 of the replicates. With the subject slope
+omitted as well, $O_\varnothing$ exceeds $O$ in the nested
+and crossed designs and falls below it in the one-level design, where
+$O=O_1$ reacts to the slope too; at $n=1000$ and 4000 the subject process
+leads in all three designs.
+
+On replicates 1 to 2000 of the $x_1x_2$ data sets, RESET (as in the
+benchmark) and the likelihood-ratio test of $x_1x_2$ ($\chi^2_1$) were
+computed together with $O_\varnothing$; no fit failed. At $n=1000$ and
+4000, over the six designs, RESET rejects in 0.371--0.465 and 0.946--0.976
+of the replicates, $O_\varnothing$ in 0.287--0.489 and 0.833--0.984, and the
+likelihood-ratio test in 0.634--0.700 and 0.997--0.999. Outside the nested
+design $O_\varnothing$ is within 0.03 of RESET ($O_\varnothing$ minus
+RESET: $-0.022$ to $+0.024$ at $n=1000$, $-0.027$ to $+0.008$ at
+$n=4000$); in the nested design it is behind by 0.084 and 0.113, as it is
+against $x_1^2$ in the benchmark.
+
+\paragraph{Omitted slopes.}
+An omitted slope leaves the mean correct, so $O_\varnothing$ has no drift
+(Proposition~\ref{M-prop:mean-main}(a)), and its rates stay at the level.
+On the benchmark's replicates its 16 CvM minimum-$p$ rates lie between
+0.041 and 0.061 and those with indicator weights between 0.043 and 0.056
+(Table~\ref{tab:sim-benchmark}), none outside the 99\% band of 2000
+replicates. In the pilot the ten rates lie between 0.040 and 0.065, where
+$O$ rejects in 0.121 to 0.605 of the replicates.
+
+\FloatBarrier
+\begingroup\renewcommand{\arraystretch}{0.86}
+\input{tables/sim-oempty.tex}
+\endgroup
+
+\subsection{The projection of the marks}
+The archived comparison in \texttt{tables/sim-marks.tex} uses the
+same responses, draws and likelihood estimate $\widehat\sigma$ for both projections.
+It isolates the change from projecting off $Z$ alone to projecting off
+$[X,Z]$. The latter also removes any fixed-design component of the marks.
+
+\subsection{Non-Gaussian errors and unequal error variances}
+\label{sec:si-sim-nongauss}
+For random-effect orderings the secondary processes of this paper assume
+Gaussian errors with one variance.
+Table~\ref{tab:sim-nongauss} gives null rejection rates when this fails, in
+the one-level, the crossed and the five-centre designs at $n=250$, 1000 and
+4000. The data are generated and fitted as under the null hypothesis of
+Section~\ref{sec:si-sim-protocol}, with the same seeds (replicates 1 to
+2000), except that the errors are Student $t_5$ variables scaled to
+variance one (kurtosis 9); centred and scaled $\chi^2_4$ variables
+(skewness 1.41, kurtosis 6; the conditional residuals of the application
+have 1.36 and 7.28); or Gaussian with standard deviation
+$0.75+0.25\,(x_{1i}+x_{2i})$, which grows by the factor $5/3$ along the
+fixed prediction. The random effects stay Gaussian. With Gaussian errors
+the code reproduces the $p$-values of the study on these replicates.
+
+\input{tables/sim-nongauss.tex}
+With independent, identically distributed non-Gaussian errors the tests
+kept their level in these designs: none of the 60 CvM minimum-$p$ rates is
+outside the 99\% band, under $t_5$ (0.042 to 0.062) or under $\chi^2_4$
+(0.039 to 0.062); the Gaussian rows lie between 0.042 and 0.062. Over both
+statistics and all weights, 7 and 5 of the 420 cells are outside the band,
+and 7 with Gaussian errors (4.2 expected). This is evidence for three
+designs at $n\le4000$; the fixed-prediction result of Theorem~\ref{M-thm:fixed-path} needs additional design and fit conditions, and does not cover the random-effect orderings.
+
+Unequal error variance is a departure from the model, and $O$ and the
+subject process detect it: the rate of $O$ in the one-level design rises
+to 0.102 at $n=4000$ and to 0.313 at $n=16\,000$, and that of $O_1$ with
+five centres to 0.103 and 0.310. $O_\varnothing$, the centre process
+$O_2$ and every process of the crossed design stay between 0.046 and 0.062, none of these
+24 cells outside the band of its replicates. This is the covariance term of
+Proposition~\ref{M-prop:mean-main}: for $O_S$ with $S\ne\varnothing$ the
+mark--ordering covariances need not vanish when the error variance varies
+with the ordering (they do when it is constant, since
+$\bm R\bm H_S^{\mathsf T}=\bm0$), whereas $O_\varnothing$ has no such term.
+The excess grows with $n$, as a drift does. A rejection by $O$ or a factor
+process can therefore come from unequal error variance as well as from the
+random-effect design, as in the bootstrap of Section~\ref{sec:si-lexdec}.
+
+\subsection{The lexical decision application: data, sensitivity and complete tables}
+\label{sec:si-lexdec}
+% The generated application tables refer to the paper's labels without the
+% prefix M-; these aliases resolve them in the supplement.
+\makeatletter
+\@for\@tempa:={alg:test,prop:gaussian-O-main}\do{%
+ \expandafter\let\csname r@\@tempa\expandafter\endcsname
+ \csname r@M-\@tempa\endcsname}
+\makeatother
+\input{tables/app-lexdec.tex}
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=.72\textwidth]{app-lexdec-paths.pdf}
+\caption{Lexical decision data: primary path (black) and 50 of the $B=999$
+secondary paths (grey) with indicator weights, against the ordering value.
+(a) $O_{\rm subj}$ under the random-intercept model D1 (log RT); (b)
+$O_{\rm subj}$ under D3, with by-subject slopes of trial position and word
+length; (c) $O_{\rm word}$ under D3; (d) $O_{\rm word}$ under the same model
+for $-1000/\mathrm{RT}$ (I3). CvM $p$-values with Gaussian draws
+(indicator weights / minimum-$p$ rule) in the panel titles.}
+\label{fig:app-lexdec-paths}
+\end{figure}
+
+The data are the data frame \texttt{lexdec} of the R package
+\texttt{languageR}, version 1.6 \citep{languageR}, collected with Jen Hay at
+the University of Canterbury, Christchurch, in 2004 (package help page),
+and analysed with mixed models in \citet[Section~7.1]{BaayenBook2008}: 1659
+responses, 79 per subject and 21 per word. Trial position, the rank in the
+experimental list (23 to 185), enters as $(\text{Trial}-1)/100$; word length
+(3 to 10 letters, 8 values) and log frequency (1.79 to 7.77) are centred;
+the mean weight rating of the word (0.82 to 4.71) enters as recorded; and
+accuracy, the type of the previous item and native language are
+effects-coded. With this rescaling the models are reparametrisations of
+those of the source, except that the source writes the random part of D3
+with two blocks of subject effects, \texttt{(Trial|Subject) +
+(Length|Subject)}, each with an intercept, where we use one correlated
+block. Every model has the fixed part of the source; a first analysis used
+a shorter one, without accuracy, the type of the previous item and the
+weight rating, and the likelihood-ratio statistic of the fixed part of the
+source against it, under D3, is 78.8 on 4 degrees of freedom. Log RT has
+mean 6.385, standard deviation 0.242, skewness 0.99 and kurtosis 4.41; RT
+runs from 340 to 1973\,ms, median 570\,ms. The response
+$-1000/\mathrm{RT}$ (RT in ms) increases with RT, so the orderings keep
+their direction; it has skewness
+0.23 and kurtosis 2.99, and the conditional residuals of I3 have skewness
+0.59 and kurtosis 4.61 (D3: 1.36 and 7.28).
+
+\input{tables/app-lexdec-exact.tex}
+\input{tables/app-lexdec-sensitivity.tex}
+\paragraph{Which results apply.}
+Proposition~\ref{M-prop:gaussian-O-main} needs Gaussian errors, a growing
+$r$ and nondegenerate secondary processes; the fit by ML is a function of
+$(\bm\Pi\bm y,\|\bm R\bm y\|)$. Under Gaussian errors part~(i) holds exactly
+at $n=1659$, and the sizes of $r$ and of $\min_j\widehat v_j$ (below) are
+what part~(iii) asks about. The proposition gives no threshold for either,
+so every test was repeated with the rotations
+\eqref{M-eq:exact-draw-main} of the same draws $\bm\xi_b$, which under
+Gaussian errors are exact whatever $r$ and $\widehat v_j$
+(Table~\ref{tab:app-lexdec-exact}). In every CvM cell the two $p$-values
+differ by at most 0.015 (I3, $O$: 0.565 against 0.550), and by at most
+0.023 with KS; here $r\ge1438$.
+
+\paragraph{The process $O_\varnothing$.}
+$O_\varnothing$ rejects D1, D2 and D3, with the same CvM $p$-values under
+ML and REML, and does not reject I1, I2 and I3 (its smallest $p$-value in
+Table~\ref{tab:app-lexdec} is 0.060, KS with indicator weights under I3,
+and at a single scale 0.036, KS with $c=10$ under I3,
+in the archived scale-by-scale results). The disagreement with the
+secondary processes along $\bm X\widehat{\bm\beta}$ can arise from projected mean
+bias or from a covariance error outside the fitted span
+(Section~\ref{sec:si-fixed-path}). Unequal variance or skewness of the
+errors along $\bm X\widehat{\bm\beta}$ could also move its path; in the
+bootstrap below they did not make it reject more often than at the level,
+whereas the mean pattern of the residuals along $\bm X\widehat{\bm\beta}$
+did. Figure~\ref{fig:app-lexdec-path-O0} shows the path under D3 at the
+scale its minimum-$p$ rule selects, $c=1$. The path lies below its band
+over the middle of the fixed predictions (6.30 to 6.50, their 25th to 84th
+percentiles) and above it at the lowest 4\%, and its CvM statistic is 1.4
+times the 95\% point of its 999 secondary statistics.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics{app-lexdec-path-O0.pdf}
+\caption{Lexical decision data, model D3 (log RT, ML): $O_\varnothing$ at
+$c=1$, the CvM scale its minimum-$p$ rule selects, against the fixed
+prediction $\bm X\widehat{\bm\beta}$. Primary path in black; grey band:
+pointwise 2.5\% and 97.5\% quantiles of the $B=999$ secondary paths. CvM
+$p$-values (this scale / minimum-$p$ rule) in the title.}
+\label{fig:app-lexdec-path-O0}
+\end{figure}
+
+\paragraph{Joint test.}
+The column Joint of Tables~\ref{tab:app-lexdec}
+and~\ref{tab:app-lexdec-sensitivity} applies the minimum-$p$ rule
+\eqref{M-eq:minp-main} to all 20 columns (process, scale) of $O$,
+$O_{\rm subj}$, $O_{\rm word}$ and $O_\varnothing$ at the five scales
+together, on the same secondary draws.
+Proposition~\ref{M-prop:gaussian-O-main}(ii)--(iii) covers such columns
+(the paragraph after it, and Section~\ref{sec:si-exact}); with rotations the joint test is exact. Without $O_\varnothing$ (three processes) the
+CvM values are 0.024 for D3 and 0.627, 0.521 and 0.587 for I1--I3. On
+simulated null data (ML, $n=1000$, replicates 1 to 3000 of the study's
+seeds) the joint CvM test rejects in 0.052 of the replicates (standard
+error 0.004) in the crossed design, with four projected processes, and in
+0.046 in the three-level design, with five (KS 0.053 and 0.042); on the
+same replicates the CvM minimum-$p$ rate of $O$ is 0.047 and 0.051.
+
+\paragraph{Checks against the fitted models.}
+For each of D1, D3 and I3 we refitted 500 bootstrap samples per error
+scheme. With Gaussian errors or resampled standardised residuals, every
+CvM minimum-$p$ rejection rate fell within the 99\% Monte Carlo band
+(0.025 to 0.075). For D3, resampling residuals within prediction deciles
+gave $O_\varnothing$ a rejection rate of 0.440. Centring the residuals
+within each decile reduced this to 0.056. The first scheme retains a
+conditional mean pattern and the second preserves the decile-specific
+spread. The archive also gives the projected variances by fitted-grid column.
+
+\paragraph{Dimensions and nondegeneracy.}
+The orderings of $O_{\rm word}$ and of $O_\varnothing$ have 1634 distinct
+values for the 1659 responses (1559 for the 1581 responses of the trimmed
+data): 23 pairs and one triple of responses to the same word have identical
+fixed covariates. The orderings of $O$ and $O_{\rm subj}$ have no ties. For both processes
+$\mathrm{df}_a$ is 1544, 1532 and 1516 under D1, D2 and D3, the same under
+I1--I3, 1438 for the trimmed data and 1439 for D4. Both
+$\mathrm{df}_a$ and $\widehat v_j$ are computed with an exact projection
+from a thin singular value decomposition of $[\bm X,\bm Z]$.
+The table \texttt{tables/app-lexdec-vhat.tex} gives the maximum
+and mean fitted-grid variances for all processes and scales.
+
+\paragraph{Sensitivity.}
+Table~\ref{tab:app-lexdec-sensitivity} repeats the tests of the log-RT
+models. REML fits give the conclusions of ML; the REML likelihood-ratio
+statistics are 32.0 ($p=6.4\times10^{-8}$) and 24.6
+($p=1.2\times10^{-5}$). Without the 78 responses whose standardised
+conditional residual under D3 is at least 2 in absolute value, as in the
+model criticism of the source ($n=1581$, $r=1438$), only $O_\varnothing$
+rejects D3 (CvM 0.035): the trimming removes the departure along the word
+ordering ($O_{\rm word}$ 0.217) but not all of the misfit along the fitted
+mean. Adding to D3 a by-word slope of native language correlated with the
+word intercept (D4) gives $p$-values above 0.05 for every process (joint
+0.392), although the likelihood-ratio test does not support the slope
+(3.50, $p=0.117$). Its random part spans the indicators of the word-by-native-language cells and
+$r$ falls by 77, so the fitted model can absorb more
+(Section~\ref{M-sec:detection}), and the acceptance of D4 is not evidence
+of a better model.
+
+\paragraph{Box--Cox profile.}
+Over the grid $\lambda\in\{-2,-1.9,\ldots,0.5\}$ the profile log-likelihood
+of D3 (ML, RT in ms) is maximal at $\widehat\lambda=-1.2$;
+$2\{\ell(-1)-\ell(0)\}=265.5$, so the log scale fits far worse than the
+inverse, and $2\{\ell(\widehat\lambda)-\ell(-1)\}=7.7$, so $\lambda=-1$
+lies just outside the approximate 95\% profile interval, about
+$[-1.36,-1.07]$. We use the conventional $-1000/\mathrm{RT}$. The scale,
+the trimming and the refinements were chosen from the same data.
+
+The full scale-by-scale results are in \texttt{tables/app-lexdec-full.tex}.
+The accompanying scripts and stored outputs give the data for each entry.
+
+\subsection{What the study does not cover}
+\label{sec:si-sim-gaps}
+$O_\varnothing$ was run under the null hypothesis and under the
+alternatives that omit a fixed term. With only a slope omitted it has
+rates on the benchmark's 2000 replicates in the nested and crossed designs
+and in a pilot of 1000 replicates at $n=4000$; it was not run with a whole
+factor omitted, with REML fits under an alternative, or in a constructed
+case with small $r$. REML power of $O$ and the factor processes exists for
+the quadratic term and the slopes only and is not tabulated, and the
+alternatives were not run at every $n$ in every design
+(Section~\ref{sec:si-sim-protocol}). The design with 10 items has a
+reduced grid: 400 replicates under the alternatives at $n=16\,000$, REML
+under the null hypothesis only, no $n=32\,000$, and under the null
+hypothesis 5000 replicates for $O_\varnothing$ and 2000 for the other
+processes. Two deviations of $O_\varnothing$ are not explained: the low
+rate in the design with 10 items at $n=4000$, which new replicates did not
+reproduce, and the cells above the band in the one-level design at
+$n=1000$, which lie inside the band on $10\,000$ replicates, and at
+$n=32\,000$, where no larger $n$ was run. Omitted crossed items and the
+omitted item intercept of the three-level design were not detected by any
+process, and the paper has only a heuristic for this. Rates among singular
+fits are available at $n=250$ and 500 under ML only. In the larger study, non-Gaussian errors
+were simulated in three designs with two error laws at $n\le4000$ only,
+with at least 10 observations per subject, and not under REML. No simulation has non-Gaussian random effects,
+which the null hypothesis allows, and apart from the unequal error
+variances of Section~\ref{sec:si-sim-nongauss} none has a misspecified
+covariance under the null hypothesis. The size of the joint test was
+checked in two designs at $n=1000$ only. Rotations were compared with
+Gaussian draws in the two constructed cases and in the
+application; every other rate of the study uses Gaussian draws.
+\renewcommand{\floatpagefraction}{0.5}

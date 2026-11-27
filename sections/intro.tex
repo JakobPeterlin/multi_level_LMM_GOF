@@ -1,0 +1,85 @@
+\section{Introduction}\label{sec:intro}
+
+In a longitudinal study, an unexplained bend in the mean trajectory and
+an omitted subject-specific slope call for different changes to a mixed
+model. Either can leave a pattern in a plot of cumulative residuals. Such
+a plot shows a \emph{cumulative residual process}: the observations are
+ordered by a fitted prediction, their residuals are added up in that
+order, and the resulting path is compared with simulated paths
+\citep{Su91,stute97,Lin02}. We call the process computed from the data
+the \emph{primary process} and the simulated ones \emph{secondary
+processes}. What a pattern means depends on which residuals are
+accumulated, how the observations are ordered and how the secondary
+processes are generated.
+
+\citet{Pan05} use cumulative residuals to assess generalised linear mixed
+models along covariates or fitted values. For linear mixed models,
+\citet{TangSludPfeiffer2014} compare observed responses with the fitted
+mean over a partition of the covariate space. \citet{LMMpaper} developed
+cumulative residual tests for linear mixed models with one grouping
+factor; their secondary processes multiply the residuals of each
+independent group by a random multiplier.
+
+With several grouping factors, independent groups may be few or absent.
+Throughout, \emph{subjects} are the lowest grouping factor. In a nested
+design they lie within \emph{centres}, and there may be only a few
+centres. In a crossed design every subject meets several \emph{items},
+and the same items link different subjects. We therefore project the
+residuals off all fitted fixed and random design columns together. This
+gives one set of residuals and a family of processes $O_S$ that differ in
+their ordering. The process $O_\varnothing$ orders by the fixed
+prediction; $O_S$ adds the predicted random effects of the factors in a
+nonempty set $S$ and can show a departure along a particular random
+effect. The question is then which arguments for the secondary processes
+need the grouping structure and which need only the projection.
+
+Figure~\ref{fig:intro-projection} shows the test for $O_\varnothing$.
+Giving each subject its own intercept makes the projection remove the
+subject offsets, but not a curvature that the subjects share. With a linear mean, the
+primary path fluctuates among the secondary paths. Adding curvature to the
+same observations produces two sustained excursions. The root Cram\'er--von
+Mises (CvM) statistic measures the size of a whole path by its root mean
+square over the fitted ordering values.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.9\linewidth]{intro-projection.pdf}
+\caption{The test for $O_\varnothing$. Three subjects with offsets
+$-0.8$, $0$ and $0.8$ share 21 equally spaced covariate values $x$; the
+mean is linear in $x$ in A and adds $1.4x^2$ in B. Both panels use the
+same Gaussian errors ($\sigma=0.5$) and order by the fitted line,
+equivalently by $x$. The dark step path is the primary path; the 19 grey
+paths are secondary paths from independent random signs. Each root CvM $p$-value uses all 999
+secondary paths with indicator weights. The fitted slope is positive in
+both samples, so all indicator cuts agree with those of $x$
+(Section~\ref{sec:balanced}).}
+\label{fig:intro-projection}
+\end{figure}
+
+Our results are organised by the ordering; Section~\ref{sec:model}
+defines the model, the processes and the tests.
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{Fixed-prediction ordering} (Section~\ref{sec:fixed-order}).
+The primary process $O_\varnothing$ has a Gaussian limit under independent
+errors with a common variance and bounded fourth moments, Gaussian or
+not, and secondary processes from fresh independent draws of any centred,
+unit-variance law share it (Theorem~\ref{thm:fixed-path}).
+\item \emph{Unit multipliers} (Section~\ref{sec:unit-reference}).
+Multiplying the observed contribution of a whole unit by one random draw
+keeps the dependence within the unit. In balanced designs with complete
+repeated profiles, one multiplier per profile is valid for any covariance
+within a profile, even when the working covariance is wrong
+(Theorem~\ref{thm:whole-profile}).
+\item \emph{Random-effect orderings} (Section~\ref{sec:theory}). Here the
+ordering uses the same errors as the residuals, and we assume Gaussian
+errors. Oracle, primary and secondary processes then share one limit
+(Theorem~\ref{thm:gauss-path}), and Gaussian draws are valid in any
+design as the residual dimension grows
+(Proposition~\ref{prop:gaussian-O-main}): they differ only by a radial
+factor from the exact rotation test (Section~\ref{sec:exact-link}).
+\item \emph{Detection} (Section~\ref{sec:detection}). Mean functions
+describe which departures each ordering can show. A covariance error
+outside the fitted span can inflate the variance of the fixed-prediction
+process while its mean path is zero.
+\end{enumerate}
+Section~\ref{sec:simulations} reports simulations and an analysis of
+crossed lexical-decision data.

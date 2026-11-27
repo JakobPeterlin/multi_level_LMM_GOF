@@ -1,0 +1,217 @@
+# Rscript --vanilla screen_candidates.R <languageR data dir> <faraway data dir> <RDatasets.jl mlmRev dir>
+# languageR 1.6 and faraway 1.0.9 CRAN tarballs (faraway: https://cran.r-project.org/src/contrib/faraway_1.0.9.tar.gz, SHA-256 1074ed85a0cf018fc2fd3e2a48bed666b2fa06b8461b7a3820aeb67b34a52d5d, downloaded 2026-11-17, not kept); mlmRev from ~/.julia/packages/RDatasets/mp1Ef/data/mlmRev (RDatasets.jl); nlme 3.1 from the R installation
+
+========== beginningReaders : n = 7923  cols: Word,Subject,LogRT,Trial,OrthLength,LogFrequency,LogFamilySize,ReadingScore,ProportionOfErrors,PC1,PC2,PC3,PC4 
+ response LogRT : distinct 2712  summary 5.545 7.001 7.329 7.318 7.657 8.294 
+ quantiles 5.545 5.979 7.329 8.232 8.294 
+ most frequent values 7.14834574390007 6.99209642741589 7.09589322109753 counts 13 12 12  share top 0.0016 
+ skewness -0.367  kurtosis 3.271 
+ factor Subject : groups 59  size min/med/max 71 135 180  groups of size 1: 0 
+   within Subject distinct values of Trial : median 135  share of groups with >=2: 1 
+   within Subject distinct values of LogFrequency : median 96  share of groups with >=2: 1 
+   within Subject distinct values of OrthLength : median 10  share of groups with >=2: 1 
+   within Subject distinct values of ReadingScore : median 1  share of groups with >=2: 0 
+ factor Word : groups 184  size min/med/max 27 43 56  groups of size 1: 0 
+   within Word distinct values of Trial : median 34  share of groups with >=2: 1 
+   within Word distinct values of LogFrequency : median 1  share of groups with >=2: 0 
+   within Word distinct values of OrthLength : median 1  share of groups with >=2: 0 
+   within Word distinct values of ReadingScore : median 32  share of groups with >=2: 1 
+
+========== lexdec : n = 1659  cols: Subject,RT,Trial,Sex,NativeLanguage,Correct,PrevType,PrevCorrect,Word,Frequency,FamilySize,SynsetCount,Length,Class,FreqSingular,FreqPlural,DerivEntropy,Complex,rInfl,meanRT,SubjFreq,meanSize,meanWeight,BNCw,BNCc,BNCd,BNCcRatio,BNCdRatio 
+ response RT : distinct 531  summary 5.829 6.215 6.346 6.385 6.502 7.587 
+ quantiles 5.829 5.971 6.346 7.114 7.587 
+ most frequent values 6.352629 6.180017 6.263398 counts 13 11 11  share top 0.0078 
+ skewness 0.992  kurtosis 4.4 
+ factor Subject : groups 21  size min/med/max 79 79 79  groups of size 1: 0 
+   within Subject distinct values of Trial : median 79  share of groups with >=2: 1 
+   within Subject distinct values of Frequency : median 74  share of groups with >=2: 1 
+   within Subject distinct values of NativeLanguage : median 1  share of groups with >=2: 0 
+ factor Word : groups 79  size min/med/max 21 21 21  groups of size 1: 0 
+   within Word distinct values of Trial : median 20  share of groups with >=2: 1 
+   within Word distinct values of Frequency : median 1  share of groups with >=2: 0 
+   within Word distinct values of NativeLanguage : median 2  share of groups with >=2: 1 
+
+========== danish : n = 3326  cols: Subject,Word,Affix,LogRT,PC1,PC2,PrevError,Rank,Sex,ResidSemRating,ResidFamSize,LogWordFreq,LogAffixFreq,LogCUP,LogUP,LogCUPtoEnd 
+ response LogRT : distinct 3089  summary 6.100 6.643 6.748 6.770 6.873 7.752 
+ quantiles 6.100 6.359 6.748 7.398 7.752 
+ most frequent values 6.685786038 6.70638545 6.746412129 counts 8 8 8  share top 0.0024 
+ skewness 0.85  kurtosis 4.768 
+ factor Subject : groups 22  size min/med/max 145 152 155  groups of size 1: 0 
+   within Subject distinct values of Rank : median 152  share of groups with >=2: 1 
+   within Subject distinct values of LogWordFreq : median 126.5  share of groups with >=2: 1 
+ factor Word : groups 156  size min/med/max 16 22 22  groups of size 1: 0 
+   within Word distinct values of Rank : median 21  share of groups with >=2: 1 
+   within Word distinct values of LogWordFreq : median 1  share of groups with >=2: 0 
+
+========== primingHeidPrevRT : n = 832  cols: Subject,Word,Trial,RT,Condition,Rating,Frequency,BaseFrequency,LengthInLetters,FamilySize,NumberOfSynsets,ResponseToPrime,RTtoPrime,RTmin1,RTmin2,RTmin3,RTmin4 
+ response RT : distinct 486  summary 6.040 6.368 6.538 6.582 6.759 7.445 
+ quantiles 6.040 6.115 6.538 7.376 7.445 
+ most frequent values 6.33150184989369 6.45362499889269 6.53958595561767 counts 6 6 6  share top 0.0072 
+ skewness 0.721  kurtosis 3.058 
+ factor Subject : groups 26  size min/med/max 6 34.5 40  groups of size 1: 0 
+   within Subject distinct values of Trial : median 34.5  share of groups with >=2: 1 
+ factor Word : groups 40  size min/med/max 15 21 26  groups of size 1: 0 
+   within Word distinct values of Trial : median 3  share of groups with >=2: 1 
+
+========== selfPacedReadingHeid : n = 1280  cols: Subject,Word,RT,RootFrequency,Condition,Rating,Frequency,BaseFrequency,LengthInLetters,FamilySize,NumberOfSynsets,RT4WordsBack,RT3WordsBack,RT2WordsBack,RT1WordBack,RT1WordLater,RT2WordsLater,RTtoPrime 
+ response RT : distinct 552  summary 2.398 5.617 5.866 5.961 6.269 7.936 
+ quantiles 2.398 5.152 5.866 7.139 7.936 
+ most frequent values 5.73009978297357 5.4510384535657 5.84932477994686 counts 10 9 9  share top 0.0078 
+ skewness 0.291  kurtosis 5.565 
+ factor Subject : groups 32  size min/med/max 40 40 40  groups of size 1: 0 
+   within Subject distinct values of Frequency : median 1  share of groups with >=2: 0 
+ factor Word : groups 40  size min/med/max 32 32 32  groups of size 1: 0 
+   within Word distinct values of Frequency : median 1  share of groups with >=2: 0 
+
+========== jsp (math) : n = 3236  cols: school,class,gender,social,raven,id,english,math,year 
+ response math : distinct 40  summary  1.00 22.00 28.00 26.66 33.00 40.00 
+ quantiles  1  8 28 39 40 
+ most frequent values 30 31 33 counts 189 175 170  share top 0.0584 
+ skewness -0.547  kurtosis 2.732 
+ factor school : groups 49  size min/med/max 16 59 206  groups of size 1: 0 
+   within school distinct values of year : median 3  share of groups with >=2: 1 
+   within school distinct values of raven : median 13  share of groups with >=2: 1 
+ factor class : groups 4  size min/med/max 131 578 1949  groups of size 1: 0 
+   within class distinct values of year : median 3  share of groups with >=2: 1 
+   within class distinct values of raven : median 23.5  share of groups with >=2: 1 
+ factor id : groups 1192  size min/med/max 1 3 3  groups of size 1: 35 
+   within id distinct values of year : median 3  share of groups with >=2: 0.971 
+   within id distinct values of raven : median 1  share of groups with >=2: 0 
+
+========== jsp (english) : n = 3236  cols: school,class,gender,social,raven,id,english,math,year 
+ response english : distinct 98  summary  0.00 31.00 54.00 52.49 75.00 98.00 
+ quantiles  0  5 54 90 98 
+ most frequent values 87 88 78 counts 59 59 57  share top 0.0182 
+ skewness -0.173  kurtosis 1.801 
+ factor school : groups 49  size min/med/max 16 59 206  groups of size 1: 0 
+   within school distinct values of year : median 3  share of groups with >=2: 1 
+   within school distinct values of raven : median 13  share of groups with >=2: 1 
+ factor class : groups 4  size min/med/max 131 578 1949  groups of size 1: 0 
+   within class distinct values of year : median 3  share of groups with >=2: 1 
+   within class distinct values of raven : median 23.5  share of groups with >=2: 1 
+ factor id : groups 1192  size min/med/max 1 3 3  groups of size 1: 35 
+   within id distinct values of year : median 3  share of groups with >=2: 0.971 
+   within id distinct values of raven : median 1  share of groups with >=2: 0 
+
+========== star (math) : n = 24613  cols: id,sch,gr,cltype,hdeg,clad,exp,trace,read,math,ses,schtype,sx,eth,birthq,birthy,yrs,tch 
+ response math : distinct 197  summary 288.0 505.0 557.0 553.7 603.0 774.0 
+ quantiles 288 412 557 699 774 
+ most frequent values 520 626 484 counts 444 384 373  share top 0.018 
+ skewness -0.034  kurtosis 2.528 
+ factor id : groups 11598  size min/med/max 0 2 4  groups of size 1: 4045 
+   within id distinct values of gr : median NA  share of groups with >=2: NA 
+   within id distinct values of exp : median NA  share of groups with >=2: NA 
+   within id distinct values of read : median NA  share of groups with >=2: NA 
+ factor tch : groups 1387  size min/med/max 0 19 44  groups of size 1: 40 
+   within tch distinct values of gr : median NA  share of groups with >=2: NA 
+   within tch distinct values of exp : median NA  share of groups with >=2: NA 
+   within tch distinct values of read : median NA  share of groups with >=2: NA 
+ factor sch : groups 80  size min/med/max 54 290 769  groups of size 1: 0 
+   within sch distinct values of gr : median 4  share of groups with >=2: 0.95 
+   within sch distinct values of exp : median 12  share of groups with >=2: 1 
+   within sch distinct values of read : median 136  share of groups with >=2: 1 
+
+========== star (read) : n = 24262  cols: id,sch,gr,cltype,hdeg,clad,exp,trace,read,math,ses,schtype,sx,eth,birthq,birthy,yrs,tch 
+ response read : distinct 239  summary 315.0 467.0 552.0 539.9 604.0 775.0 
+ quantiles 315 393 552 693 775 
+ most frequent values 604 629 564 counts 501 403 320  share top 0.0206 
+ skewness -0.118  kurtosis 1.936 
+ factor id : groups 11598  size min/med/max 0 2 4  groups of size 1: 4066 
+   within id distinct values of gr : median NA  share of groups with >=2: NA 
+   within id distinct values of exp : median NA  share of groups with >=2: NA 
+ factor tch : groups 1387  size min/med/max 0 19 44  groups of size 1: 42 
+   within tch distinct values of gr : median NA  share of groups with >=2: NA 
+   within tch distinct values of exp : median NA  share of groups with >=2: NA 
+ factor sch : groups 80  size min/med/max 51 289 767  groups of size 1: 0 
+   within sch distinct values of gr : median 4  share of groups with >=2: 0.938 
+   within sch distinct values of exp : median 11.5  share of groups with >=2: 1 
+
+========== Chem97 (score) : n = 31022  cols: lea,school,student,score,gender,age,gcsescore,gcsecnt 
+ response score : distinct 6  summary  0.000  4.000  6.000  5.813  8.000 10.000 
+ quantiles  0  0  6 10 10 
+ most frequent values 10 8 6 counts 6681 6668 5739  share top 0.2154 
+ skewness -0.346  kurtosis 1.921 
+ factor lea : groups 131  size min/med/max 10 160 969  groups of size 1: 0 
+   within lea distinct values of gcsescore : median 70  share of groups with >=2: 1 
+   within lea distinct values of age : median 12  share of groups with >=2: 1 
+ factor school : groups 2410  size min/med/max 1 8 188  groups of size 1: 162 
+   within school distinct values of gcsescore : median 7.5  share of groups with >=2: 0.93 
+   within school distinct values of age : median 6  share of groups with >=2: 0.924 
+
+========== Chem97 (gcsescore) : n = 31022  cols: lea,school,student,score,gender,age,gcsescore,gcsecnt 
+ response gcsescore : distinct 244  summary 0.000 5.750 6.375 6.286 6.900 8.000 
+ quantiles 0.000 3.888 6.375 7.875 8.000 
+ most frequent values 6 7 6.5 counts 1421 1410 932  share top 0.0458 
+ skewness -0.576  kurtosis 3.433 
+ factor lea : groups 131  size min/med/max 10 160 969  groups of size 1: 0 
+   within lea distinct values of age : median 12  share of groups with >=2: 1 
+ factor school : groups 2410  size min/med/max 1 8 188  groups of size 1: 162 
+   within school distinct values of age : median 6  share of groups with >=2: 0.924 
+
+========== ScotsSec : n = 3435  cols: verbal,attain,primary,sex,social,second 
+ response attain : distinct 10  summary  1.000  3.000  5.000  5.679  9.000 10.000 
+ quantiles  1  1  5 10 10 
+ most frequent values 2 10 3 counts 661 657 434  share top 0.1924 
+ skewness 0.158  kurtosis 1.528 
+ factor primary : groups 148  size min/med/max 1 20.5 72  groups of size 1: 7 
+   within primary distinct values of verbal : median 16  share of groups with >=2: 0.953 
+ factor second : groups 19  size min/med/max 92 175 290  groups of size 1: 0 
+   within second distinct values of verbal : median 50  share of groups with >=2: 1 
+
+========== Exam : n = 4059  cols: school,normexam,schgend,schavg,vr,intake,standlrt,sex,type,student 
+ response normexam : distinct 71  summary -3.6660720 -0.6995050  0.0043222 -0.0001138  0.6787592  3.6660912 
+ quantiles -3.666072 -2.291731  0.004322  2.313601  3.666091 
+ most frequent values -0.419801 0.4026692 -0.338842 counts 125 124 119  share top 0.0308 
+ skewness 0.004  kurtosis 2.979 
+ factor school : groups 65  size min/med/max 2 60 198  groups of size 1: 0 
+   within school distinct values of standlrt : median 33  share of groups with >=2: 1 
+
+========== Wafer : n = 400  cols: Wafer,Site,voltage,current 
+ response current : distinct 390  summary  0.7816  3.9260  7.9592  8.3550 12.4410 17.7860 
+ quantiles  0.7816  0.8499  7.9592 17.3621 17.7860 
+ most frequent values 1.0346 1.4158 4.3252 counts 2 2 2  share top 0.005 
+ skewness 0.146  kurtosis 1.68 
+ factor Wafer : groups 10  size min/med/max 40 40 40  groups of size 1: 0 
+   within Wafer distinct values of voltage : median 5  share of groups with >=2: 1 
+ factor Site : groups 8  size min/med/max 50 50 50  groups of size 1: 0 
+   within Site distinct values of voltage : median 5  share of groups with >=2: 1 
+
+========== Spruce : n = 1027  cols: Tree,days,logSize,plot 
+ response logSize : distinct 356  summary 2.230 4.945 5.630 5.548 6.250 7.560 
+ quantiles 2.230 3.243 5.630 7.232 7.560 
+ most frequent values 6.44 6.61 5.28 counts 11 9 8  share top 0.0107 
+ skewness -0.46  kurtosis 2.793 
+ factor plot : groups 4  size min/med/max 156 260 351  groups of size 1: 0 
+   within plot distinct values of days : median 13  share of groups with >=2: 1 
+ factor Tree : groups 79  size min/med/max 13 13 13  groups of size 1: 0 
+   within Tree distinct values of days : median 13  share of groups with >=2: 1 
+
+========== Pixel : n = 102  cols: Dog,Side,day,pixel 
+ response pixel : distinct 95  summary 1034 1054 1088 1087 1110 1161 
+ quantiles 1034 1039 1088 1160 1161 
+ most frequent values 1054.1 1039.8 1053.6 counts 3 2 2  share top 0.0294 
+ skewness 0.214  kurtosis 2.068 
+ factor Dog : groups 10  size min/med/max 4 10 14  groups of size 1: 0 
+   within Dog distinct values of day : median 5  share of groups with >=2: 1 
+ factor Side : groups 2  size min/med/max 51 51 51  groups of size 1: 0 
+   within Side distinct values of day : median 9  share of groups with >=2: 1 
+
+========== Oats : n = 72  cols: Block,Variety,nitro,yield 
+ response yield : distinct 51  summary  53.0  86.0 102.5 104.0 121.2 174.0 
+ quantiles  53.00  57.97 102.50 164.77 174.00 
+ most frequent values 89 70 64 counts 5 3 2  share top 0.0694 
+ skewness 0.263  kurtosis 2.54 
+ factor Block : groups 6  size min/med/max 12 12 12  groups of size 1: 0 
+   within Block distinct values of nitro : median 4  share of groups with >=2: 1 
+ factor Variety : groups 3  size min/med/max 24 24 24  groups of size 1: 0 
+   within Variety distinct values of nitro : median 4  share of groups with >=2: 1 
+              median max     share2
+gr_in_id           2   4 0.62431504
+gr_in_tch          1   1 0.00000000
+cltype_in_tch      1   1 0.00000000
+exp_in_tch         1   1 0.00000000
+sch_in_tch         1   1 0.00000000
+sch_in_id          1   3 0.03408563
+sx_in_tch          2   3 0.97016012
+students 10767 teachers 1374 schools 80 
+students with 1,2,3,4 obs: 4045 2266 1788 2668 

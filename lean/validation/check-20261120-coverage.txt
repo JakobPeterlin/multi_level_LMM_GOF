@@ -1,0 +1,58 @@
+paper 0 Lean check, 2026-11-20 11:06
+command: python3 check.py --built ../paper/Lean
+PASS module list: 313 base modules (closed under import), 46 extension modules
+PASS sources: all 313 vendored modules byte-identical to ../paper/Lean/ResidualProcesses
+PASS no sorry/admit/axiom in 359 sources (74380 + 7123 = 81503 lines)
+PASS built project: the 313 .olean files were compiled from these sources (Lake source hashes and .olean hashes agree)
+PASS Paper0.AuditModel
+PASS Paper0.AuditLimits
+PASS Paper0.AuditStatistics
+PASS Paper0.AuditEstimation
+PASS Paper0.RMarks
+PASS Paper0.TildeCalibration
+PASS Paper0.FKnown
+PASS Paper0.FPerturbation
+PASS Paper0.TildeRepresentation
+PASS Paper0.TildeBL
+PASS Paper0.AuditGaussianO
+PASS Paper0.AuditFPerturbation
+PASS Paper0.AuditFixedPart
+PASS Paper0.NormalisedSecondary
+PASS Paper0.AuditNormalised
+PASS Paper0.QuinticTaylor
+PASS Paper0.ProfileCLT
+PASS Paper0.ProfileMultiplier
+PASS Paper0.ProfileScores
+PASS Paper0.ProfileValidity
+PASS Paper0.ReferenceMoments
+PASS Paper0.ScoreEnvelope
+PASS Paper0.FittedQuintic
+PASS Paper0.ProjectedScore
+PASS Paper0.SmoothReplacement
+PASS Paper0.FittedOrderLimit
+PASS Paper0.ConditionalFit
+PASS Paper0.EnvironmentRanks
+PASS Paper0.GridMaps
+PASS Paper0.HalfspacePatterns
+PASS Paper0.HomogeneousOrdering
+PASS Paper0.IndependentArray
+PASS Paper0.IndicatorBand
+PASS Paper0.IndicatorOracle
+PASS Paper0.IndicatorRate
+PASS Paper0.OracleContrasts
+PASS Paper0.OraclePath
+PASS Paper0.PrefixMoment
+PASS Paper0.WholeProfile
+PASS Paper0.ProfileDesign
+PASS Paper0.ProfileFit
+PASS Paper0.ProfileRanks
+PASS Paper0.RankExample
+PASS Paper0.RelativeOrder
+PASS Paper0.SlopeArguments
+PASS Paper0.SmoothOracleModulus
+PASS axiom audit: 6524 declarations in 359 modules (4794 named, of which 4046 theorems) depend only on propext, Classical.choice, Quot.sound
+PASS PROOF_MAP.md: 429 cited Lean names exist; all 46 labels present (tools/labels.txt and the theorem-like labels of the manuscript in ../paper0)
+Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Mathlib c7765f47afb820bd2999764f62969e3fb42d7214
+sha256 of the 359 sources (sorted by path, concatenated): e4aeea500b46d50ef42ee1209c4f8ad351389d34266b2e01057d4ed388d74dfe
+ALL CHECKS PASSED

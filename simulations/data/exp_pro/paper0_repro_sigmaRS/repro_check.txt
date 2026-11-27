@@ -1,0 +1,1 @@
+640 of 640 rejection-rate cells (H0, n = 250 and 500, five designs, all processes, statistics, scales and rules) identical to the stored paperRS values (rate, replicates and share of singular fits); max |Δrate| = 0

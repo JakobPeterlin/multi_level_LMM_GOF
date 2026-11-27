@@ -1,0 +1,97 @@
+process,weights,KS,CvM,c_sel_KS,c_sel_CvM,KS_norm,CvM_norm,set,model,oscale
+F,indicator,0.069,0.038,NaN,NaN,0.069,0.038,br1,M1 intercepts,sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,indicator,0.032,0.001,NaN,NaN,0.032,0.001,br1,M1 intercepts,sigma
+F,c=1,0.018,0.045,NaN,NaN,0.018,0.045,br1,M1 intercepts,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,c=1,0.001,0.003,NaN,NaN,0.001,0.003,br1,M1 intercepts,sigma
+F,c=2,0.022,0.023,NaN,NaN,0.022,0.023,br1,M1 intercepts,sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+F,c=10,0.087,0.031,NaN,NaN,0.087,0.031,br1,M1 intercepts,sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,c=10,0.029,0.001,NaN,NaN,0.029,0.001,br1,M1 intercepts,sigma
+F,c=100,0.077,0.037,NaN,NaN,0.077,0.037,br1,M1 intercepts,sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,c=100,0.031,0.001,NaN,NaN,0.031,0.001,br1,M1 intercepts,sigma
+F,c=1000,0.074,0.038,NaN,NaN,0.074,0.038,br1,M1 intercepts,sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,c=1000,0.029,0.001,NaN,NaN,0.029,0.001,br1,M1 intercepts,sigma
+F,adaptive,0.074,0.039,1000.0,1000.0,0.074,0.039,br1,M1 intercepts,sigma
+F,minp,0.031,0.035,1.0,2.0,0.031,0.035,br1,M1 intercepts,sigma
+O,adaptive,0.001,0.001,1.0,1000.0,0.001,0.001,br1,M1 intercepts,sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br1,M1 intercepts,sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br1,M1 intercepts,sigma
+O_Subject,adaptive,0.021,0.001,1.0,1000.0,0.021,0.001,br1,M1 intercepts,sigma
+O_Subject,minp,0.002,0.002,1.0,2.0,0.002,0.002,br1,M1 intercepts,sigma
+F,indicator,0.205,0.079,NaN,NaN,0.205,0.079,br1,M2 subject trial slope,sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,indicator,0.003,0.001,NaN,NaN,0.003,0.001,br1,M2 subject trial slope,sigma
+F,c=1,0.064,0.157,NaN,NaN,0.064,0.157,br1,M2 subject trial slope,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,c=1,0.001,0.002,NaN,NaN,0.001,0.002,br1,M2 subject trial slope,sigma
+F,c=2,0.053,0.063,NaN,NaN,0.053,0.063,br1,M2 subject trial slope,sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+F,c=10,0.171,0.075,NaN,NaN,0.171,0.075,br1,M2 subject trial slope,sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,c=10,0.003,0.001,NaN,NaN,0.003,0.001,br1,M2 subject trial slope,sigma
+F,c=100,0.221,0.08,NaN,NaN,0.221,0.08,br1,M2 subject trial slope,sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,c=100,0.003,0.001,NaN,NaN,0.003,0.001,br1,M2 subject trial slope,sigma
+F,c=1000,0.209,0.079,NaN,NaN,0.209,0.079,br1,M2 subject trial slope,sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,c=1000,0.003,0.001,NaN,NaN,0.003,0.001,br1,M2 subject trial slope,sigma
+F,adaptive,0.209,0.082,1000.0,1000.0,0.209,0.082,br1,M2 subject trial slope,sigma
+F,minp,0.093,0.1,2.0,2.0,0.093,0.1,br1,M2 subject trial slope,sigma
+O,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br1,M2 subject trial slope,sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br1,M2 subject trial slope,sigma
+O_Subject,adaptive,0.003,0.001,1000.0,1000.0,0.003,0.001,br1,M2 subject trial slope,sigma
+O_Subject,minp,0.003,0.002,1.0,2.0,0.003,0.002,br1,M2 subject trial slope,sigma
+F,indicator,0.381,0.243,NaN,NaN,0.381,0.243,br1,"M3 subject slopes trial, len, freq",sigma
+O,indicator,0.003,0.001,NaN,NaN,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,indicator,0.003,0.001,NaN,NaN,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,c=1,0.221,0.314,NaN,NaN,0.221,0.314,br1,"M3 subject slopes trial, len, freq",sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,c=2,0.225,0.209,NaN,NaN,0.225,0.209,br1,"M3 subject slopes trial, len, freq",sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,c=10,0.438,0.236,NaN,NaN,0.438,0.236,br1,"M3 subject slopes trial, len, freq",sigma
+O,c=10,0.002,0.001,NaN,NaN,0.002,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,c=10,0.006,0.001,NaN,NaN,0.006,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,c=100,0.342,0.239,NaN,NaN,0.342,0.239,br1,"M3 subject slopes trial, len, freq",sigma
+O,c=100,0.004,0.001,NaN,NaN,0.004,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,c=100,0.003,0.001,NaN,NaN,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,c=1000,0.372,0.243,NaN,NaN,0.372,0.243,br1,"M3 subject slopes trial, len, freq",sigma
+O,c=1000,0.004,0.001,NaN,NaN,0.004,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,c=1000,0.003,0.001,NaN,NaN,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+F,adaptive,0.372,0.246,1000.0,1000.0,0.372,0.246,br1,"M3 subject slopes trial, len, freq",sigma
+F,minp,0.34,0.294,1.0,2.0,0.34,0.294,br1,"M3 subject slopes trial, len, freq",sigma
+O,adaptive,0.002,0.001,1.0,1000.0,0.002,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O,minp,0.003,0.001,1.0,1.0,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Subject,minp,0.001,0.001,1.0,1.0,0.001,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,adaptive,0.003,0.001,1.0,1000.0,0.003,0.001,br1,"M3 subject slopes trial, len, freq",sigma
+O_Word,minp,0.002,0.001,1.0,1.0,0.002,0.001,br1,"M3 subject slopes trial, len, freq",sigma

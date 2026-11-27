@@ -1,0 +1,14 @@
+benchmark cells against stored extraARS/lrt_rates.csv, new run, p (F where computed): 32 cells, replicates equal in 32
+  rej_F_ind    identical in 16 of 16 cells (both defined), max |Δ| 0
+  rej_F_minp   identical in 16 of 16 cells (both defined), max |Δ| 0
+  rej_O_ind    identical in 13 of 32 cells (both defined), max |Δ| 0.0055
+  rej_O_minp   identical in 13 of 32 cells (both defined), max |Δ| 0.0065
+  rej_O1_minp  identical in 15 of 32 cells (both defined), max |Δ| 0.005
+  rej_O2_minp  identical in 15 of 32 cells (both defined), max |Δ| 0.0045
+benchmark cells against stored extraARS/lrt_rates.csv, new run, p_sigma (old normalisation): 32 cells, replicates equal in 32
+  rej_F_ind    identical in 16 of 16 cells (both defined), max |Δ| 0
+  rej_F_minp   identical in 16 of 16 cells (both defined), max |Δ| 0
+  rej_O_ind    identical in 32 of 32 cells (both defined), max |Δ| 0
+  rej_O_minp   identical in 32 of 32 cells (both defined), max |Δ| 0
+  rej_O1_minp  identical in 32 of 32 cells (both defined), max |Δ| 0
+  rej_O2_minp  identical in 32 of 32 cells (both defined), max |Δ| 0

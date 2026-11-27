@@ -1,0 +1,6 @@
+set,model0,model1,stat,ddof,ref,p
+lex3,D1 intercepts,D2 subject trial slope,31.03971835412017,2,mix chi2_1/chi2_2,1.0358550968592121e-7
+lex3,D2 subject trial slope,D3 subject trial and length slopes,24.26048287606477,3,mix chi2_2/chi2_3,1.3716640981794987e-5
+lex3,D3 subject trial and length slopes,D4 D3 + word native-language slope,3.504016194264068,2,mix chi2_1/chi2_2,0.11732276743466943
+lex3,D1 intercepts,D1w D1 + word native-language slope,3.8673415783864584,2,mix chi2_1/chi2_2,0.09692540706376634
+lex3,S3 D3 on the speed scale,S4 D4 on the speed scale,1.1590540708360777,2,mix chi2_1/chi2_2,0.420912522755374

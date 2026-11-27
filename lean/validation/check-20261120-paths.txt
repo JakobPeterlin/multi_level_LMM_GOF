@@ -1,0 +1,104 @@
+paper 0 Lean check, 2026-11-20 13:37
+command: python3 check.py --built ../paper/Lean --full
+PASS module list: 314 base modules (closed under import), 92 extension modules
+PASS sources: all 314 vendored modules byte-identical to ../paper/Lean/ResidualProcesses
+PASS no sorry/admit/axiom in 406 sources (74933 + 11951 = 86884 lines)
+PASS full recompilation: 314 base modules compiled from source
+PASS Paper0.AnchoredIncrements
+PASS Paper0.AuditModel
+PASS Paper0.AuditLimits
+PASS Paper0.AuditStatistics
+PASS Paper0.AuditEstimation
+PASS Paper0.RMarks
+PASS Paper0.TildeCalibration
+PASS Paper0.FKnown
+PASS Paper0.FPerturbation
+PASS Paper0.TildeRepresentation
+PASS Paper0.TildeBL
+PASS Paper0.AuditGaussianO
+PASS Paper0.AuditFPerturbation
+PASS Paper0.AuditFixedPart
+PASS Paper0.NormalisedSecondary
+PASS Paper0.AuditNormalised
+PASS Paper0.ProfileCLT
+PASS Paper0.ProfileMultiplier
+PASS Paper0.ProfileScores
+PASS Paper0.ProfileValidity
+PASS Paper0.WholeProfile
+PASS Paper0.ProfileDesign
+PASS Paper0.ReferenceMoments
+PASS Paper0.BlockLeverage
+PASS Paper0.PrefixMoment
+PASS Paper0.GaussianOrderedMax
+PASS Paper0.ScoreEnvelope
+PASS Paper0.OrderedGaussianBound
+PASS Paper0.SphericalLeverage
+PASS Paper0.BlockKernelEnergy
+PASS Paper0.CellOrderings
+PASS Paper0.QuinticTaylor
+PASS Paper0.FittedQuintic
+PASS Paper0.ProjectedScore
+PASS Paper0.SmoothReplacement
+PASS Paper0.FittedOrderLimit
+PASS Paper0.ConditionalFit
+PASS Paper0.IndependentArray
+PASS Paper0.OracleContrasts
+PASS Paper0.OraclePath
+PASS Paper0.FibrePathLaw
+PASS Paper0.EnvironmentPaths
+PASS Paper0.RandomPathKernel
+PASS Paper0.ConditionalLawDistance
+PASS Paper0.SmoothOracleModulus
+PASS Paper0.StudentisedPath
+PASS Paper0.SmoothFamily
+PASS Paper0.IndicatorOracle
+PASS Paper0.MixedColumnModulus
+PASS Paper0.RightContinuousPaths
+PASS Paper0.ConditionalPaths
+PASS Paper0.GaussianBlockMoments
+PASS Paper0.GaussianQuadraticVariance
+PASS Paper0.CorrectedKernel
+PASS Paper0.CorrectedScoreBounds
+PASS Paper0.CorrectedPartition
+PASS Paper0.MovingGaussian
+PASS Paper0.MinimumRankPower
+PASS Paper0.FittedDrawMoments
+PASS Paper0.MultiplierConsistency
+PASS Paper0.MinimumRankConsistency
+PASS Paper0.UnitGaussianComparison
+PASS Paper0.CorrectedFiniteLaw
+PASS Paper0.CorrectedFiniteLimit
+PASS Paper0.RelativeOrder
+PASS Paper0.SlopeArguments
+PASS Paper0.EmpiricalPercentile
+PASS Paper0.EnvironmentRanks
+PASS Paper0.OracleExperiments
+PASS Paper0.FixedPathLimit
+PASS Paper0.FixedPrediction
+PASS Paper0.GaussianPathCoordinates
+PASS Paper0.GridMaps
+PASS Paper0.HalfspacePatterns
+PASS Paper0.HomogeneousOrdering
+PASS Paper0.IndicatorBand
+PASS Paper0.IndicatorRate
+PASS Paper0.IntegratedSignal
+PASS Paper0.KernelVersion
+PASS Paper0.MeanIndependence
+PASS Paper0.MixedOrderings
+PASS Paper0.RandomOrderingLimit
+PASS Paper0.PrimaryOrderingLimit
+PASS Paper0.OracleOrderingLaw
+PASS Paper0.ProfileFit
+PASS Paper0.RepeatedLayout
+PASS Paper0.ProfileRanks
+PASS Paper0.ProfileGrid
+PASS Paper0.ProfilePercentiles
+PASS Paper0.RandomOrderingTheorem
+PASS Paper0.RankExample
+PASS Paper0.SpectralAction
+PASS axiom audit: 7308 declarations in 406 modules (5365 named, of which 4403 theorems) depend only on propext, Classical.choice, Quot.sound
+PASS PROOF_MAP.md: 493 cited Lean names exist; all 46 labels present (tools/labels.txt and the theorem-like labels of the manuscript in ../paper0)
+Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Mathlib c7765f47afb820bd2999764f62969e3fb42d7214
+sha256 of the 406 sources (sorted by path, concatenated): cec46db0f9fbf68db2013a1096dcdc792158268239ba089a406fe86872ad3739
+ALL CHECKS PASSED

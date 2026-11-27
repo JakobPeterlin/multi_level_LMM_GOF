@@ -1,0 +1,1 @@
+O, O_l and F (where the rerun computed it) of the pilot against the raw chunks of paperRSN / paper0_fixedRSN on the same replicates (1-1000): 40 cells, 2144000 of 2144000 p-values identical (240000 F rows); d identical in 39 of 40 cells

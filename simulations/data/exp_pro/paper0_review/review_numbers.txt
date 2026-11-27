@@ -1,0 +1,96 @@
+# Fifth pass (17 Nov 2026): review computations (scripts/paper0_review_*.jl)
+
+## C1 lexdec parametric bootstrap from the fitted model (500 replicates per model and error scheme; ML refit; B = 999)
+schemes: gauss, iid (resampled standardised residuals), decile (resampled within deciles of X b: keeps the decile means of z,
+i.e. a mean misfit along X b, and the decile SD/skewness), decile_c (as decile, z centred within each decile)
+rejection rates at 0.05, CvM min-p (KS min-p, CvM indicator); joint = min-p over the four projected processes and five scales
+  D1  decile : F 0.328 (0.320, 0.352); O 0.148 (0.112, 0.110); O0 0.342 (0.326, 0.350); O_Subject 0.116 (0.094, 0.096); O_Word 0.324 (0.280, 0.284); joint 0.290 (NaN, NaN)
+  D1  decile_c: F 0.064 (0.048, 0.058); O 0.106 (0.084, 0.070); O0 0.058 (0.052, 0.048); O_Subject 0.072 (0.068, 0.064); O_Word 0.088 (0.076, 0.078); joint 0.098 (NaN, NaN)
+  D1  gauss  : F 0.048 (0.052, 0.050); O 0.060 (0.058, 0.060); O0 0.052 (0.052, 0.052); O_Subject 0.050 (0.042, 0.050); O_Word 0.050 (0.048, 0.044); joint 0.040 (NaN, NaN)
+  D1  iid    : F 0.026 (0.032, 0.038); O 0.054 (0.058, 0.066); O0 0.030 (0.032, 0.030); O_Subject 0.052 (0.054, 0.060); O_Word 0.028 (0.024, 0.034); joint 0.036 (NaN, NaN)
+  D3  decile : F 0.340 (0.314, 0.370); O 0.184 (0.136, 0.120); O0 0.440 (0.392, 0.406); O_Subject 0.166 (0.112, 0.108); O_Word 0.410 (0.364, 0.344); joint 0.372 (NaN, NaN)
+  D3  decile_c: F 0.056 (0.058, 0.054); O 0.096 (0.084, 0.074); O0 0.056 (0.042, 0.046); O_Subject 0.048 (0.056, 0.058); O_Word 0.094 (0.078, 0.086); joint 0.092 (NaN, NaN)
+  D3  gauss  : F 0.042 (0.046, 0.044); O 0.050 (0.038, 0.050); O0 0.056 (0.054, 0.050); O_Subject 0.052 (0.050, 0.046); O_Word 0.064 (0.050, 0.054); joint 0.048 (NaN, NaN)
+  D3  iid    : F 0.064 (0.074, 0.066); O 0.058 (0.064, 0.054); O0 0.042 (0.052, 0.046); O_Subject 0.060 (0.078, 0.062); O_Word 0.046 (0.052, 0.048); joint 0.056 (NaN, NaN)
+  I3  decile : F 0.284 (0.264, 0.310); O 0.068 (0.068, 0.072); O0 0.328 (0.300, 0.348); O_Subject 0.064 (0.060, 0.058); O_Word 0.168 (0.170, 0.174); joint 0.190 (NaN, NaN)
+  I3  decile_c: F 0.064 (0.068, 0.068); O 0.056 (0.048, 0.048); O0 0.072 (0.058, 0.056); O_Subject 0.054 (0.064, 0.060); O_Word 0.052 (0.054, 0.052); joint 0.056 (NaN, NaN)
+  I3  gauss  : F 0.040 (0.054, 0.044); O 0.062 (0.054, 0.058); O0 0.048 (0.054, 0.058); O_Subject 0.064 (0.046, 0.056); O_Word 0.072 (0.068, 0.056); joint 0.054 (NaN, NaN)
+  I3  iid    : F 0.054 (0.058, 0.056); O 0.050 (0.040, 0.046); O0 0.050 (0.050, 0.050); O_Subject 0.058 (0.062, 0.052); O_Word 0.056 (0.054, 0.050); joint 0.056 (NaN, NaN)
+  SE at 0.05 with 500 replicates: 0.0097; 99% band 0.05 ± 0.0251; mean refit+test time 0.19 s
+
+## C2 joint min-p over the projected processes, null size (H0, n = 1000, replicates 1-3000 of paperRSN)
+  crossed  3000 replicates, 4 projected processes: joint CvM 0.052 (SE 0.0040), joint KS 0.053, joint without O0 CvM 0.052; per-process O 0.047, O0 0.046
+  three    3000 replicates, 5 projected processes: joint CvM 0.046 (SE 0.0038), joint KS 0.042, joint without O0 CvM 0.046; per-process O 0.051, O0 0.047
+  check: per-process O min-p equal to paperRSN in 6000 of 6000 replicates
+
+## C4 x1*x2 omitted: RESET (chi2_2) and targeted LRT (chi2_1) on replicates 1-2000 of the x1*x2 data sets; O0, O, F (CvM min-p) on the same replicates
+  single   n= 1000 (2000 reps): RESET 0.440  LRT 0.677 | O0 0.418  O 0.102  F 0.445
+  single   n= 4000 (2000 reps): RESET 0.963  LRT 0.999 | O0 0.958  O 0.238  F 0.962
+  nested   n= 1000 (2000 reps): RESET 0.370  LRT 0.635 | O0 0.286  O 0.079  F 0.363
+  nested   n= 4000 (2000 reps): RESET 0.946  LRT 0.997 | O0 0.833  O 0.107  F 0.922
+  crossed  n= 1000 (2000 reps): RESET 0.465  LRT 0.700 | O0 0.489  O 0.062  F 0.460
+  crossed  n= 4000 (2000 reps): RESET 0.976  LRT 0.999 | O0 0.984  O 0.090  F 0.978
+  finite   n= 1000 (2000 reps): RESET 0.448  LRT 0.688 | O0 0.430  O 0.071  F 0.461
+  finite   n= 4000 (2000 reps): RESET 0.968  LRT 0.999 | O0 0.952  O 0.171  F 0.965
+  three    n= 1000 (2000 reps): RESET 0.401  LRT 0.634 | O0 0.379  O 0.061  F 0.386
+  three    n= 4000 (2000 reps): RESET 0.957  LRT 0.999 | O0 0.930  O 0.068  F 0.950
+  crossfix n= 1000 (2000 reps): RESET 0.428  LRT 0.696 | O0 0.413  O 0.059  F 0.429
+  crossfix n= 4000 (2000 reps): RESET 0.969  LRT 0.998 | O0 0.953  O 0.092  F 0.959
+  failed fits: 0
+
+## C5 the 2023 procedure (rademacher multipliers, P marks / sigma_hat, F_C; B = 999) in the one-level design, replicates 1-2000 of paperRSN
+  CvM rejection rates, 2023 [this paper on the same replicates: normalised R marks, Gaussian draws; F only where recomputed]
+  H0      n= 1000 F    adaptive  2023 0.054 (2000) | this paper 0.052 (2000)
+  H0      n= 1000 F    indicator 2023 0.054 (2000) | this paper 0.051 (2000)
+  H0      n= 1000 F    minp      2023 0.053 (2000) | this paper 0.052 (2000)
+  H0      n= 1000 O    adaptive  2023 0.064 (2000) | this paper 0.053 (2000)
+  H0      n= 1000 O    indicator 2023 0.065 (2000) | this paper 0.053 (2000)
+  H0      n= 1000 O    minp      2023 0.051 (2000) | this paper 0.048 (2000)
+  H0      n= 1000 O_1  adaptive  2023 0.064 (2000) | this paper 0.053 (2000)
+  H0      n= 1000 O_1  indicator 2023 0.065 (2000) | this paper 0.053 (2000)
+  H0      n= 1000 O_1  minp      2023 0.051 (2000) | this paper 0.048 (2000)
+  H0      n= 4000 F    adaptive  2023 0.051 (2000) | this paper --
+  H0      n= 4000 F    indicator 2023 0.051 (2000) | this paper --
+  H0      n= 4000 F    minp      2023 0.055 (2000) | this paper --
+  H0      n= 4000 O    adaptive  2023 0.066 (2000) | this paper 0.052 (2000)
+  H0      n= 4000 O    indicator 2023 0.066 (2000) | this paper 0.052 (2000)
+  H0      n= 4000 O    minp      2023 0.059 (2000) | this paper 0.057 (2000)
+  H0      n= 4000 O_1  adaptive  2023 0.066 (2000) | this paper 0.052 (2000)
+  H0      n= 4000 O_1  indicator 2023 0.066 (2000) | this paper 0.052 (2000)
+  H0      n= 4000 O_1  minp      2023 0.059 (2000) | this paper 0.057 (2000)
+  fixed   n= 1000 F    adaptive  2023 0.236 (2000) | this paper 0.230 (2000)
+  fixed   n= 1000 F    indicator 2023 0.235 (2000) | this paper 0.232 (2000)
+  fixed   n= 1000 F    minp      2023 0.238 (2000) | this paper 0.233 (2000)
+  fixed   n= 1000 O    adaptive  2023 0.079 (2000) | this paper 0.066 (2000)
+  fixed   n= 1000 O    indicator 2023 0.076 (2000) | this paper 0.065 (2000)
+  fixed   n= 1000 O    minp      2023 0.091 (2000) | this paper 0.091 (2000)
+  fixed   n= 1000 O_1  adaptive  2023 0.079 (2000) | this paper 0.066 (2000)
+  fixed   n= 1000 O_1  indicator 2023 0.076 (2000) | this paper 0.065 (2000)
+  fixed   n= 1000 O_1  minp      2023 0.091 (2000) | this paper 0.091 (2000)
+  fixed   n= 4000 F    adaptive  2023 0.732 (2000) | this paper --
+  fixed   n= 4000 F    indicator 2023 0.732 (2000) | this paper --
+  fixed   n= 4000 F    minp      2023 0.723 (2000) | this paper --
+  fixed   n= 4000 O    adaptive  2023 0.130 (2000) | this paper 0.108 (2000)
+  fixed   n= 4000 O    indicator 2023 0.124 (2000) | this paper 0.100 (2000)
+  fixed   n= 4000 O    minp      2023 0.194 (2000) | this paper 0.211 (2000)
+  fixed   n= 4000 O_1  adaptive  2023 0.130 (2000) | this paper 0.108 (2000)
+  fixed   n= 4000 O_1  indicator 2023 0.124 (2000) | this paper 0.100 (2000)
+  fixed   n= 4000 O_1  minp      2023 0.194 (2000) | this paper 0.211 (2000)
+  slope1  n= 1000 F    adaptive  2023 0.053 (2000) | this paper 0.055 (2000)
+  slope1  n= 1000 F    indicator 2023 0.053 (2000) | this paper 0.055 (2000)
+  slope1  n= 1000 F    minp      2023 0.052 (2000) | this paper 0.056 (2000)
+  slope1  n= 1000 O    adaptive  2023 0.153 (2000) | this paper 0.147 (2000)
+  slope1  n= 1000 O    indicator 2023 0.151 (2000) | this paper 0.144 (2000)
+  slope1  n= 1000 O    minp      2023 0.196 (2000) | this paper 0.214 (2000)
+  slope1  n= 1000 O_1  adaptive  2023 0.153 (2000) | this paper 0.147 (2000)
+  slope1  n= 1000 O_1  indicator 2023 0.151 (2000) | this paper 0.144 (2000)
+  slope1  n= 1000 O_1  minp      2023 0.196 (2000) | this paper 0.214 (2000)
+  slope1  n= 4000 F    adaptive  2023 0.052 (2000) | this paper --
+  slope1  n= 4000 F    indicator 2023 0.052 (2000) | this paper --
+  slope1  n= 4000 F    minp      2023 0.059 (2000) | this paper --
+  slope1  n= 4000 O    adaptive  2023 0.386 (2000) | this paper 0.400 (2000)
+  slope1  n= 4000 O    indicator 2023 0.361 (2000) | this paper 0.343 (2000)
+  slope1  n= 4000 O    minp      2023 0.585 (2000) | this paper 0.618 (2000)
+  slope1  n= 4000 O_1  adaptive  2023 0.386 (2000) | this paper 0.400 (2000)
+  slope1  n= 4000 O_1  indicator 2023 0.361 (2000) | this paper 0.343 (2000)
+  slope1  n= 4000 O_1  minp      2023 0.585 (2000) | this paper 0.618 (2000)

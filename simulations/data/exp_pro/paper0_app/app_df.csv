@@ -1,0 +1,34 @@
+set,model,method,process,blocks,df,maxeig
+main,D1 random intercepts,ML,O,1659,1555,NaN
+main,D1 random intercepts,ML,O_Word,1634,1544,0.9977559265526124
+main,D1 random intercepts,ML,O_Subject,1659,1555,NaN
+main,D2 + subject trial slope,ML,O,1659,1535,NaN
+main,D2 + subject trial slope,ML,O_Word,1634,1532,0.9999862533486268
+main,D2 + subject trial slope,ML,O_Subject,1659,1535,NaN
+main,D3 + subject length slope,ML,O,1659,1516,NaN
+main,D3 + subject length slope,ML,O_Word,1634,1516,0.9999282429298153
+main,D3 + subject length slope,ML,O_Subject,1659,1516,NaN
+reml,D1 random intercepts,REML,O,1659,1555,NaN
+reml,D1 random intercepts,REML,O_Word,1634,1544,0.9977559265526119
+reml,D1 random intercepts,REML,O_Subject,1659,1555,NaN
+reml,D2 + subject trial slope,REML,O,1659,1535,NaN
+reml,D2 + subject trial slope,REML,O_Word,1634,1532,0.9999862533486266
+reml,D2 + subject trial slope,REML,O_Subject,1659,1535,NaN
+reml,D3 + subject length slope,REML,O,1659,1516,NaN
+reml,D3 + subject length slope,REML,O_Word,1634,1516,0.9999282429298154
+reml,D3 + subject length slope,REML,O_Subject,1659,1516,NaN
+inverse,S1 random intercepts,ML,O,1659,1555,NaN
+inverse,S1 random intercepts,ML,O_Word,1634,1544,0.997755926552612
+inverse,S1 random intercepts,ML,O_Subject,1659,1555,NaN
+inverse,S2 + subject trial slope,ML,O,1659,1535,NaN
+inverse,S2 + subject trial slope,ML,O_Word,1634,1532,0.9999862533486268
+inverse,S2 + subject trial slope,ML,O_Subject,1659,1535,NaN
+inverse,S3 + subject length slope,ML,O,1659,1516,NaN
+inverse,S3 + subject length slope,ML,O_Word,1634,1516,0.9999282429298155
+inverse,S3 + subject length slope,ML,O_Subject,1659,1516,NaN
+trimmed,D3 + subject length slope,ML,O,1581,1438,NaN
+trimmed,D3 + subject length slope,ML,O_Word,1559,1438,0.9997608668372683
+trimmed,D3 + subject length slope,ML,O_Subject,1581,1438,NaN
+word slope,D4 + word native-language slope,ML,O,1659,1439,NaN
+word slope,D4 + word native-language slope,ML,O_Word,1634,1439,0.9999275578736093
+word slope,D4 + word native-language slope,ML,O_Subject,1659,1439,NaN

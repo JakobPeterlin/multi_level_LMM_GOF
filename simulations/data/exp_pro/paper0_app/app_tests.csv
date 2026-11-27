@@ -1,0 +1,353 @@
+set,model,method,process,weights,KS,CvM,KS_sigma,CvM_sigma,c_sel_KS,c_sel_CvM,oscale
+main,D1 random intercepts,ML,F,indicator,0.145,0.115,0.145,0.115,NaN,NaN,norm
+main,D1 random intercepts,ML,O,indicator,0.009,0.002,0.008,0.002,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,indicator,0.003,0.006,0.002,0.006,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,indicator,0.054,0.019,0.053,0.018,NaN,NaN,norm
+main,D1 random intercepts,ML,F,c=1,0.089,0.077,0.089,0.077,NaN,NaN,norm
+main,D1 random intercepts,ML,O,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,c=1,0.013,0.009,0.012,0.009,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+main,D1 random intercepts,ML,F,c=2,0.122,0.067,0.122,0.067,NaN,NaN,norm
+main,D1 random intercepts,ML,O,c=2,0.003,0.002,0.003,0.002,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,c=2,0.007,0.008,0.007,0.008,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,c=2,0.003,0.012,0.003,0.012,NaN,NaN,norm
+main,D1 random intercepts,ML,F,c=10,0.108,0.11,0.108,0.11,NaN,NaN,norm
+main,D1 random intercepts,ML,O,c=10,0.01,0.002,0.01,0.002,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,c=10,0.001,0.006,0.001,0.006,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,c=10,0.046,0.022,0.046,0.022,NaN,NaN,norm
+main,D1 random intercepts,ML,F,c=100,0.151,0.116,0.151,0.116,NaN,NaN,norm
+main,D1 random intercepts,ML,O,c=100,0.014,0.002,0.014,0.002,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,c=100,0.002,0.006,0.002,0.006,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,c=100,0.06,0.019,0.059,0.019,NaN,NaN,norm
+main,D1 random intercepts,ML,F,c=1000,0.142,0.115,0.142,0.115,NaN,NaN,norm
+main,D1 random intercepts,ML,O,c=1000,0.01,0.002,0.01,0.002,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Word,c=1000,0.002,0.006,0.002,0.006,NaN,NaN,norm
+main,D1 random intercepts,ML,O_Subject,c=1000,0.048,0.018,0.047,0.018,NaN,NaN,norm
+main,D1 random intercepts,ML,F,adaptive,0.143,0.116,0.143,0.116,1000.0,1000.0,norm
+main,D1 random intercepts,ML,F,minp,0.157,0.113,0.157,0.113,1.0,2.0,norm
+main,D1 random intercepts,ML,O,adaptive,0.004,0.001,0.004,0.001,1.0,1.0,norm
+main,D1 random intercepts,ML,O,minp,0.003,0.002,0.003,0.002,1.0,1.0,norm
+main,D1 random intercepts,ML,O_Word,adaptive,0.002,0.006,0.002,0.006,1000.0,1000.0,norm
+main,D1 random intercepts,ML,O_Word,minp,0.004,0.01,0.004,0.01,10.0,10.0,norm
+main,D1 random intercepts,ML,O_Subject,adaptive,0.037,0.013,0.036,0.013,1.0,1.0,norm
+main,D1 random intercepts,ML,O_Subject,minp,0.002,0.004,0.002,0.004,1.0,1.0,norm
+main,D2 + subject trial slope,ML,F,indicator,0.074,0.074,0.074,0.074,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,indicator,0.046,0.003,0.046,0.003,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,indicator,0.001,0.006,0.001,0.006,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,indicator,0.19,0.033,0.19,0.032,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,c=1,0.137,0.146,0.137,0.146,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,c=1,0.007,0.005,0.007,0.005,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,c=1,0.006,0.003,0.006,0.003,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,c=2,0.092,0.07,0.092,0.07,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,c=2,0.006,0.002,0.006,0.002,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,c=2,0.004,0.007,0.004,0.007,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,c=2,0.011,0.016,0.011,0.016,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,c=10,0.076,0.073,0.076,0.073,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,c=10,0.036,0.003,0.035,0.003,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,c=10,0.001,0.005,0.001,0.005,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,c=10,0.104,0.039,0.103,0.038,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,c=100,0.064,0.071,0.064,0.071,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,c=100,0.061,0.003,0.061,0.003,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,c=100,0.001,0.006,0.001,0.006,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,c=100,0.158,0.035,0.158,0.034,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,c=1000,0.068,0.074,0.068,0.074,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O,c=1000,0.062,0.003,0.061,0.003,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Word,c=1000,0.001,0.006,0.001,0.006,NaN,NaN,norm
+main,D2 + subject trial slope,ML,O_Subject,c=1000,0.195,0.034,0.195,0.033,NaN,NaN,norm
+main,D2 + subject trial slope,ML,F,adaptive,0.068,0.074,0.068,0.074,1000.0,1000.0,norm
+main,D2 + subject trial slope,ML,F,minp,0.119,0.118,0.119,0.118,100.0,2.0,norm
+main,D2 + subject trial slope,ML,O,adaptive,0.009,0.001,0.009,0.001,1.0,1.0,norm
+main,D2 + subject trial slope,ML,O,minp,0.004,0.002,0.004,0.002,1.0,1.0,norm
+main,D2 + subject trial slope,ML,O_Word,adaptive,0.001,0.006,0.001,0.006,1000.0,1000.0,norm
+main,D2 + subject trial slope,ML,O_Word,minp,0.003,0.008,0.003,0.008,10.0,1.0,norm
+main,D2 + subject trial slope,ML,O_Subject,adaptive,0.077,0.018,0.076,0.017,1.0,1.0,norm
+main,D2 + subject trial slope,ML,O_Subject,minp,0.015,0.007,0.015,0.007,1.0,1.0,norm
+main,D3 + subject length slope,ML,F,indicator,0.057,0.049,0.057,0.049,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,indicator,0.188,0.204,0.184,0.202,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,indicator,0.001,0.005,0.001,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,indicator,0.36,0.4,0.356,0.4,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,c=1,0.127,0.129,0.127,0.129,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,c=1,0.015,0.005,0.015,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,c=1,0.005,0.005,0.005,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,c=1,0.216,0.082,0.215,0.082,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,c=2,0.07,0.049,0.07,0.049,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,c=2,0.051,0.126,0.051,0.126,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,c=2,0.004,0.006,0.004,0.006,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,c=2,0.119,0.452,0.118,0.451,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,c=10,0.054,0.052,0.054,0.052,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,c=10,0.072,0.255,0.07,0.255,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,c=10,0.001,0.005,0.001,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,c=10,0.32,0.476,0.318,0.474,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,c=100,0.05,0.049,0.05,0.049,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,c=100,0.143,0.211,0.141,0.21,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,c=100,0.001,0.005,0.001,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,c=100,0.326,0.415,0.323,0.414,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,c=1000,0.053,0.049,0.053,0.049,NaN,NaN,norm
+main,D3 + subject length slope,ML,O,c=1000,0.168,0.204,0.168,0.203,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Word,c=1000,0.001,0.005,0.001,0.005,NaN,NaN,norm
+main,D3 + subject length slope,ML,O_Subject,c=1000,0.353,0.404,0.353,0.403,NaN,NaN,norm
+main,D3 + subject length slope,ML,F,adaptive,0.053,0.049,0.053,0.049,1000.0,1000.0,norm
+main,D3 + subject length slope,ML,F,minp,0.105,0.088,0.105,0.088,100.0,2.0,norm
+main,D3 + subject length slope,ML,O,adaptive,0.168,0.089,0.168,0.089,1000.0,1.0,norm
+main,D3 + subject length slope,ML,O,minp,0.034,0.009,0.034,0.009,1.0,1.0,norm
+main,D3 + subject length slope,ML,O_Word,adaptive,0.001,0.005,0.001,0.005,1000.0,1000.0,norm
+main,D3 + subject length slope,ML,O_Word,minp,0.002,0.008,0.002,0.008,10.0,1.0,norm
+main,D3 + subject length slope,ML,O_Subject,adaptive,0.355,0.406,0.355,0.405,1000.0,1000.0,norm
+main,D3 + subject length slope,ML,O_Subject,minp,0.225,0.155,0.223,0.155,2.0,1.0,norm
+reml,D1 random intercepts,REML,F,indicator,0.127,0.115,0.127,0.115,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,indicator,0.009,0.002,0.009,0.002,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,indicator,0.003,0.006,0.003,0.006,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,indicator,0.055,0.019,0.055,0.019,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,c=1,0.089,0.076,0.089,0.076,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,c=1,0.013,0.009,0.013,0.009,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,c=2,0.117,0.066,0.117,0.066,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,c=2,0.003,0.002,0.003,0.002,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,c=2,0.007,0.008,0.007,0.008,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,c=2,0.003,0.013,0.003,0.013,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,c=10,0.105,0.111,0.105,0.111,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,c=10,0.01,0.002,0.01,0.002,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,c=10,0.001,0.006,0.001,0.006,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,c=10,0.046,0.022,0.046,0.022,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,c=100,0.143,0.117,0.143,0.117,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,c=100,0.014,0.002,0.014,0.002,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,c=100,0.002,0.006,0.002,0.006,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,c=100,0.055,0.02,0.055,0.02,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,c=1000,0.13,0.115,0.13,0.115,NaN,NaN,norm
+reml,D1 random intercepts,REML,O,c=1000,0.009,0.002,0.009,0.002,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Word,c=1000,0.002,0.006,0.002,0.006,NaN,NaN,norm
+reml,D1 random intercepts,REML,O_Subject,c=1000,0.044,0.019,0.044,0.019,NaN,NaN,norm
+reml,D1 random intercepts,REML,F,adaptive,0.13,0.116,0.13,0.116,1000.0,1000.0,norm
+reml,D1 random intercepts,REML,F,minp,0.155,0.113,0.155,0.113,1.0,2.0,norm
+reml,D1 random intercepts,REML,O,adaptive,0.003,0.001,0.003,0.001,1.0,1.0,norm
+reml,D1 random intercepts,REML,O,minp,0.003,0.002,0.003,0.002,1.0,1.0,norm
+reml,D1 random intercepts,REML,O_Word,adaptive,0.002,0.006,0.002,0.006,1000.0,1000.0,norm
+reml,D1 random intercepts,REML,O_Word,minp,0.004,0.01,0.004,0.01,10.0,10.0,norm
+reml,D1 random intercepts,REML,O_Subject,adaptive,0.035,0.013,0.035,0.013,1.0,1.0,norm
+reml,D1 random intercepts,REML,O_Subject,minp,0.002,0.004,0.002,0.004,1.0,1.0,norm
+reml,D2 + subject trial slope,REML,F,indicator,0.074,0.073,0.074,0.073,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,indicator,0.069,0.003,0.069,0.003,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,indicator,0.001,0.006,0.001,0.006,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,indicator,0.162,0.033,0.162,0.033,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,c=1,0.132,0.138,0.132,0.138,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,c=1,0.001,0.001,0.001,0.001,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,c=1,0.007,0.005,0.007,0.005,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,c=1,0.006,0.003,0.006,0.003,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,c=2,0.09,0.066,0.09,0.066,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,c=2,0.006,0.002,0.006,0.002,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,c=2,0.004,0.007,0.004,0.007,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,c=2,0.011,0.016,0.011,0.016,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,c=10,0.075,0.073,0.075,0.073,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,c=10,0.04,0.003,0.04,0.003,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,c=10,0.001,0.005,0.001,0.005,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,c=10,0.106,0.04,0.106,0.04,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,c=100,0.063,0.071,0.063,0.071,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,c=100,0.065,0.003,0.065,0.003,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,c=100,0.001,0.006,0.001,0.006,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,c=100,0.15,0.036,0.15,0.036,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,c=1000,0.069,0.072,0.069,0.072,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O,c=1000,0.061,0.003,0.062,0.003,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Word,c=1000,0.001,0.006,0.001,0.006,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,O_Subject,c=1000,0.148,0.035,0.148,0.035,NaN,NaN,norm
+reml,D2 + subject trial slope,REML,F,adaptive,0.069,0.072,0.069,0.072,1000.0,1000.0,norm
+reml,D2 + subject trial slope,REML,F,minp,0.117,0.111,0.117,0.111,100.0,2.0,norm
+reml,D2 + subject trial slope,REML,O,adaptive,0.008,0.001,0.008,0.001,1.0,1.0,norm
+reml,D2 + subject trial slope,REML,O,minp,0.004,0.002,0.004,0.002,1.0,1.0,norm
+reml,D2 + subject trial slope,REML,O_Word,adaptive,0.001,0.006,0.001,0.006,1000.0,1000.0,norm
+reml,D2 + subject trial slope,REML,O_Word,minp,0.003,0.008,0.003,0.008,10.0,1.0,norm
+reml,D2 + subject trial slope,REML,O_Subject,adaptive,0.076,0.017,0.076,0.017,1.0,1.0,norm
+reml,D2 + subject trial slope,REML,O_Subject,minp,0.015,0.007,0.015,0.007,1.0,1.0,norm
+reml,D3 + subject length slope,REML,F,indicator,0.056,0.049,0.056,0.049,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,indicator,0.094,0.191,0.094,0.191,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,indicator,0.001,0.005,0.001,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,indicator,0.27,0.386,0.27,0.386,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,c=1,0.123,0.129,0.123,0.129,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,c=1,0.015,0.005,0.015,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,c=1,0.005,0.005,0.005,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,c=1,0.216,0.083,0.216,0.083,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,c=2,0.068,0.05,0.068,0.05,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,c=2,0.053,0.127,0.053,0.127,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,c=2,0.004,0.006,0.004,0.006,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,c=2,0.112,0.457,0.112,0.457,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,c=10,0.054,0.051,0.054,0.051,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,c=10,0.062,0.245,0.062,0.245,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,c=10,0.001,0.005,0.001,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,c=10,0.285,0.459,0.285,0.46,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,c=100,0.049,0.049,0.049,0.049,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,c=100,0.078,0.211,0.078,0.211,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,c=100,0.001,0.005,0.001,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,c=100,0.256,0.408,0.256,0.408,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,c=1000,0.054,0.049,0.054,0.049,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O,c=1000,0.085,0.191,0.085,0.191,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Word,c=1000,0.001,0.005,0.001,0.005,NaN,NaN,norm
+reml,D3 + subject length slope,REML,O_Subject,c=1000,0.254,0.391,0.254,0.391,NaN,NaN,norm
+reml,D3 + subject length slope,REML,F,adaptive,0.054,0.049,0.054,0.049,1000.0,1000.0,norm
+reml,D3 + subject length slope,REML,F,minp,0.105,0.089,0.105,0.089,100.0,100.0,norm
+reml,D3 + subject length slope,REML,O,adaptive,0.085,0.09,0.085,0.09,1000.0,1.0,norm
+reml,D3 + subject length slope,REML,O,minp,0.035,0.009,0.035,0.009,1.0,1.0,norm
+reml,D3 + subject length slope,REML,O_Word,adaptive,0.001,0.005,0.001,0.005,1000.0,1000.0,norm
+reml,D3 + subject length slope,REML,O_Word,minp,0.002,0.008,0.002,0.008,10.0,1.0,norm
+reml,D3 + subject length slope,REML,O_Subject,adaptive,0.26,0.393,0.26,0.393,1000.0,1000.0,norm
+reml,D3 + subject length slope,REML,O_Subject,minp,0.213,0.153,0.213,0.153,2.0,1.0,norm
+inverse,S1 random intercepts,ML,F,indicator,0.13,0.246,0.13,0.246,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,indicator,0.715,0.734,0.713,0.731,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,indicator,0.063,0.229,0.063,0.229,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,indicator,0.582,0.736,0.58,0.736,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,c=1,0.318,0.512,0.318,0.512,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,c=1,0.768,0.687,0.768,0.685,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,c=1,0.42,0.532,0.42,0.532,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,c=1,0.677,0.582,0.677,0.581,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,c=2,0.237,0.261,0.237,0.261,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,c=2,0.723,0.727,0.722,0.726,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,c=2,0.228,0.345,0.225,0.345,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,c=2,0.715,0.78,0.712,0.78,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,c=10,0.148,0.252,0.148,0.252,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,c=10,0.75,0.782,0.749,0.78,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,c=10,0.07,0.236,0.07,0.234,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,c=10,0.742,0.718,0.741,0.717,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,c=100,0.13,0.257,0.13,0.257,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,c=100,0.654,0.729,0.653,0.728,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,c=100,0.055,0.233,0.054,0.233,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,c=100,0.671,0.694,0.668,0.692,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,c=1000,0.135,0.249,0.135,0.249,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O,c=1000,0.695,0.73,0.694,0.728,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Word,c=1000,0.068,0.23,0.066,0.229,NaN,NaN,norm
+inverse,S1 random intercepts,ML,O_Subject,c=1000,0.663,0.735,0.66,0.735,NaN,NaN,norm
+inverse,S1 random intercepts,ML,F,adaptive,0.135,0.249,0.135,0.249,1000.0,1000.0,norm
+inverse,S1 random intercepts,ML,F,minp,0.213,0.357,0.213,0.357,100.0,1000.0,norm
+inverse,S1 random intercepts,ML,O,adaptive,0.695,0.731,0.694,0.729,1000.0,1000.0,norm
+inverse,S1 random intercepts,ML,O,minp,0.829,0.842,0.828,0.841,100.0,1.0,norm
+inverse,S1 random intercepts,ML,O_Word,adaptive,0.068,0.23,0.066,0.229,1000.0,1000.0,norm
+inverse,S1 random intercepts,ML,O_Word,minp,0.108,0.325,0.107,0.324,100.0,1000.0,norm
+inverse,S1 random intercepts,ML,O_Subject,adaptive,0.663,0.732,0.66,0.729,1000.0,100.0,norm
+inverse,S1 random intercepts,ML,O_Subject,minp,0.836,0.744,0.834,0.744,1000.0,1.0,norm
+inverse,S2 + subject trial slope,ML,F,indicator,0.127,0.13,0.127,0.13,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,indicator,0.316,0.796,0.313,0.795,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,indicator,0.066,0.187,0.066,0.186,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,indicator,0.629,0.894,0.629,0.892,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,c=1,0.22,0.438,0.22,0.438,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,c=1,0.846,0.778,0.846,0.776,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,c=1,0.348,0.486,0.347,0.485,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,c=1,0.723,0.624,0.723,0.623,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,c=2,0.124,0.15,0.124,0.15,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,c=2,0.841,0.807,0.841,0.806,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,c=2,0.161,0.274,0.161,0.271,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,c=2,0.779,0.813,0.779,0.811,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,c=10,0.101,0.14,0.101,0.14,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,c=10,0.484,0.83,0.484,0.83,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,c=10,0.091,0.197,0.091,0.197,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,c=10,0.642,0.928,0.641,0.928,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,c=100,0.124,0.132,0.124,0.132,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,c=100,0.255,0.799,0.252,0.798,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,c=100,0.086,0.183,0.086,0.183,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,c=100,0.627,0.903,0.626,0.903,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,c=1000,0.118,0.133,0.118,0.133,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O,c=1000,0.297,0.798,0.297,0.798,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Word,c=1000,0.094,0.185,0.094,0.185,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,O_Subject,c=1000,0.64,0.902,0.64,0.9,NaN,NaN,norm
+inverse,S2 + subject trial slope,ML,F,adaptive,0.119,0.133,0.119,0.133,1000.0,1000.0,norm
+inverse,S2 + subject trial slope,ML,F,minp,0.171,0.213,0.171,0.213,10.0,100.0,norm
+inverse,S2 + subject trial slope,ML,O,adaptive,0.298,0.798,0.298,0.798,1000.0,1000.0,norm
+inverse,S2 + subject trial slope,ML,O,minp,0.405,0.91,0.403,0.908,100.0,1.0,norm
+inverse,S2 + subject trial slope,ML,O_Word,adaptive,0.094,0.185,0.094,0.185,1000.0,1000.0,norm
+inverse,S2 + subject trial slope,ML,O_Word,minp,0.159,0.266,0.159,0.266,100.0,100.0,norm
+inverse,S2 + subject trial slope,ML,O_Subject,adaptive,0.64,0.902,0.64,0.9,1000.0,1000.0,norm
+inverse,S2 + subject trial slope,ML,O_Subject,minp,0.811,0.779,0.81,0.777,100.0,1.0,norm
+inverse,S3 + subject length slope,ML,F,indicator,0.095,0.114,0.095,0.114,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,indicator,0.282,0.402,0.281,0.401,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,indicator,0.103,0.205,0.103,0.205,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,indicator,0.487,0.402,0.487,0.402,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,c=1,0.22,0.483,0.22,0.483,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,c=1,0.26,0.399,0.26,0.396,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,c=1,0.376,0.521,0.376,0.521,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,c=1,0.323,0.614,0.323,0.614,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,c=2,0.116,0.146,0.116,0.146,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,c=2,0.237,0.515,0.237,0.514,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,c=2,0.178,0.312,0.178,0.312,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,c=2,0.316,0.505,0.316,0.505,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,c=10,0.081,0.114,0.081,0.114,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,c=10,0.388,0.457,0.387,0.456,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,c=10,0.113,0.223,0.113,0.223,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,c=10,0.739,0.476,0.738,0.476,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,c=100,0.088,0.111,0.088,0.111,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,c=100,0.253,0.419,0.252,0.417,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,c=100,0.122,0.211,0.121,0.209,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,c=100,0.549,0.407,0.547,0.405,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,c=1000,0.099,0.116,0.099,0.116,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O,c=1000,0.279,0.405,0.279,0.405,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Word,c=1000,0.106,0.205,0.105,0.205,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,O_Subject,c=1000,0.577,0.4,0.577,0.399,NaN,NaN,norm
+inverse,S3 + subject length slope,ML,F,adaptive,0.099,0.116,0.099,0.116,1000.0,1000.0,norm
+inverse,S3 + subject length slope,ML,F,minp,0.156,0.178,0.156,0.178,10.0,100.0,norm
+inverse,S3 + subject length slope,ML,O,adaptive,0.279,0.408,0.279,0.408,1000.0,1000.0,norm
+inverse,S3 + subject length slope,ML,O,minp,0.378,0.565,0.378,0.561,2.0,1.0,norm
+inverse,S3 + subject length slope,ML,O_Word,adaptive,0.106,0.205,0.105,0.205,1000.0,1000.0,norm
+inverse,S3 + subject length slope,ML,O_Word,minp,0.19,0.292,0.189,0.292,1000.0,1000.0,norm
+inverse,S3 + subject length slope,ML,O_Subject,adaptive,0.579,0.403,0.579,0.401,1000.0,1000.0,norm
+inverse,S3 + subject length slope,ML,O_Subject,minp,0.5,0.576,0.5,0.574,2.0,1000.0,norm
+trimmed,D3 + subject length slope,ML,F,indicator,0.162,0.07,0.162,0.07,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,indicator,0.411,0.361,0.41,0.36,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,indicator,0.31,0.211,0.309,0.209,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,indicator,0.848,0.919,0.847,0.919,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,c=1,0.296,0.23,0.296,0.23,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,c=1,0.067,0.029,0.067,0.029,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,c=1,0.182,0.157,0.181,0.156,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,c=1,0.439,0.237,0.439,0.236,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,c=2,0.115,0.091,0.115,0.091,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,c=2,0.234,0.159,0.234,0.159,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,c=2,0.176,0.164,0.175,0.164,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,c=2,0.566,0.691,0.566,0.691,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,c=10,0.168,0.065,0.168,0.065,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,c=10,0.313,0.384,0.31,0.384,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,c=10,0.279,0.216,0.279,0.215,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,c=10,0.724,0.926,0.723,0.926,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,c=100,0.203,0.066,0.203,0.066,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,c=100,0.428,0.367,0.425,0.366,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,c=100,0.294,0.226,0.292,0.224,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,c=100,0.831,0.918,0.828,0.918,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,c=1000,0.172,0.068,0.172,0.068,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O,c=1000,0.433,0.36,0.432,0.36,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Word,c=1000,0.299,0.216,0.299,0.214,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,O_Subject,c=1000,0.826,0.919,0.825,0.919,NaN,NaN,norm
+trimmed,D3 + subject length slope,ML,F,adaptive,0.172,0.069,0.172,0.069,1000.0,1000.0,norm
+trimmed,D3 + subject length slope,ML,F,minp,0.186,0.115,0.186,0.115,2.0,10.0,norm
+trimmed,D3 + subject length slope,ML,O,adaptive,0.433,0.361,0.432,0.361,1000.0,1000.0,norm
+trimmed,D3 + subject length slope,ML,O,minp,0.14,0.058,0.14,0.058,1.0,1.0,norm
+trimmed,D3 + subject length slope,ML,O_Word,adaptive,0.299,0.217,0.299,0.215,1000.0,1000.0,norm
+trimmed,D3 + subject length slope,ML,O_Word,minp,0.277,0.217,0.275,0.216,2.0,1.0,norm
+trimmed,D3 + subject length slope,ML,O_Subject,adaptive,0.828,0.922,0.827,0.922,1000.0,1000.0,norm
+trimmed,D3 + subject length slope,ML,O_Subject,minp,0.663,0.403,0.663,0.401,1.0,1.0,norm
+word slope,D4 + word native-language slope,ML,F,indicator,0.108,0.171,0.108,0.171,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,indicator,0.491,0.67,0.49,0.668,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,indicator,0.222,0.301,0.222,0.3,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,indicator,0.461,0.29,0.458,0.289,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,c=1,0.322,0.266,0.322,0.266,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,c=1,0.412,0.299,0.412,0.299,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,c=1,0.177,0.099,0.177,0.098,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,c=1,0.458,0.837,0.456,0.837,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,c=2,0.279,0.183,0.279,0.183,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,c=2,0.383,0.765,0.382,0.765,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,c=2,0.183,0.206,0.181,0.206,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,c=2,0.25,0.311,0.249,0.311,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,c=10,0.175,0.193,0.175,0.193,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,c=10,0.235,0.699,0.235,0.699,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,c=10,0.134,0.273,0.134,0.273,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,c=10,0.445,0.289,0.444,0.289,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,c=100,0.151,0.171,0.151,0.171,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,c=100,0.402,0.656,0.4,0.656,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,c=100,0.185,0.31,0.184,0.31,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,c=100,0.507,0.296,0.507,0.294,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,c=1000,0.143,0.172,0.143,0.172,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O,c=1000,0.467,0.667,0.466,0.666,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Word,c=1000,0.212,0.302,0.211,0.3,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,O_Subject,c=1000,0.489,0.292,0.489,0.292,NaN,NaN,norm
+word slope,D4 + word native-language slope,ML,F,adaptive,0.143,0.173,0.143,0.173,1000.0,1000.0,norm
+word slope,D4 + word native-language slope,ML,F,minp,0.248,0.277,0.248,0.277,1000.0,100.0,norm
+word slope,D4 + word native-language slope,ML,O,adaptive,0.469,0.67,0.468,0.669,1000.0,1000.0,norm
+word slope,D4 + word native-language slope,ML,O,minp,0.387,0.458,0.387,0.458,10.0,1.0,norm
+word slope,D4 + word native-language slope,ML,O_Word,adaptive,0.212,0.302,0.211,0.3,1000.0,1000.0,norm
+word slope,D4 + word native-language slope,ML,O_Word,minp,0.25,0.176,0.25,0.174,10.0,1.0,norm
+word slope,D4 + word native-language slope,ML,O_Subject,adaptive,0.493,0.297,0.493,0.297,1000.0,1000.0,norm
+word slope,D4 + word native-language slope,ML,O_Subject,minp,0.434,0.473,0.432,0.473,2.0,10.0,norm

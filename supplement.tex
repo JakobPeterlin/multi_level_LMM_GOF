@@ -1,0 +1,164 @@
+% Supplementary Information (article class): proofs, simulations, formal verification.
+% The paper's labels are read with the prefix M- through xr.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+
+\usepackage{amsmath}
+\usepackage{amsthm}% load before newtxmath, as the newtx documentation requires
+\usepackage{newtxtext}
+\usepackage[subscriptcorrection]{newtxmath}
+\usepackage{bm,mathrsfs}
+\usepackage{graphicx,xcolor,booktabs,multirow,longtable,array}
+\usepackage{enumitem,needspace}
+\usepackage{placeins}
+\usepackage{etoolbox}
+\usepackage[authoryear,round]{natbib}
+% Table of contents: room for the S-prefixed section numbers (tocloft is loaded before hyperref).
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecindent}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.8em}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\input{myMathCommands.tex}
+
+% Macros shared with the paper.
+\newcommand{\assumptionheading}[1]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\noindent}
+\newcommand{\Sigf}[2]{\bm{\sigma}_{\lambda}\!\left(#1,#2\right)}
+\newcommand{\sigf}[1]{\sigma_{\lambda}\!\left(#1\right)}
+\newcommand{\wconv}{\rightsquigarrow}
+\newcommand{\convP}{\overset{p}{\longrightarrow}}
+\newcommand{\Prs}{\Pr\nolimits_{\#}}
+\newcommand{\Es}{\EE\nolimits_{\#}}
+\newcommand{\Pro}{\Pr\nolimits^{*}}
+\newcommand{\Eo}{\EE\nolimits^{*}}
+\newcommand{\BL}{\mathrm{BL}_1}
+\newcommand{\Tks}{T_{\mathrm{KS}}}
+\newcommand{\Tcvm}{T_{\mathrm{CvM}}}
+\newcommand{\lab}{\mathcal{A}}
+\newcommand{\Dn}{\mathcal{D}_n}
+\newcommand{\bT}{\mathsf{T}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+
+% The proofs use \paragraph as a run-in italic heading.
+\renewcommand{\paragraph}[1]{\par\addvspace{6pt}\noindent\textit{#1}\quad}
+
+\pdfstringdefDisableCommands{\def\lambda{lambda}\def\rho{rho}\def\bm#1{#1}\def\mathcal#1{#1}\def\#{secondary}}
+
+% Theorem-like environments: one shared counter for the plain-style results.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+% Supplement numbering: prefix S everywhere.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theremark}{S\arabic{remark}}
+\renewcommand{\theexample}{S\arabic{example}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\hypersetup{pdftitle={Supplementary Information for: Asymptotic calibration of projected residual processes in multilevel linear mixed models},pdfauthor={Jakob Peterlin}}
+
+\title{Supplementary Information for:\\[4pt] Asymptotic calibration of projected residual processes in multilevel linear mixed models}
+\author{Jakob Peterlin\\[4pt]
+  \normalsize Institute for Biostatistics and Medical Informatics,\\
+  \normalsize Faculty of Medicine, University of Ljubljana\\
+  \normalsize Ljubljana, Slovenia\\
+  \normalsize \texttt{jakob.peterlin@mf.uni-lj.si}}
+\date{}
+
+\externaldocument[M-]{main}
+
+\begin{document}
+\maketitle
+\section*{About this supplement}
+Section~\ref{sec:si-conditions} fixes the setting and the notation.
+Section~\ref{sec:si-proofs} gives the finite-sample rank bounds and the
+joint calibration result for fixed or growing numbers of secondary processes.
+It also proves the exact orthogonality, the properties of the fit and the
+conditional law of the projected residual on which the rotation test
+rests, and that Gaussian draws approximate that test.
+Section~\ref{sec:si-fixed-path} proves the results on the fixed-prediction
+process and on unit multipliers, the convergence of the primary and
+secondary paths, and the two balanced designs.
+Sections~\ref{sec:shared-conditions} and~\ref{sec:si-asymptotic} state the
+shared Gaussian approximation conditions and prove the oracle, primary and
+secondary limits, including their fitted-grid consequences.
+Section~\ref{sec:si-detection} proves the results on mean functions and
+consistency, and Section~\ref{app:lemmas} the auxiliary lemmas that the
+proofs use.
+Section~\ref{sec:si-simulations} gives the protocol of the simulation
+study and its tables, including the comparisons of normalisations,
+marks and scale rules and the null rates with non-Gaussian
+errors, and the data, sensitivity analyses and complete tables of the
+application, and Section~\ref{sec:si-lean} describes the Lean
+formalisation of the proofs. Table~\ref{tab:statement-map} names the Lean
+modules for each result of the paper.
+
+\begin{table}[ht]
+\caption{Results of the paper, the supplement statements that prove them,
+and the Lean modules that formalise them. Section~\ref{sec:si-lean} states
+the form of the Lean theorems for each statement. The file
+\texttt{lean/PROOF\_MAP.md} lists the Lean theorems by manuscript label.}
+\label{tab:statement-map}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.5\textwidth}@{}}
+\toprule
+Paper & Supplement & Lean modules\\
+\midrule
+Proposition~\ref{M-prop:finite-rank-main} and its asymptotic use & Section~\ref{sec:si-rank} and Proposition~\ref{prop:joint-statistic-ranks} & \texttt{DataDrivenRanks} and \texttt{WeakRankCalibration} give the rank bounds. \texttt{RankExample} gives the five-scale example.\\
+Theorem~\ref{M-thm:fixed-path} & Section~\ref{sec:si-fixed-path} & \texttt{AssembledFixedPath} states the theorem under its printed conditions, from \texttt{FixedPathLimit}, which treats the joint smooth paths, and \texttt{FixedPrediction}. \texttt{FittedIndicatorBand} and \texttt{FixedMixedOracle} treat the indicator extension under its additional hypotheses.\\
+Proposition~\ref{M-prop:unit} & Section~\ref{sec:si-fixed-path} & \texttt{ProfileMultiplier} gives the conditional grid limit. \texttt{AssembledUnit} gives the rank conclusions. \texttt{GroupedProfiles} bounds the fourth moments for units made up of complete profiles.\\
+Theorem~\ref{M-thm:whole-profile} & Section~\ref{sec:si-fixed-path} & \texttt{AssembledProfileTheorem} states the theorem for the actual fitted test. It rests on \texttt{RepeatedLayout}, \texttt{ProfileRanks} and \texttt{ProfileFittedRanks} for the scores, fits and ranks, and on \texttt{AssembledProfileSlope} and \texttt{AssembledProfilePercentile} for the sign of the fitted slope and the relative scales. \texttt{CurvatureScale} and \texttt{CurvatureRanks} cover the worked example.\\
+Lemma~\ref{M-lem:orth-main} & Lemma~\ref{lem:orthogonality} & \texttt{LMMOracle}, \texttt{LMMConditionalLaw}, \texttt{GLSProjections} and \texttt{RMarks}.\\
+Theorem~\ref{M-thm:gauss-path} & Section~\ref{sec:si-fixed-path} & \texttt{RandomOrderingTheorem} constructs the common conditional path law. \texttt{AssembledLawPaths} states the theorem for the conditional laws of the model. \texttt{RandomGridLaws} and \texttt{PathGridRanks} carry it through the fitted grid and the rank rule.\\
+Proposition~\ref{M-prop:gaussian-O-main} & Proposition~\ref{prop:gaussian-O}, Lemmas~\ref{lem:residual-space}, \ref{lem:projected-anticoncentration} and~\ref{lem:radial-conditioning} & \texttt{ExactRotationRanks} gives (i), \texttt{OrderedGaussianBound} gives the bound in (ii), and \texttt{TildeCalibration} gives (iii). \texttt{AssembledLawGaussianO} states (ii) given the summaries and \texttt{AssembledLawRotation} the calibration of the rotation test. \texttt{SpectralAction} and \texttt{AssembledSpan} treat general spectral functions.\\
+Proposition~\ref{M-prop:gauss-unit} & Section~\ref{sec:si-fixed-path} & \texttt{CorrectedFiniteLimit} and \texttt{CorrectedSmoothLimit} treat finite lists and smooth paths. \texttt{AssembledLawUnit} states both for the data model. \texttt{BlockSignLaw} gives the finite-sample sign result.\\
+Proposition~\ref{M-prop:mean-main} & Proposition~\ref{prop:mean-function} & \texttt{MeanFunction}, \texttt{AssembledMean}, \texttt{HomogeneousOrdering} and \texttt{MeanIndependence}.\\
+Theorem~\ref{M-thm:consistency-main} & Theorem~\ref{thm:power} with Lemmas~\ref{lem:modulus}, \ref{lem:dyadic-modulus}, \ref{lem:anchored-supremum} and~\ref{lem:implemented-indicator}, and the paragraphs after its proof & \texttt{OrderedPower} and \texttt{AssembledGridPower} give the theorem for Gaussian draws and rotations, \texttt{AssembledPowerMultipliers} for fresh draws and unit multipliers with the KS and root CvM statistics, and \texttt{AssembledPowerMinimum} for the minimum-$p$ rule.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\setlength{\cftbeforesecskip}{5pt}
+\tableofcontents
+\endgroup
+\clearpage
+\input{sections/si-setting.tex}
+\FloatBarrier
+\input{sections/si-proofs.tex}
+\input{sections/si-exact.tex}
+\FloatBarrier
+\input{sections/si-fixed-path.tex}
+\FloatBarrier
+\input{sections/si-shared-conditions.tex}
+\input{sections/si-shared-limits.tex}
+\FloatBarrier
+\input{sections/si-detection.tex}
+\FloatBarrier
+\input{sections/si-lemmas.tex}
+\FloatBarrier
+\input{sections/si-simulations.tex}
+\FloatBarrier
+\input{sections/si-lean.tex}
+\FloatBarrier
+\begingroup
+\small\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}\bibliography{refs}
+\endgroup
+\end{document}

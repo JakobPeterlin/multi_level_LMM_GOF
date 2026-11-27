@@ -1,0 +1,129 @@
+process,weights,KS,CvM,c_sel_KS,c_sel_CvM,KS_norm,CvM_norm,set,model,oscale
+F,indicator,0.014,0.016,NaN,NaN,0.014,0.016,lex2,L3 subject trial and length slopes,sigma
+O,indicator,0.137,0.041,NaN,NaN,0.137,0.041,lex2,L3 subject trial and length slopes,sigma
+O_Word,indicator,0.027,0.002,NaN,NaN,0.027,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Subject,indicator,0.644,0.677,NaN,NaN,0.644,0.677,lex2,L3 subject trial and length slopes,sigma
+F,c=1,0.073,0.106,NaN,NaN,0.073,0.106,lex2,L3 subject trial and length slopes,sigma
+O,c=1,0.003,0.001,NaN,NaN,0.003,0.001,lex2,L3 subject trial and length slopes,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,lex2,L3 subject trial and length slopes,sigma
+O_Subject,c=1,0.156,0.09,NaN,NaN,0.156,0.09,lex2,L3 subject trial and length slopes,sigma
+F,c=2,0.016,0.013,NaN,NaN,0.016,0.013,lex2,L3 subject trial and length slopes,sigma
+O,c=2,0.021,0.028,NaN,NaN,0.021,0.028,lex2,L3 subject trial and length slopes,sigma
+O_Word,c=2,0.002,0.001,NaN,NaN,0.002,0.001,lex2,L3 subject trial and length slopes,sigma
+O_Subject,c=2,0.368,0.491,NaN,NaN,0.368,0.491,lex2,L3 subject trial and length slopes,sigma
+F,c=10,0.007,0.014,NaN,NaN,0.007,0.014,lex2,L3 subject trial and length slopes,sigma
+O,c=10,0.059,0.072,NaN,NaN,0.059,0.072,lex2,L3 subject trial and length slopes,sigma
+O_Word,c=10,0.008,0.002,NaN,NaN,0.008,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Subject,c=10,0.725,0.718,NaN,NaN,0.725,0.718,lex2,L3 subject trial and length slopes,sigma
+F,c=100,0.012,0.016,NaN,NaN,0.012,0.016,lex2,L3 subject trial and length slopes,sigma
+O,c=100,0.104,0.041,NaN,NaN,0.104,0.041,lex2,L3 subject trial and length slopes,sigma
+O_Word,c=100,0.027,0.002,NaN,NaN,0.027,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Subject,c=100,0.828,0.678,NaN,NaN,0.828,0.678,lex2,L3 subject trial and length slopes,sigma
+F,c=1000,0.014,0.014,NaN,NaN,0.014,0.014,lex2,L3 subject trial and length slopes,sigma
+O,c=1000,0.123,0.041,NaN,NaN,0.123,0.041,lex2,L3 subject trial and length slopes,sigma
+O_Word,c=1000,0.031,0.002,NaN,NaN,0.031,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Subject,c=1000,0.632,0.674,NaN,NaN,0.632,0.674,lex2,L3 subject trial and length slopes,sigma
+F,adaptive,0.014,0.014,1000.0,1000.0,0.014,0.014,lex2,L3 subject trial and length slopes,sigma
+F,minp,0.016,0.026,10.0,2.0,0.016,0.026,lex2,L3 subject trial and length slopes,sigma
+O,adaptive,0.097,0.036,1.0,1.0,0.097,0.036,lex2,L3 subject trial and length slopes,sigma
+O,minp,0.009,0.002,1.0,1.0,0.009,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Word,adaptive,0.031,0.002,1000.0,1000.0,0.031,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Word,minp,0.003,0.002,1.0,1.0,0.003,0.002,lex2,L3 subject trial and length slopes,sigma
+O_Subject,adaptive,0.633,0.675,1000.0,1000.0,0.633,0.675,lex2,L3 subject trial and length slopes,sigma
+O_Subject,minp,0.286,0.168,1.0,1.0,0.286,0.168,lex2,L3 subject trial and length slopes,sigma
+F,indicator,0.057,0.049,NaN,NaN,0.057,0.049,lex2,L4 L3 + documented fixed part,sigma
+O,indicator,0.184,0.202,NaN,NaN,0.188,0.204,lex2,L4 L3 + documented fixed part,sigma
+O_Word,indicator,0.001,0.005,NaN,NaN,0.001,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,indicator,0.356,0.4,NaN,NaN,0.36,0.4,lex2,L4 L3 + documented fixed part,sigma
+F,c=1,0.127,0.129,NaN,NaN,0.127,0.129,lex2,L4 L3 + documented fixed part,sigma
+O,c=1,0.015,0.005,NaN,NaN,0.015,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Word,c=1,0.005,0.005,NaN,NaN,0.005,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,c=1,0.215,0.082,NaN,NaN,0.216,0.082,lex2,L4 L3 + documented fixed part,sigma
+F,c=2,0.07,0.049,NaN,NaN,0.07,0.049,lex2,L4 L3 + documented fixed part,sigma
+O,c=2,0.051,0.126,NaN,NaN,0.051,0.126,lex2,L4 L3 + documented fixed part,sigma
+O_Word,c=2,0.004,0.006,NaN,NaN,0.004,0.006,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,c=2,0.118,0.451,NaN,NaN,0.119,0.452,lex2,L4 L3 + documented fixed part,sigma
+F,c=10,0.054,0.052,NaN,NaN,0.054,0.052,lex2,L4 L3 + documented fixed part,sigma
+O,c=10,0.07,0.255,NaN,NaN,0.072,0.255,lex2,L4 L3 + documented fixed part,sigma
+O_Word,c=10,0.001,0.005,NaN,NaN,0.001,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,c=10,0.318,0.474,NaN,NaN,0.32,0.476,lex2,L4 L3 + documented fixed part,sigma
+F,c=100,0.05,0.049,NaN,NaN,0.05,0.049,lex2,L4 L3 + documented fixed part,sigma
+O,c=100,0.141,0.21,NaN,NaN,0.143,0.211,lex2,L4 L3 + documented fixed part,sigma
+O_Word,c=100,0.001,0.005,NaN,NaN,0.001,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,c=100,0.323,0.414,NaN,NaN,0.326,0.415,lex2,L4 L3 + documented fixed part,sigma
+F,c=1000,0.053,0.049,NaN,NaN,0.053,0.049,lex2,L4 L3 + documented fixed part,sigma
+O,c=1000,0.168,0.203,NaN,NaN,0.168,0.204,lex2,L4 L3 + documented fixed part,sigma
+O_Word,c=1000,0.001,0.005,NaN,NaN,0.001,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,c=1000,0.353,0.403,NaN,NaN,0.353,0.404,lex2,L4 L3 + documented fixed part,sigma
+F,adaptive,0.053,0.049,1000.0,1000.0,0.053,0.049,lex2,L4 L3 + documented fixed part,sigma
+F,minp,0.105,0.088,100.0,2.0,0.105,0.088,lex2,L4 L3 + documented fixed part,sigma
+O,adaptive,0.168,0.089,1000.0,1.0,0.168,0.089,lex2,L4 L3 + documented fixed part,sigma
+O,minp,0.034,0.009,1.0,1.0,0.034,0.009,lex2,L4 L3 + documented fixed part,sigma
+O_Word,adaptive,0.001,0.005,1000.0,1000.0,0.001,0.005,lex2,L4 L3 + documented fixed part,sigma
+O_Word,minp,0.002,0.008,10.0,1.0,0.002,0.008,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,adaptive,0.355,0.405,1000.0,1000.0,0.355,0.406,lex2,L4 L3 + documented fixed part,sigma
+O_Subject,minp,0.223,0.155,2.0,1.0,0.225,0.155,lex2,L4 L3 + documented fixed part,sigma
+F,indicator,0.108,0.171,NaN,NaN,0.108,0.171,lex2,L5 L4 + word native-language slope,sigma
+O,indicator,0.49,0.668,NaN,NaN,0.491,0.67,lex2,L5 L4 + word native-language slope,sigma
+O_Word,indicator,0.222,0.3,NaN,NaN,0.222,0.301,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,indicator,0.458,0.289,NaN,NaN,0.461,0.29,lex2,L5 L4 + word native-language slope,sigma
+F,c=1,0.322,0.266,NaN,NaN,0.322,0.266,lex2,L5 L4 + word native-language slope,sigma
+O,c=1,0.412,0.299,NaN,NaN,0.412,0.299,lex2,L5 L4 + word native-language slope,sigma
+O_Word,c=1,0.177,0.098,NaN,NaN,0.177,0.099,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,c=1,0.456,0.837,NaN,NaN,0.458,0.837,lex2,L5 L4 + word native-language slope,sigma
+F,c=2,0.279,0.183,NaN,NaN,0.279,0.183,lex2,L5 L4 + word native-language slope,sigma
+O,c=2,0.382,0.765,NaN,NaN,0.383,0.765,lex2,L5 L4 + word native-language slope,sigma
+O_Word,c=2,0.181,0.206,NaN,NaN,0.183,0.206,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,c=2,0.249,0.311,NaN,NaN,0.25,0.311,lex2,L5 L4 + word native-language slope,sigma
+F,c=10,0.175,0.193,NaN,NaN,0.175,0.193,lex2,L5 L4 + word native-language slope,sigma
+O,c=10,0.235,0.699,NaN,NaN,0.235,0.699,lex2,L5 L4 + word native-language slope,sigma
+O_Word,c=10,0.134,0.273,NaN,NaN,0.134,0.273,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,c=10,0.444,0.289,NaN,NaN,0.445,0.289,lex2,L5 L4 + word native-language slope,sigma
+F,c=100,0.151,0.171,NaN,NaN,0.151,0.171,lex2,L5 L4 + word native-language slope,sigma
+O,c=100,0.4,0.656,NaN,NaN,0.402,0.656,lex2,L5 L4 + word native-language slope,sigma
+O_Word,c=100,0.184,0.31,NaN,NaN,0.185,0.31,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,c=100,0.507,0.294,NaN,NaN,0.507,0.296,lex2,L5 L4 + word native-language slope,sigma
+F,c=1000,0.143,0.172,NaN,NaN,0.143,0.172,lex2,L5 L4 + word native-language slope,sigma
+O,c=1000,0.466,0.666,NaN,NaN,0.467,0.667,lex2,L5 L4 + word native-language slope,sigma
+O_Word,c=1000,0.211,0.3,NaN,NaN,0.212,0.302,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,c=1000,0.489,0.292,NaN,NaN,0.489,0.292,lex2,L5 L4 + word native-language slope,sigma
+F,adaptive,0.143,0.173,1000.0,1000.0,0.143,0.173,lex2,L5 L4 + word native-language slope,sigma
+F,minp,0.248,0.277,1000.0,100.0,0.248,0.277,lex2,L5 L4 + word native-language slope,sigma
+O,adaptive,0.468,0.669,1000.0,1000.0,0.469,0.67,lex2,L5 L4 + word native-language slope,sigma
+O,minp,0.387,0.458,10.0,1.0,0.387,0.458,lex2,L5 L4 + word native-language slope,sigma
+O_Word,adaptive,0.211,0.3,1000.0,1000.0,0.212,0.302,lex2,L5 L4 + word native-language slope,sigma
+O_Word,minp,0.25,0.174,10.0,1.0,0.25,0.176,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,adaptive,0.493,0.297,1000.0,1000.0,0.493,0.297,lex2,L5 L4 + word native-language slope,sigma
+O_Subject,minp,0.432,0.473,2.0,10.0,0.434,0.473,lex2,L5 L4 + word native-language slope,sigma
+F,indicator,0.036,0.033,NaN,NaN,0.036,0.033,lex2,L6 L4 + quadratic frequency,sigma
+O,indicator,0.173,0.235,NaN,NaN,0.173,0.235,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,indicator,0.001,0.004,NaN,NaN,0.001,0.004,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,indicator,0.385,0.43,NaN,NaN,0.386,0.43,lex2,L6 L4 + quadratic frequency,sigma
+F,c=1,0.078,0.064,NaN,NaN,0.078,0.064,lex2,L6 L4 + quadratic frequency,sigma
+O,c=1,0.019,0.006,NaN,NaN,0.019,0.006,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,c=1,0.005,0.005,NaN,NaN,0.005,0.005,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,c=1,0.208,0.078,NaN,NaN,0.209,0.079,lex2,L6 L4 + quadratic frequency,sigma
+F,c=2,0.112,0.055,NaN,NaN,0.112,0.055,lex2,L6 L4 + quadratic frequency,sigma
+O,c=2,0.054,0.132,NaN,NaN,0.055,0.132,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,c=2,0.005,0.005,NaN,NaN,0.005,0.005,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,c=2,0.129,0.432,NaN,NaN,0.129,0.433,lex2,L6 L4 + quadratic frequency,sigma
+F,c=10,0.059,0.045,NaN,NaN,0.059,0.045,lex2,L6 L4 + quadratic frequency,sigma
+O,c=10,0.072,0.279,NaN,NaN,0.072,0.279,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,c=10,0.001,0.004,NaN,NaN,0.001,0.004,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,c=10,0.27,0.505,NaN,NaN,0.27,0.506,lex2,L6 L4 + quadratic frequency,sigma
+F,c=100,0.048,0.036,NaN,NaN,0.048,0.036,lex2,L6 L4 + quadratic frequency,sigma
+O,c=100,0.145,0.232,NaN,NaN,0.145,0.234,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,c=100,0.001,0.004,NaN,NaN,0.001,0.004,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,c=100,0.403,0.436,NaN,NaN,0.405,0.44,lex2,L6 L4 + quadratic frequency,sigma
+F,c=1000,0.031,0.033,NaN,NaN,0.031,0.033,lex2,L6 L4 + quadratic frequency,sigma
+O,c=1000,0.183,0.237,NaN,NaN,0.183,0.237,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,c=1000,0.001,0.004,NaN,NaN,0.001,0.004,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,c=1000,0.37,0.426,NaN,NaN,0.372,0.427,lex2,L6 L4 + quadratic frequency,sigma
+F,adaptive,0.031,0.034,1000.0,1000.0,0.031,0.034,lex2,L6 L4 + quadratic frequency,sigma
+F,minp,0.066,0.061,1000.0,1000.0,0.066,0.061,lex2,L6 L4 + quadratic frequency,sigma
+O,adaptive,0.184,0.094,1000.0,1.0,0.184,0.096,lex2,L6 L4 + quadratic frequency,sigma
+O,minp,0.044,0.012,1.0,1.0,0.044,0.012,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,adaptive,0.001,0.004,1000.0,1000.0,0.001,0.004,lex2,L6 L4 + quadratic frequency,sigma
+O_Word,minp,0.002,0.007,10.0,10.0,0.002,0.007,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,adaptive,0.373,0.428,1000.0,1000.0,0.375,0.429,lex2,L6 L4 + quadratic frequency,sigma
+O_Subject,minp,0.228,0.147,2.0,1.0,0.228,0.15,lex2,L6 L4 + quadratic frequency,sigma

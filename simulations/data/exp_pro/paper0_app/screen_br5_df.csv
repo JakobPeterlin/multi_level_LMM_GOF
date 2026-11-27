@@ -1,0 +1,14 @@
+set,model,method,process,blocks,df,maxeig
+br5,V1 intercepts (speed),ML,O,7923,7680,NaN
+br5,V1 intercepts (speed),ML,O_Word,7869,7632,0.9916295920519586
+br5,V1 intercepts (speed),ML,O_Subject,7923,7680,NaN
+br5,V2 subject trial slope (speed),ML,O,7923,7622,NaN
+br5,V2 subject trial slope (speed),ML,O_Word,7869,7579,0.999999943285108
+br5,V2 subject trial slope (speed),ML,O_Subject,7923,7622,NaN
+br5,"V3 subject slopes trial, len, freq (speed)",ML,O,7923,7506,NaN
+br5,"V3 subject slopes trial, len, freq (speed)",ML,O_Subject,7923,7506,NaN
+br5,"V3 subject slopes trial, len, freq (speed)",ML,O_Word,7869,7469,0.9991628042606443
+br5,V2b V2 + subject-block intercepts (100),ML,O,7923,7348,NaN
+br5,V2b V2 + subject-block intercepts (100),ML,O_block100,7923,7348,NaN
+br5,V2b V2 + subject-block intercepts (100),ML,O_Word,7869,7309,0.9999969937753297
+br5,V2b V2 + subject-block intercepts (100),ML,O_Subject,7923,7348,NaN

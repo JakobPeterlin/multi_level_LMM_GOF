@@ -1,0 +1,590 @@
+# Numbers for the text, written by scripts/paper0_displays.jl (Gaussian reference, B = 999; projected processes only: O_empty (label O0),
+# O and the factor processes, with the normalised marks R y / sigma_tilde, sigma_tilde = ||R y|| / sqrt(r)). Eighth pass, 18 Nov 2026.
+# Null cells counted: every projected process x KS, CvM x indicator weights, five scales, min-p; in the one-level design O_1 = O is counted once.
+
+## Null rates, ML (O, O_l: paperRSN; O0: paper0_oempty): projected processes, KS+CvM, 6 scales + min-p, all n; replicates per cell 5000
+cells 2128, min 0.0394, median 0.0492, max 0.0596, outside the 99% binomial band (2.576 SE of its own replicates): 38 (expected about 21.3)
+  single    cells  224, min 0.0422, median 0.0500, max 0.0596, singular share at smallest n 0.2722
+  nested    cells  448, min 0.0396, median 0.0498, max 0.0580, singular share at smallest n 0.6546
+  crossed   cells  448, min 0.0420, median 0.0490, max 0.0564, singular share at smallest n 0.4696
+  finite    cells  448, min 0.0394, median 0.0484, max 0.0566, singular share at smallest n 0.3612
+  three     cells  560, min 0.0398, median 0.0490, max 0.0568, singular share at smallest n 0.6530
+
+## Null rates, REML (remlRSN; O0: paper0_oempty): projected processes, KS+CvM, 6 scales + min-p, all n; replicates per cell 1000
+cells 1064, min 0.0290, median 0.0500, max 0.0710, outside the 99% binomial band (2.576 SE of its own replicates): 16 (expected about 10.6)
+  single    cells  112, min 0.0360, median 0.0515, max 0.0660, singular share at smallest n 0.2320
+  nested    cells  224, min 0.0330, median 0.0480, max 0.0710, singular share at smallest n 0.5770
+  crossed   cells  224, min 0.0300, median 0.0500, max 0.0690, singular share at smallest n 0.4130
+  finite    cells  224, min 0.0290, median 0.0480, max 0.0640, singular share at smallest n 0.2980
+  three     cells  280, min 0.0310, median 0.0500, max 0.0710, singular share at smallest n 0.5730
+
+## Null rates, ML crossfix (paper0_fixedRSN; O0: paper0_oempty): projected processes, KS+CvM, 6 scales + min-p, all n; replicates per cell 2000/5000
+cells 280, min 0.0380, median 0.0498, max 0.0600, outside the 99% binomial band (2.576 SE of its own replicates): 7 (expected about 2.8)
+  crossfix  cells  280, min 0.0380, median 0.0498, max 0.0600, singular share at smallest n 0.4630
+
+## Null rates, REML crossfix (paper0_fixed_remlRSN; O0: paper0_oempty): projected processes, KS+CvM, 6 scales + min-p, all n; replicates per cell 400/1000
+cells 224, min 0.0350, median 0.0510, max 0.0700, outside the 99% binomial band (2.576 SE of its own replicates): 1 (expected about 2.2)
+  crossfix  cells  224, min 0.0350, median 0.0510, max 0.0700, singular share at smallest n 0.4050
+
+## Min-p minus best single scale (CvM, target process: O0 for x1^2, O_l for the slope of factor l, O otherwise; ML; alternatives with best single-scale power in [0.1, 0.95])
+n=1000: 20 cells, median Δ -0.0243, min Δ -0.0634 (nested/slopes), max Δ -0.0102
+n=4000: 20 cells, median Δ -0.0359, min Δ -0.0914 (nested/slope1), max Δ -0.0152
+n=16000: 1 cells, median Δ -0.0235, min Δ -0.0235 (crossed/slopes), max Δ -0.0235
+
+## Indicator weights vs min-p (CvM, target process, ML): min-p minus indicator
+n=1000: 23 cells, median 0.0340, min -0.0018 (finite/omit2), max 0.1632 (nested/slopes)
+n=4000: 23 cells, median 0.1492, min -0.0014 (finite/omit2), max 0.3450 (nested/slopes)
+n=16000: 23 cells, median 0.0210, min -0.0030 (finite/omit2), max 0.3705 (nested/omit2)
+
+# Second evidence pass (16 Nov 2026)
+
+## Largest standardised deviation |rate - 0.05|/SE per process over the null cells (tables/sim-size-maxdev.tex)
+95% points of the max of k independent |N(0,1)|: k=4 2.49, 5 2.57, 8 2.73, 56 3.32, 70 3.38, 112 3.50
+  ML   single   O0   CvM min-p: k=  8 max|z| 2.40 | all cells: k=112 max|z| 3.11
+  ML   single   O    CvM min-p: k=  8 max|z| 1.36 | all cells: k=112 max|z| 1.88
+  ML   nested   O0   CvM min-p: k=  8 max|z| 0.78 | all cells: k=112 max|z| 2.47
+  ML   nested   O    CvM min-p: k=  8 max|z| 1.10 | all cells: k=112 max|z| 3.37
+  ML   nested   O_1  CvM min-p: k=  8 max|z| 2.08 | all cells: k=112 max|z| 2.86
+  ML   nested   O_2  CvM min-p: k=  8 max|z| 2.66 | all cells: k=112 max|z| 3.24
+  ML   crossed  O0   CvM min-p: k=  8 max|z| 1.69 | all cells: k=112 max|z| 2.08
+  ML   crossed  O    CvM min-p: k=  8 max|z| 1.62 | all cells: k=112 max|z| 2.60
+  ML   crossed  O_1  CvM min-p: k=  8 max|z| 1.62 | all cells: k=112 max|z| 2.14
+  ML   crossed  O_2  CvM min-p: k=  8 max|z| 1.69 | all cells: k=112 max|z| 2.60
+  ML   finite   O0   CvM min-p: k=  8 max|z| 1.43 | all cells: k=112 max|z| 2.60
+  ML   finite   O    CvM min-p: k=  8 max|z| 2.34 | all cells: k=112 max|z| 3.18
+  ML   finite   O_1  CvM min-p: k=  8 max|z| 1.04 | all cells: k=112 max|z| 2.60
+  ML   finite   O_2  CvM min-p: k=  8 max|z| 2.27 | all cells: k=112 max|z| 3.44
+  ML   three    O0   CvM min-p: k=  8 max|z| 1.75 | all cells: k=112 max|z| 1.75
+  ML   three    O    CvM min-p: k=  8 max|z| 2.08 | all cells: k=112 max|z| 2.60
+  ML   three    O_1  CvM min-p: k=  8 max|z| 2.14 | all cells: k=112 max|z| 2.21
+  ML   three    O_2  CvM min-p: k=  8 max|z| 2.27 | all cells: k=112 max|z| 2.47
+  ML   three    O_3  CvM min-p: k=  8 max|z| 1.82 | all cells: k=112 max|z| 3.31
+  ML   crossfix O0   CvM min-p: k=  5 max|z| 3.89 | all cells: k= 70 max|z| 3.89
+  ML   crossfix O    CvM min-p: k=  5 max|z| 1.74 | all cells: k= 70 max|z| 2.05
+  ML   crossfix O_1  CvM min-p: k=  5 max|z| 2.15 | all cells: k= 70 max|z| 2.15
+  ML   crossfix O_2  CvM min-p: k=  5 max|z| 0.72 | all cells: k= 70 max|z| 1.95
+  REML single   O0   CvM min-p: k=  4 max|z| 1.60 | all cells: k= 56 max|z| 2.32
+  REML single   O    CvM min-p: k=  4 max|z| 1.02 | all cells: k= 56 max|z| 1.89
+  REML nested   O0   CvM min-p: k=  4 max|z| 2.61 | all cells: k= 56 max|z| 3.05
+  REML nested   O    CvM min-p: k=  4 max|z| 1.02 | all cells: k= 56 max|z| 1.74
+  REML nested   O_1  CvM min-p: k=  4 max|z| 2.47 | all cells: k= 56 max|z| 2.47
+  REML nested   O_2  CvM min-p: k=  4 max|z| 2.18 | all cells: k= 56 max|z| 2.18
+  REML crossed  O0   CvM min-p: k=  4 max|z| 1.02 | all cells: k= 56 max|z| 2.76
+  REML crossed  O    CvM min-p: k=  4 max|z| 1.02 | all cells: k= 56 max|z| 1.31
+  REML crossed  O_1  CvM min-p: k=  4 max|z| 2.03 | all cells: k= 56 max|z| 2.90
+  REML crossed  O_2  CvM min-p: k=  4 max|z| 2.76 | all cells: k= 56 max|z| 2.76
+  REML finite   O0   CvM min-p: k=  4 max|z| 1.45 | all cells: k= 56 max|z| 1.60
+  REML finite   O    CvM min-p: k=  4 max|z| 1.89 | all cells: k= 56 max|z| 2.32
+  REML finite   O_1  CvM min-p: k=  4 max|z| 1.89 | all cells: k= 56 max|z| 2.03
+  REML finite   O_2  CvM min-p: k=  4 max|z| 0.87 | all cells: k= 56 max|z| 3.05
+  REML three    O0   CvM min-p: k=  4 max|z| 0.58 | all cells: k= 56 max|z| 1.74
+  REML three    O    CvM min-p: k=  4 max|z| 1.74 | all cells: k= 56 max|z| 2.03
+  REML three    O_1  CvM min-p: k=  4 max|z| 1.74 | all cells: k= 56 max|z| 2.32
+  REML three    O_2  CvM min-p: k=  4 max|z| 2.47 | all cells: k= 56 max|z| 3.05
+  REML three    O_3  CvM min-p: k=  4 max|z| 2.76 | all cells: k= 56 max|z| 2.76
+  REML crossfix O0   CvM min-p: k=  4 max|z| 2.32 | all cells: k= 56 max|z| 2.61
+  REML crossfix O    CvM min-p: k=  4 max|z| 1.74 | all cells: k= 56 max|z| 2.32
+  REML crossfix O_1  CvM min-p: k=  4 max|z| 1.02 | all cells: k= 56 max|z| 1.74
+  REML crossfix O_2  CvM min-p: k=  4 max|z| 0.58 | all cells: k= 56 max|z| 1.89
+  ML: largest CvM min-p max|z| 3.89 (crossfix, O0); largest over all cells 3.89 (crossfix, O0)
+  REML: largest CvM min-p max|z| 2.76 (crossed, O_2); largest over all cells 3.05 (finite, O_2)
+
+## R against P marks (stored paper_corrected = P marks; paperRS = R marks; both with the marks divided by sigma_hat; tables/sim-marks.tex)
+identity of data sets: reps and singular share equal in 224 of 224 (design, hypothesis, n) cells
+CvM indicator H0 (n=1000,4000,16000; O and the factor processes): 42 cells, max|z| P 2.60, R 2.73; max|R-P| 0.0022
+    alternatives, O and the factor processes: 192 cells, R-P median +0.0000, min -0.0030 (nested/slope1/O_2/n=1000: P 0.064, R 0.061), max +0.0128 (nested/slope2/O_2/n=4000: P 0.448, R 0.461); R-P < -0.02 in 0, > 0.02 in 0
+    alternatives, target process            :  66 cells, R-P median +0.0000, min -0.0026 (nested/slope1/O_1/n=4000: P 0.264, R 0.261), max +0.0128 (nested/slope2/O_2/n=4000: P 0.448, R 0.461); R-P < -0.02 in 0, > 0.02 in 0
+CvM minp      H0 (n=1000,4000,16000; O and the factor processes): 42 cells, max|z| P 2.47, R 2.47; max|R-P| 0.0048
+    alternatives, O and the factor processes: 192 cells, R-P median +0.0005, min -0.0044 (three/slope1/O_1/n=1000: P 0.196, R 0.192), max +0.0714 (nested/slope2/O/n=4000: P 0.413, R 0.485); R-P < -0.02 in 0, > 0.02 in 15
+    alternatives, target process            :  66 cells, R-P median +0.0006, min -0.0044 (three/slope1/O_1/n=1000: P 0.196, R 0.192), max +0.0704 (nested/slope2/O_2/n=4000: P 0.638, R 0.708); R-P < -0.02 in 0, > 0.02 in 8
+KS indicator H0 (n=1000,4000,16000; O and the factor processes): 42 cells, max|z| P 2.21, R 2.08; max|R-P| 0.0046
+    alternatives, O and the factor processes: 192 cells, R-P median +0.0004, min -0.0036 (crossed/slope1/O_1/n=4000: P 0.362, R 0.358), max +0.0240 (nested/slope2/O_2/n=16000: P 0.665, R 0.689); R-P < -0.02 in 0, > 0.02 in 1
+    alternatives, target process            :  66 cells, R-P median +0.0004, min -0.0036 (crossed/slope1/O_1/n=4000: P 0.362, R 0.358), max +0.0240 (nested/slope2/O_2/n=16000: P 0.665, R 0.689); R-P < -0.02 in 0, > 0.02 in 1
+KS minp      H0 (n=1000,4000,16000; O and the factor processes): 42 cells, max|z| P 2.60, R 2.98; max|R-P| 0.0036
+    alternatives, O and the factor processes: 192 cells, R-P median +0.0006, min -0.0048 (three/slope2/O_3/n=4000: P 0.051, R 0.046), max +0.0888 (nested/slope2/O_2/n=4000: P 0.558, R 0.647); R-P < -0.02 in 0, > 0.02 in 18
+    alternatives, target process            :  66 cells, R-P median +0.0008, min -0.0032 (finite/omit2/O/n=16000: P 0.051, R 0.047), max +0.0888 (nested/slope2/O_2/n=4000: P 0.558, R 0.647); R-P < -0.02 in 0, > 0.02 in 9
+
+## Minimum-p rule against the adaptive (standardised-maximum) rule of the 2023 paper (target process, CvM, ML; tables/sim-scales.tex)
+n=1000: 23 cells (every alternative), min-p - adaptive median +0.0306, min -0.0016 (three/omit3), max +0.1480 (nested/slopes)
+n=4000: 23 cells (every alternative), min-p - adaptive median +0.1208, min -0.0014 (finite/omit2), max +0.2636 (nested/slopes)
+n=16000: 23 cells (every alternative), min-p - adaptive median +0.0210, min -0.0035 (finite/omit2), max +0.2530 (nested/omit2)
+adaptive rule under H0 (projected processes, KS+CvM, all n): 304 cells, min 0.0398, median 0.0490, max 0.0574, max|z| 3.31
+
+# Third pass (17 Nov 2026): normalised projected marks R y / sigma_tilde, sigma_tilde = ||R y|| / sqrt(r)
+
+## Checks of the reruns: the files data/exp_pro/{paperRSN,remlRSN,paper0_fixedRSN,paper0_fixed_remlRSN}/reference_check.txt, data/exp_pro/paperRSN/bench_check.txt,
+## data/exp_pro/paper0_norm_gfail/check.txt, data/exp_pro/paper0_repro_sigmaRS/repro_check.txt (records of the third pass; not repeated here)
+## Replicates per cell (projected processes)
+  ML            O and the factor processes  5000 replicates, O0 5000: 66 (design, hypothesis, n) cells
+  ML            O and the factor processes  5000 replicates, O0 not run: 59 (design, hypothesis, n) cells
+  ML            O and the factor processes  3000 replicates, O0 2000: 1 (design, hypothesis, n) cells
+  ML            O and the factor processes  3000 replicates, O0 not run: 3 (design, hypothesis, n) cells
+  ML            O and the factor processes  2400 replicates, O0 2000: 1 (design, hypothesis, n) cells
+  ML            O and the factor processes  2000 replicates, O0 2000: 13 (design, hypothesis, n) cells
+  ML            O and the factor processes  2000 replicates, O0 not run: 32 (design, hypothesis, n) cells
+  REML          O and the factor processes  1000 replicates, O0 1000: 20 (design, hypothesis, n) cells
+  REML          O and the factor processes  1000 replicates, O0 not run: 52 (design, hypothesis, n) cells
+  ML crossfix   O and the factor processes  2000 replicates, O0 5000: 5 (design, hypothesis, n) cells
+  ML crossfix   O and the factor processes  2000 replicates, O0 2000: 3 (design, hypothesis, n) cells
+  ML crossfix   O and the factor processes  2000 replicates, O0 not run: 6 (design, hypothesis, n) cells
+  ML crossfix   O and the factor processes   400 replicates, O0 400: 1 (design, hypothesis, n) cells
+  ML crossfix   O and the factor processes   400 replicates, O0 not run: 2 (design, hypothesis, n) cells
+  REML crossfix O and the factor processes  1000 replicates, O0 1000: 3 (design, hypothesis, n) cells
+  REML crossfix O and the factor processes   400 replicates, O0 400: 1 (design, hypothesis, n) cells
+
+## Null rates by design and process (all n, KS+CvM, indicator, 5 scales, min-p; z with the SE of each cell's replicates)
+  ML            single    O0   cells 112: min 0.0422, median 0.0504, max 0.0596, max|z| 3.11, outside the 99% band 8; CvM min-p over n: 0.0452 to 0.0574
+  ML            single    O    cells 112: min 0.0456, median 0.0495, max 0.0558, max|z| 1.88, outside the 99% band 0; CvM min-p over n: 0.0458 to 0.0514
+  ML            nested    O0   cells 112: min 0.0428, median 0.0512, max 0.0576, max|z| 2.47, outside the 99% band 0; CvM min-p over n: 0.0478 to 0.0524
+  ML            nested    O    cells 112: min 0.0396, median 0.0496, max 0.0570, max|z| 3.37, outside the 99% band 3; CvM min-p over n: 0.0466 to 0.0528
+  ML            nested    O_1  cells 112: min 0.0412, median 0.0492, max 0.0552, max|z| 2.86, outside the 99% band 2; CvM min-p over n: 0.0436 to 0.0494
+  ML            nested    O_2  cells 112: min 0.0400, median 0.0482, max 0.0580, max|z| 3.24, outside the 99% band 9; CvM min-p over n: 0.0418 to 0.0520
+  ML            crossed   O0   cells 112: min 0.0436, median 0.0482, max 0.0548, max|z| 2.08, outside the 99% band 0; CvM min-p over n: 0.0448 to 0.0520
+  ML            crossed   O    cells 112: min 0.0420, median 0.0492, max 0.0564, max|z| 2.60, outside the 99% band 1; CvM min-p over n: 0.0450 to 0.0546
+  ML            crossed   O_1  cells 112: min 0.0434, median 0.0494, max 0.0554, max|z| 2.14, outside the 99% band 0; CvM min-p over n: 0.0450 to 0.0516
+  ML            crossed   O_2  cells 112: min 0.0420, median 0.0491, max 0.0560, max|z| 2.60, outside the 99% band 1; CvM min-p over n: 0.0448 to 0.0548
+  ML            finite    O0   cells 112: min 0.0420, median 0.0490, max 0.0566, max|z| 2.60, outside the 99% band 2; CvM min-p over n: 0.0456 to 0.0506
+  ML            finite    O    cells 112: min 0.0402, median 0.0476, max 0.0554, max|z| 3.18, outside the 99% band 3; CvM min-p over n: 0.0428 to 0.0504
+  ML            finite    O_1  cells 112: min 0.0420, median 0.0495, max 0.0558, max|z| 2.60, outside the 99% band 1; CvM min-p over n: 0.0472 to 0.0532
+  ML            finite    O_2  cells 112: min 0.0394, median 0.0480, max 0.0540, max|z| 3.44, outside the 99% band 5; CvM min-p over n: 0.0430 to 0.0488
+  ML            three     O0   cells 112: min 0.0446, median 0.0498, max 0.0540, max|z| 1.75, outside the 99% band 0; CvM min-p over n: 0.0446 to 0.0520
+  ML            three     O    cells 112: min 0.0420, median 0.0488, max 0.0562, max|z| 2.60, outside the 99% band 1; CvM min-p over n: 0.0436 to 0.0522
+  ML            three     O_1  cells 112: min 0.0434, median 0.0490, max 0.0568, max|z| 2.21, outside the 99% band 0; CvM min-p over n: 0.0434 to 0.0550
+  ML            three     O_2  cells 112: min 0.0424, median 0.0486, max 0.0552, max|z| 2.47, outside the 99% band 0; CvM min-p over n: 0.0430 to 0.0498
+  ML            three     O_3  cells 112: min 0.0398, median 0.0489, max 0.0552, max|z| 3.31, outside the 99% band 2; CvM min-p over n: 0.0444 to 0.0552
+  REML          single    O0   cells  56: min 0.0360, median 0.0505, max 0.0660, max|z| 2.32, outside the 99% band 0; CvM min-p over n: 0.0390 to 0.0610
+  REML          single    O    cells  56: min 0.0450, median 0.0520, max 0.0630, max|z| 1.89, outside the 99% band 0; CvM min-p over n: 0.0480 to 0.0570
+  REML          nested    O0   cells  56: min 0.0380, median 0.0510, max 0.0710, max|z| 3.05, outside the 99% band 5; CvM min-p over n: 0.0440 to 0.0680
+  REML          nested    O    cells  56: min 0.0380, median 0.0485, max 0.0580, max|z| 1.74, outside the 99% band 0; CvM min-p over n: 0.0430 to 0.0490
+  REML          nested    O_1  cells  56: min 0.0330, median 0.0500, max 0.0610, max|z| 2.47, outside the 99% band 0; CvM min-p over n: 0.0330 to 0.0580
+  REML          nested    O_2  cells  56: min 0.0350, median 0.0440, max 0.0540, max|z| 2.18, outside the 99% band 0; CvM min-p over n: 0.0350 to 0.0510
+  REML          crossed   O0   cells  56: min 0.0310, median 0.0480, max 0.0590, max|z| 2.76, outside the 99% band 1; CvM min-p over n: 0.0430 to 0.0560
+  REML          crossed   O    cells  56: min 0.0430, median 0.0500, max 0.0590, max|z| 1.31, outside the 99% band 0; CvM min-p over n: 0.0430 to 0.0520
+  REML          crossed   O_1  cells  56: min 0.0300, median 0.0475, max 0.0650, max|z| 2.90, outside the 99% band 2; CvM min-p over n: 0.0360 to 0.0550
+  REML          crossed   O_2  cells  56: min 0.0390, median 0.0530, max 0.0690, max|z| 2.76, outside the 99% band 1; CvM min-p over n: 0.0440 to 0.0690
+  REML          finite    O0   cells  56: min 0.0400, median 0.0530, max 0.0610, max|z| 1.60, outside the 99% band 0; CvM min-p over n: 0.0400 to 0.0590
+  REML          finite    O    cells  56: min 0.0340, median 0.0465, max 0.0550, max|z| 2.32, outside the 99% band 0; CvM min-p over n: 0.0370 to 0.0500
+  REML          finite    O_1  cells  56: min 0.0370, median 0.0480, max 0.0640, max|z| 2.03, outside the 99% band 0; CvM min-p over n: 0.0420 to 0.0630
+  REML          finite    O_2  cells  56: min 0.0290, median 0.0480, max 0.0590, max|z| 3.05, outside the 99% band 2; CvM min-p over n: 0.0440 to 0.0470
+  REML          three     O0   cells  56: min 0.0420, median 0.0510, max 0.0620, max|z| 1.74, outside the 99% band 0; CvM min-p over n: 0.0460 to 0.0510
+  REML          three     O    cells  56: min 0.0360, median 0.0500, max 0.0560, max|z| 2.03, outside the 99% band 0; CvM min-p over n: 0.0380 to 0.0520
+  REML          three     O_1  cells  56: min 0.0340, median 0.0530, max 0.0620, max|z| 2.32, outside the 99% band 0; CvM min-p over n: 0.0380 to 0.0590
+  REML          three     O_2  cells  56: min 0.0390, median 0.0525, max 0.0710, max|z| 3.05, outside the 99% band 4; CvM min-p over n: 0.0450 to 0.0670
+  REML          three     O_3  cells  56: min 0.0310, median 0.0455, max 0.0660, max|z| 2.76, outside the 99% band 1; CvM min-p over n: 0.0310 to 0.0540
+  ML crossfix   crossfix  O0   cells  70: min 0.0380, median 0.0490, max 0.0542, max|z| 3.89, outside the 99% band 7; CvM min-p over n: 0.0380 to 0.0524
+  ML crossfix   crossfix  O    cells  70: min 0.0415, median 0.0535, max 0.0600, max|z| 2.05, outside the 99% band 0; CvM min-p over n: 0.0415 to 0.0550
+  ML crossfix   crossfix  O_1  cells  70: min 0.0395, median 0.0485, max 0.0540, max|z| 2.15, outside the 99% band 0; CvM min-p over n: 0.0395 to 0.0525
+  ML crossfix   crossfix  O_2  cells  70: min 0.0415, median 0.0490, max 0.0595, max|z| 1.95, outside the 99% band 0; CvM min-p over n: 0.0465 to 0.0515
+  REML crossfix crossfix  O0   cells  56: min 0.0400, median 0.0505, max 0.0700, max|z| 2.61, outside the 99% band 1; CvM min-p over n: 0.0400 to 0.0660
+  REML crossfix crossfix  O    cells  56: min 0.0350, median 0.0500, max 0.0660, max|z| 2.32, outside the 99% band 0; CvM min-p over n: 0.0380 to 0.0560
+  REML crossfix crossfix  O_1  cells  56: min 0.0375, median 0.0515, max 0.0675, max|z| 1.74, outside the 99% band 0; CvM min-p over n: 0.0425 to 0.0530
+  REML crossfix crossfix  O_2  cells  56: min 0.0400, median 0.0520, max 0.0700, max|z| 1.89, outside the 99% band 0; CvM min-p over n: 0.0460 to 0.0540
+
+## Null cells outside the 99% binomial band (0.05 ± 2.576 SE of the cell's replicates), O and the factor processes, by n: below / above; normalised (new) and old marks (paired_diff rate_old)
+  ML            1680 cells: n=250 new 18/0 old 1/2; n=500 new 1/0 old 0/0; n=1000 new 4/1 old 3/1; n=2000 new 0/0 old 0/0; n=4000 new 3/0 old 2/0; n=8000 new 0/0 old 0/0; n=16000 new 0/0 old 0/0; n=32000 new 1/0 old 1/0
+  REML          840 cells: n=250 new 4/0 old 4/0; n=1000 new 0/1 old 0/1; n=4000 new 1/0 old 1/0; n=16000 new 0/4 old 0/4
+  ML crossfix   210 cells: n=250 new 0/0 old 0/0; n=1000 new 0/0 old 0/0; n=4000 new 0/0 old 0/0; n=8000 new 0/0 old 0/0; n=16000 new 0/0 old 0/0
+  REML crossfix 168 cells: n=250 new 0/0 old 0/0; n=1000 new 0/0 old 0/0; n=4000 new 0/0 old 0/0; n=16000 new 0/0 old 0/0
+
+## Normalised against old marks (tables/sim-norm-compare.tex; paired_diff.csv; |Δ| = |new - old| on the same replicates)
+  ML   single    O    H0           max|Δ| 0.0038 (SE 0.0010) at $n{=}250$, CvM, $c{=}1000$ [reps 5000: new 0.0500, old 0.0538]; cells with |Δ| > 2.576 SE: 12 of 112
+  ML   single    O    alternatives max|Δ| 0.0020 (SE 0.0006) at $x_1^2$, slope 1; $n{=}1000$, KS, $c{=}1000$ [reps 5000: new 0.2174, old 0.2194]; cells with |Δ| > 2.576 SE: 10 of 126
+  ML   nested    O    H0           max|Δ| 0.0066 (SE 0.0013) at $n{=}250$, CvM, $c{=}100$ [reps 5000: new 0.0408, old 0.0474]; cells with |Δ| > 2.576 SE: 12 of 112
+  ML   nested    O    alternatives max|Δ| 0.0070 (SE 0.0015) at slope 2; $n{=}250$, CvM, $c{=}1000$ [reps 5000: new 0.0760, old 0.0830]; cells with |Δ| > 2.576 SE: 80 of 532
+  ML   nested    O_1  H0           max|Δ| 0.0064 (SE 0.0013) at $n{=}250$, CvM, $c{=}1000$ [reps 5000: new 0.0412, old 0.0476]; cells with |Δ| > 2.576 SE: 15 of 112
+  ML   nested    O_1  alternatives max|Δ| 0.0068 (SE 0.0013) at slope 2; $n{=}250$, KS, Ind. [reps 5000: new 0.0468, old 0.0536]; cells with |Δ| > 2.576 SE: 70 of 532
+  ML   nested    O_2  H0           max|Δ| 0.0056 (SE 0.0012) at $n{=}250$, KS, Min-$p$ [reps 5000: new 0.0400, old 0.0456]; cells with |Δ| > 2.576 SE: 14 of 112
+  ML   nested    O_2  alternatives max|Δ| 0.0074 (SE 0.0016) at slope 2; $n{=}250$, CvM, $c{=}2$ [reps 5000: new 0.1806, old 0.1880]; cells with |Δ| > 2.576 SE: 71 of 490
+  ML   crossed   O    H0           max|Δ| 0.0022 (SE 0.0008) at $n{=}250$, CvM, $c{=}1000$ [reps 5000: new 0.0504, old 0.0526]; cells with |Δ| > 2.576 SE: 1 of 112
+  ML   crossed   O    alternatives max|Δ| 0.0038 (SE 0.0009) at $x_1^2$; $n{=}250$, CvM, $c{=}10$ [reps 5000: new 0.0510, old 0.0548]; cells with |Δ| > 2.576 SE: 46 of 532
+  ML   crossed   O_1  H0           max|Δ| 0.0032 (SE 0.0008) at $n{=}250$, KS, $c{=}100$ [reps 5000: new 0.0438, old 0.0470]; cells with |Δ| > 2.576 SE: 3 of 112
+  ML   crossed   O_1  alternatives max|Δ| 0.0040 (SE 0.0009) at slopes 1, 2; $n{=}250$, CvM, Ind. [reps 5000: new 0.0902, old 0.0942]; cells with |Δ| > 2.576 SE: 53 of 532
+  ML   crossed   O_2  H0           max|Δ| 0.0028 (SE 0.0009) at $n{=}250$, CvM, Ind. [reps 5000: new 0.0522, old 0.0550]; cells with |Δ| > 2.576 SE: 5 of 112
+  ML   crossed   O_2  alternatives max|Δ| 0.0046 (SE 0.0010) at slope 2; $n{=}250$, KS, $c{=}100$ [reps 5000: new 0.0788, old 0.0834]; cells with |Δ| > 2.576 SE: 58 of 490
+  ML   finite    O    H0           max|Δ| 0.0034 (SE 0.0008) at $n{=}250$, CvM, $c{=}100$ [reps 5000: new 0.0526, old 0.0560]; cells with |Δ| > 2.576 SE: 7 of 112
+  ML   finite    O    alternatives max|Δ| 0.0036 (SE 0.0008) at slope 1; $n{=}250$, CvM, $c{=}1000$ [reps 5000: new 0.0804, old 0.0840]; cells with |Δ| > 2.576 SE: 35 of 210
+  ML   finite    O_1  H0           max|Δ| 0.0042 (SE 0.0009) at $n{=}250$, KS, Ind. [reps 5000: new 0.0480, old 0.0522]; cells with |Δ| > 2.576 SE: 11 of 112
+  ML   finite    O_1  alternatives max|Δ| 0.0038 (SE 0.0010) at $x_1^2$; $n{=}250$, KS, $c{=}1000$ [reps 5000: new 0.0504, old 0.0542]; cells with |Δ| > 2.576 SE: 34 of 210
+  ML   finite    O_2  H0           max|Δ| 0.0040 (SE 0.0009) at $n{=}250$, KS, Ind. [reps 5000: new 0.0394, old 0.0434]; cells with |Δ| > 2.576 SE: 11 of 112
+  ML   finite    O_2  alternatives max|Δ| 0.0052 (SE 0.0011) at $x_1^2$; $n{=}250$, KS, $c{=}1000$ [reps 5000: new 0.0578, old 0.0630]; cells with |Δ| > 2.576 SE: 25 of 140
+  ML   three     O    H0           max|Δ| 0.0040 (SE 0.0010) at $n{=}250$, CvM, Ind. [reps 5000: new 0.0428, old 0.0468]; cells with |Δ| > 2.576 SE: 12 of 112
+  ML   three     O    alternatives max|Δ| 0.0038 (SE 0.0009) at $x_1^2$; $n{=}250$, KS, $c{=}100$ [reps 5000: new 0.0462, old 0.0500]; cells with |Δ| > 2.576 SE: 57 of 490
+  ML   three     O_1  H0           max|Δ| 0.0028 (SE 0.0009) at $n{=}250$, CvM, $c{=}10$ [reps 5000: new 0.0458, old 0.0486]; cells with |Δ| > 2.576 SE: 6 of 112
+  ML   three     O_1  alternatives max|Δ| 0.0048 (SE 0.0010) at slopes 1, 2; $n{=}250$, KS, Ind. [reps 5000: new 0.0750, old 0.0798]; cells with |Δ| > 2.576 SE: 70 of 490
+  ML   three     O_2  H0           max|Δ| 0.0036 (SE 0.0009) at $n{=}250$, CvM, Min-$p$ [reps 5000: new 0.0480, old 0.0516]; cells with |Δ| > 2.576 SE: 10 of 112
+  ML   three     O_2  alternatives max|Δ| 0.0066 (SE 0.0012) at slope 2; $n{=}250$, KS, Min-$p$ [reps 5000: new 0.2030, old 0.2096]; cells with |Δ| > 2.576 SE: 79 of 490
+  ML   three     O_3  H0           max|Δ| 0.0042 (SE 0.0011) at $n{=}250$, KS, Ind. [reps 5000: new 0.0398, old 0.0440]; cells with |Δ| > 2.576 SE: 6 of 112
+  ML   three     O_3  alternatives max|Δ| 0.0046 (SE 0.0010) at $x_1^2$; $n{=}250$, KS, Ind. [reps 5000: new 0.0466, old 0.0512]; cells with |Δ| > 2.576 SE: 48 of 448
+  ML   crossfix  O    H0           max|Δ| 0.0040 (SE 0.0014) at $n{=}250$, CvM, $c{=}1$ [reps 2000: new 0.0455, old 0.0495]; cells with |Δ| > 2.576 SE: 1 of 70
+  ML   crossfix  O    alternatives max|Δ| 0.0035 (SE 0.0013) at slope 1; $n{=}250$, CvM, $c{=}2$ [reps 2000: new 0.0545, old 0.0580]; cells with |Δ| > 2.576 SE: 2 of 168
+  ML   crossfix  O_1  H0           max|Δ| 0.0045 (SE 0.0017) at $n{=}250$, KS, $c{=}1000$ [reps 2000: new 0.0430, old 0.0475]; cells with |Δ| > 2.576 SE: 1 of 70
+  ML   crossfix  O_1  alternatives max|Δ| 0.0045 (SE 0.0017) at slope 2; $n{=}250$, KS, Ind. [reps 2000: new 0.0485, old 0.0530]; cells with |Δ| > 2.576 SE: 5 of 168
+  ML   crossfix  O_2  H0           max|Δ| 0.0030 (SE 0.0014) at $n{=}250$, CvM, Ind. [reps 2000: new 0.0460, old 0.0490]; cells with |Δ| > 2.576 SE: 0 of 70
+  ML   crossfix  O_2  alternatives max|Δ| 0.0050 (SE 0.0017) at slope 2; $n{=}250$, KS, Min-$p$ [reps 2000: new 0.1055, old 0.1105]; cells with |Δ| > 2.576 SE: 5 of 168
+  REML single    O    H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, KS, Ind. [reps 1000: new 0.0500, old 0.0540]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML single    O    alternatives max|Δ| 0.0030 (SE 0.0017) at $x_1^2$; $n{=}1000$, KS, $c{=}1$ [reps 1000: new 0.1010, old 0.0980]; cells with |Δ| > 2.576 SE: 0 of 112
+  REML nested    O    H0           max|Δ| 0.0060 (SE 0.0028) at $n{=}250$, CvM, $c{=}1000$ [reps 1000: new 0.0380, old 0.0440]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML nested    O    alternatives max|Δ| 0.0080 (SE 0.0028) at $x_1^2$; $n{=}250$, KS, $c{=}1000$ [reps 1000: new 0.0320, old 0.0400]; cells with |Δ| > 2.576 SE: 1 of 168
+  REML nested    O_1  H0           max|Δ| 0.0060 (SE 0.0028) at $n{=}250$, KS, Min-$p$ [reps 1000: new 0.0350, old 0.0410]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML nested    O_1  alternatives max|Δ| 0.0070 (SE 0.0026) at $x_1^2$; $n{=}250$, KS, $c{=}100$ [reps 1000: new 0.0310, old 0.0380]; cells with |Δ| > 2.576 SE: 1 of 168
+  REML nested    O_2  H0           max|Δ| 0.0080 (SE 0.0032) at $n{=}250$, CvM, $c{=}100$ [reps 1000: new 0.0360, old 0.0440]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML nested    O_2  alternatives max|Δ| 0.0090 (SE 0.0033) at slope 2; $n{=}250$, CvM, $c{=}10$ [reps 1000: new 0.1600, old 0.1690]; cells with |Δ| > 2.576 SE: 1 of 168
+  REML crossed   O    H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, CvM, $c{=}100$ [reps 1000: new 0.0480, old 0.0520]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML crossed   O    alternatives max|Δ| 0.0050 (SE 0.0022) at $x_1^2$; $n{=}250$, CvM, Min-$p$ [reps 1000: new 0.0420, old 0.0470]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML crossed   O_1  H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, CvM, $c{=}10$ [reps 1000: new 0.0370, old 0.0410]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML crossed   O_1  alternatives max|Δ| 0.0060 (SE 0.0024) at $x_1^2$; $n{=}250$, KS, Min-$p$ [reps 1000: new 0.0460, old 0.0520]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML crossed   O_2  H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, CvM, $c{=}100$ [reps 1000: new 0.0470, old 0.0510]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML crossed   O_2  alternatives max|Δ| 0.0040 (SE 0.0020) at $x_1^2$; $n{=}250$, KS, $c{=}1000$ [reps 1000: new 0.0460, old 0.0500]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML finite    O    H0           max|Δ| 0.0030 (SE 0.0017) at $n{=}250$, CvM, $c{=}1000$ [reps 1000: new 0.0530, old 0.0560]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML finite    O    alternatives max|Δ| 0.0030 (SE 0.0017) at $x_1^2$; $n{=}1000$, KS, $c{=}100$ [reps 1000: new 0.0540, old 0.0570]; cells with |Δ| > 2.576 SE: 0 of 112
+  REML finite    O_1  H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, KS, Min-$p$ [reps 1000: new 0.0430, old 0.0470]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML finite    O_1  alternatives max|Δ| 0.0030 (SE 0.0022) at $x_1^2$; $n{=}250$, CvM, Ind. [reps 1000: new 0.0600, old 0.0630]; cells with |Δ| > 2.576 SE: 0 of 112
+  REML finite    O_2  H0           max|Δ| 0.0050 (SE 0.0022) at $n{=}250$, KS, Min-$p$ [reps 1000: new 0.0450, old 0.0500]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML finite    O_2  alternatives max|Δ| 0.0050 (SE 0.0022) at $x_1^2$; $n{=}250$, CvM, $c{=}1$ [reps 1000: new 0.0670, old 0.0720]; cells with |Δ| > 2.576 SE: 0 of 112
+  REML three     O    H0           max|Δ| 0.0070 (SE 0.0026) at $n{=}250$, CvM, $c{=}1000$ [reps 1000: new 0.0480, old 0.0550]; cells with |Δ| > 2.576 SE: 1 of 56
+  REML three     O    alternatives max|Δ| 0.0050 (SE 0.0022) at $x_1^2$; $n{=}250$, CvM, $c{=}100$ [reps 1000: new 0.0430, old 0.0480]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML three     O_1  H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, CvM, $c{=}100$ [reps 1000: new 0.0450, old 0.0490]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML three     O_1  alternatives max|Δ| 0.0050 (SE 0.0022) at slope 2; $n{=}250$, CvM, $c{=}1000$ [reps 1000: new 0.0640, old 0.0690]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML three     O_2  H0           max|Δ| 0.0070 (SE 0.0026) at $n{=}250$, KS, $c{=}1000$ [reps 1000: new 0.0460, old 0.0530]; cells with |Δ| > 2.576 SE: 1 of 56
+  REML three     O_2  alternatives max|Δ| 0.0060 (SE 0.0024) at slope 2; $n{=}250$, CvM, $c{=}10$ [reps 1000: new 0.1910, old 0.1970]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML three     O_3  H0           max|Δ| 0.0040 (SE 0.0020) at $n{=}250$, CvM, $c{=}2$ [reps 1000: new 0.0460, old 0.0500]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML three     O_3  alternatives max|Δ| 0.0040 (SE 0.0020) at $x_1^2$; $n{=}250$, KS, $c{=}1$ [reps 1000: new 0.0540, old 0.0580]; cells with |Δ| > 2.576 SE: 0 of 168
+  REML crossfix  O    H0           max|Δ| 0.0050 (SE 0.0022) at $n{=}250$, KS, $c{=}2$ [reps 1000: new 0.0480, old 0.0530]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML crossfix  O_1  H0           max|Δ| 0.0050 (SE 0.0022) at $n{=}250$, CvM, Min-$p$ [reps 1000: new 0.0430, old 0.0480]; cells with |Δ| > 2.576 SE: 0 of 56
+  REML crossfix  O_2  H0           max|Δ| 0.0060 (SE 0.0028) at $n{=}250$, CvM, $c{=}1000$ [reps 1000: new 0.0510, old 0.0570]; cells with |Δ| > 2.576 SE: 0 of 56
+  ML, H0: largest |Δ| 0.0066 (SE 0.0013), nested O $n{=}250$, CvM, $c{=}100$; cells with |Δ| > 2.576 SE: 127 of 1778
+  ML, alternatives: largest |Δ| 0.0074 (SE 0.0016), nested O_2 slope 2; $n{=}250$, CvM, $c{=}2$; cells with |Δ| > 2.576 SE: 748 of 6216
+  REML, H0: largest |Δ| 0.0080 (SE 0.0032), nested O_2 $n{=}250$, CvM, $c{=}100$; cells with |Δ| > 2.576 SE: 2 of 952
+  REML, alternatives: largest |Δ| 0.0090 (SE 0.0033), nested O_2 slope 2; $n{=}250$, CvM, $c{=}10$; cells with |Δ| > 2.576 SE: 3 of 2128
+  ML H0 CvM indicator: 120 cells, Δ median +0.0000, min -0.0058, max +0.0008
+  ML H0 CvM minp     : 120 cells, Δ median +0.0000, min -0.0042, max +0.0020
+  ML alternatives CvM indicator: 417 cells, Δ median -0.0002, min -0.0048, max +0.0015
+  ML alternatives CvM minp     : 417 cells, Δ median -0.0002, min -0.0068, max +0.0020
+  REML H0 CvM indicator: 60 cells, Δ median +0.0000, min -0.0050, max +0.0020
+  REML H0 CvM minp     : 60 cells, Δ median +0.0000, min -0.0050, max +0.0020
+  REML alternatives CvM indicator: 160 cells, Δ median +0.0000, min -0.0060, max +0.0030
+  REML alternatives CvM minp     : 160 cells, Δ median +0.0000, min -0.0060, max +0.0020
+  ML adaptive rule (2023), H0: 240 cells, max|Δ| 0.0066 (SE 0.0014) at nested/H0/n=250/CvM/O
+  ML adaptive rule (2023), alternatives: 834 cells, max|Δ| 0.0072 (SE 0.0013) at nested/slope2/n=250/KS/O_1
+
+## Radial factor d = ||R y|| / (sigma_hat sqrt(r)) (d_summary.csv; tables/sim-norm-d.tex)
+  ML            single    H0: n=250 r=199 mean 1.0049 [0.9909, 1.0285]; n=500 r=399 mean 1.0019 [0.9928, 1.0160]; n=1000 r=799 mean 1.0007 [0.9945, 1.0065]; n=2000 r=1599 mean 1.0003 [0.9963, 1.0039]; n=4000 r=3199 mean 1.0001 [0.9974, 1.0027]; n=8000 r=6399 mean 1.0001 [0.9982, 1.0019]; n=16000 r=12799 mean 1.0000 [0.9987, 1.0014]; n=32000 r=25599 mean 1.0000 [0.9991, 1.0010] | alternatives: means 1.0000 to 1.0011, 1% min 0.9944, 99% max 1.0064
+  ML            nested    H0: n=250 r=145 mean 1.0078 [0.9641, 1.0574]; n=500 r=290 mean 1.0026 [0.9734, 1.0331]; n=1000 r=580 mean 1.0005 [0.9816, 1.0191]; n=2000 r=1160 mean 1.0001 [0.9867, 1.0125]; n=4000 r=2320 mean 1.0000 [0.9909, 1.0087]; n=8000 r=4640 mean 1.0000 [0.9936, 1.0061]; n=16000 r=9280 mean 0.9999 [0.9953, 1.0043]; n=32000 r=18560 mean 1.0000 [0.9968, 1.0031] | alternatives: means 0.9997 to 1.0080, 1% min 0.9644, 99% max 1.0570
+  ML            crossed   H0: n=250 r=187 mean 1.0043 [0.9857, 1.0303]; n=500 r=411 mean 1.0006 [0.9940, 1.0109]; n=1000 r=875 mean 1.0000 [0.9977, 1.0024]; n=2000 r=1823 mean 1.0000 [0.9992, 1.0007]; n=4000 r=3749 mean 1.0000 [0.9997, 1.0003]; n=8000 r=7643 mean 1.0000 [0.9999, 1.0001]; n=16000 r=15495 mean 1.0000 [1.0000, 1.0000]; n=32000 r=31285 mean 1.0000 [1.0000, 1.0000] | alternatives: means 1.0000 to 1.0045, 1% min 0.9854, 99% max 1.0298
+  ML            finite    H0: n=250 r=199 mean 1.0049 [0.9908, 1.0283]; n=500 r=399 mean 1.0018 [0.9926, 1.0146]; n=1000 r=799 mean 1.0006 [0.9946, 1.0063]; n=2000 r=1599 mean 1.0003 [0.9963, 1.0040]; n=4000 r=3199 mean 1.0001 [0.9974, 1.0027]; n=8000 r=6399 mean 1.0001 [0.9982, 1.0019]; n=16000 r=12799 mean 1.0000 [0.9987, 1.0013]; n=32000 r=25599 mean 1.0000 [0.9991, 1.0009] | alternatives: means 0.9999 to 1.0049, 1% min 0.9904, 99% max 1.0287
+  ML            three     H0: n=250 r=180 mean 1.0053 [0.9849, 1.0325]; n=500 r=369 mean 1.0013 [0.9895, 1.0173]; n=1000 r=749 mean 1.0002 [0.9926, 1.0074]; n=2000 r=1516 mean 1.0000 [0.9951, 1.0042]; n=4000 r=3058 mean 1.0000 [0.9967, 1.0030]; n=8000 r=6152 mean 1.0000 [0.9977, 1.0021]; n=16000 r=12355 mean 1.0000 [0.9985, 1.0015]; n=32000 r=24782 mean 1.0000 [0.9990, 1.0010] | alternatives: means 0.9999 to 1.0056, 1% min 0.9846, 99% max 1.0330
+  REML          single    H0: n=250 r=199 mean 1.0022 [0.9892, 1.0230]; n=1000 r=799 mean 1.0000 [0.9934, 1.0056]; n=4000 r=3199 mean 1.0000 [0.9972, 1.0024]; n=16000 r=12799 mean 1.0000 [0.9986, 1.0013] | alternatives: means 0.9999 to 1.0022, 1% min 0.9889, 99% max 1.0229
+  REML          nested    H0: n=250 r=145 mean 1.0068 [0.9653, 1.0518]; n=1000 r=580 mean 1.0005 [0.9826, 1.0187]; n=4000 r=2320 mean 0.9998 [0.9909, 1.0089]; n=16000 r=9280 mean 0.9999 [0.9956, 1.0042] | alternatives: means 0.9995 to 1.0066, 1% min 0.9654, 99% max 1.0525
+  REML          crossed   H0: n=250 r=187 mean 1.0035 [0.9862, 1.0272]; n=1000 r=875 mean 1.0000 [0.9980, 1.0019]; n=4000 r=3749 mean 1.0000 [0.9997, 1.0003]; n=16000 r=15495 mean 1.0000 [1.0000, 1.0000] | alternatives: means 1.0000 to 1.0034, 1% min 0.9858, 99% max 1.0258
+  REML          finite    H0: n=250 r=199 mean 1.0021 [0.9896, 1.0237]; n=1000 r=799 mean 1.0001 [0.9947, 1.0053]; n=4000 r=3199 mean 1.0000 [0.9974, 1.0027]; n=16000 r=12799 mean 1.0000 [0.9986, 1.0012] | alternatives: means 0.9999 to 1.0020, 1% min 0.9896, 99% max 1.0237
+  REML          three     H0: n=250 r=180 mean 1.0040 [0.9855, 1.0297]; n=1000 r=749 mean 1.0000 [0.9932, 1.0065]; n=4000 r=3058 mean 1.0000 [0.9968, 1.0028]; n=16000 r=12355 mean 1.0000 [0.9984, 1.0015] | alternatives: means 0.9999 to 1.0040, 1% min 0.9854, 99% max 1.0297
+  ML crossfix   crossfix  H0: n=250 r=181 mean 1.0044 [0.9833, 1.0332]; n=1000 r=781 mean 1.0000 [0.9934, 1.0060]; n=4000 r=3181 mean 1.0000 [0.9973, 1.0025]; n=8000 r=6381 mean 1.0000 [0.9981, 1.0019]; n=16000 r=12781 mean 1.0000 [0.9987, 1.0013] | alternatives: means 0.9999 to 1.0051, 1% min 0.9832, 99% max 1.0334
+  REML crossfix crossfix  H0: n=250 r=181 mean 1.0036 [0.9851, 1.0304]; n=1000 r=781 mean 1.0000 [0.9939, 1.0057]; n=4000 r=3181 mean 1.0000 [0.9974, 1.0025]; n=16000 r=12781 mean 1.0000 [0.9987, 1.0012]
+
+## Constructed cases (tables/sim-limits.tex (b); data/exp_pro/paper0_norm_gfail/rates.csv): size_G new / size_G old (= stored) / size_E
+  many fixed effects        KS  indicator G 0.0410 (old 0.1170), E 0.0480, mean d 1.1382, r 61
+  many fixed effects        CvM indicator G 0.0490 (old 0.1100), E 0.0540, mean d 1.1382, r 61
+  many fixed effects        KS  c=1       G 0.0550 (old 0.1060), E 0.0600, mean d 1.1382, r 61
+  many fixed effects        CvM c=1       G 0.0595 (old 0.1025), E 0.0625, mean d 1.1382, r 61
+  many fixed effects        KS  c=2       G 0.0465 (old 0.1090), E 0.0520, mean d 1.1382, r 61
+  many fixed effects        CvM c=2       G 0.0535 (old 0.1055), E 0.0555, mean d 1.1382, r 61
+  many fixed effects        KS  c=10      G 0.0500 (old 0.1075), E 0.0575, mean d 1.1382, r 61
+  many fixed effects        CvM c=10      G 0.0480 (old 0.1030), E 0.0550, mean d 1.1382, r 61
+  many fixed effects        KS  c=100     G 0.0435 (old 0.1210), E 0.0510, mean d 1.1382, r 61
+  many fixed effects        CvM c=100     G 0.0500 (old 0.1080), E 0.0535, mean d 1.1382, r 61
+  many fixed effects        KS  c=1000    G 0.0420 (old 0.1175), E 0.0485, mean d 1.1382, r 61
+  many fixed effects        CvM c=1000    G 0.0495 (old 0.1090), E 0.0530, mean d 1.1382, r 61
+  many fixed effects        KS  minp      G 0.0460 (old 0.1115), E 0.0540, mean d 1.1382, r 61
+  many fixed effects        CvM minp      G 0.0505 (old 0.1110), E 0.0565, mean d 1.1382, r 61
+  small residual dimension  KS  indicator G 0.0365 (old 0.0385), E 0.0450, mean d 0.9971, r 50
+  small residual dimension  CvM indicator G 0.0350 (old 0.0370), E 0.0475, mean d 0.9971, r 50
+  small residual dimension  KS  c=1       G 0.0415 (old 0.0415), E 0.0445, mean d 0.9971, r 50
+  small residual dimension  CvM c=1       G 0.0420 (old 0.0435), E 0.0425, mean d 0.9971, r 50
+  small residual dimension  KS  c=2       G 0.0375 (old 0.0380), E 0.0435, mean d 0.9971, r 50
+  small residual dimension  CvM c=2       G 0.0385 (old 0.0370), E 0.0440, mean d 0.9971, r 50
+  small residual dimension  KS  c=10      G 0.0380 (old 0.0375), E 0.0445, mean d 0.9971, r 50
+  small residual dimension  CvM c=10      G 0.0375 (old 0.0405), E 0.0455, mean d 0.9971, r 50
+  small residual dimension  KS  c=100     G 0.0355 (old 0.0360), E 0.0455, mean d 0.9971, r 50
+  small residual dimension  CvM c=100     G 0.0385 (old 0.0410), E 0.0470, mean d 0.9971, r 50
+  small residual dimension  KS  c=1000    G 0.0360 (old 0.0390), E 0.0435, mean d 0.9971, r 50
+  small residual dimension  CvM c=1000    G 0.0345 (old 0.0380), E 0.0485, mean d 0.9971, r 50
+  small residual dimension  KS  minp      G 0.0360 (old 0.0375), E 0.0445, mean d 0.9971, r 50
+  small residual dimension  CvM minp      G 0.0335 (old 0.0315), E 0.0425, mean d 0.9971, r 50
+
+# Fourth pass (17 Nov 2026): O_∅ (O0; data/exp_pro/paper0_oempty; tables/sim-oempty.tex)
+
+(checks of the O0-only runs: data/exp_pro/paper0_oempty/check.txt)
+## O0 under H0: CvM min-p by n; range over the 14 cells (KS, CvM x indicator, 5 scales, min-p) and cells outside the 99% band
+  ML   single    n=250 0.0550 (5000 reps); n=500 0.0452 (5000 reps); n=1000 0.0574 (5000 reps); n=2000 0.0460 (5000 reps); n=4000 0.0504 (5000 reps); n=8000 0.0470 (5000 reps); n=16000 0.0466 (5000 reps); n=32000 0.0566 (5000 reps) | range 0.0422-0.0596, outside 8 of 112
+  ML   nested    n=250 0.0478 (5000 reps); n=500 0.0522 (5000 reps); n=1000 0.0510 (5000 reps); n=2000 0.0506 (5000 reps); n=4000 0.0524 (5000 reps); n=8000 0.0516 (5000 reps); n=16000 0.0492 (5000 reps); n=32000 0.0496 (5000 reps) | range 0.0428-0.0576, outside 0 of 112
+  ML   crossed   n=250 0.0456 (5000 reps); n=500 0.0486 (5000 reps); n=1000 0.0448 (5000 reps); n=2000 0.0490 (5000 reps); n=4000 0.0452 (5000 reps); n=8000 0.0468 (5000 reps); n=16000 0.0494 (5000 reps); n=32000 0.0520 (5000 reps) | range 0.0436-0.0548, outside 0 of 112
+  ML   finite    n=250 0.0492 (5000 reps); n=500 0.0468 (5000 reps); n=1000 0.0502 (5000 reps); n=2000 0.0456 (5000 reps); n=4000 0.0462 (5000 reps); n=8000 0.0488 (5000 reps); n=16000 0.0506 (5000 reps); n=32000 0.0458 (5000 reps) | range 0.0420-0.0566, outside 2 of 112
+  ML   three     n=250 0.0456 (5000 reps); n=500 0.0496 (5000 reps); n=1000 0.0482 (5000 reps); n=2000 0.0520 (5000 reps); n=4000 0.0446 (5000 reps); n=8000 0.0508 (5000 reps); n=16000 0.0504 (5000 reps); n=32000 0.0498 (5000 reps) | range 0.0446-0.0540, outside 0 of 112
+  ML   crossfix  n=250 0.0482 (5000 reps); n=1000 0.0524 (5000 reps); n=4000 0.0380 (5000 reps); n=8000 0.0492 (5000 reps); n=16000 0.0444 (5000 reps) | range 0.0380-0.0542, outside 7 of 70
+  REML single    n=250 0.0570 (1000 reps); n=1000 0.0610 (1000 reps); n=4000 0.0390 (1000 reps); n=16000 0.0450 (1000 reps) | range 0.0360-0.0660, outside 0 of 56
+  REML nested    n=250 0.0440 (1000 reps); n=1000 0.0460 (1000 reps); n=4000 0.0680 (1000 reps); n=16000 0.0450 (1000 reps) | range 0.0380-0.0710, outside 5 of 56
+  REML crossed   n=250 0.0560 (1000 reps); n=1000 0.0430 (1000 reps); n=4000 0.0450 (1000 reps); n=16000 0.0470 (1000 reps) | range 0.0310-0.0590, outside 1 of 56
+  REML finite    n=250 0.0540 (1000 reps); n=1000 0.0400 (1000 reps); n=4000 0.0420 (1000 reps); n=16000 0.0590 (1000 reps) | range 0.0400-0.0610, outside 0 of 56
+  REML three     n=250 0.0480 (1000 reps); n=1000 0.0500 (1000 reps); n=4000 0.0460 (1000 reps); n=16000 0.0510 (1000 reps) | range 0.0420-0.0620, outside 0 of 56
+  REML crossfix  n=250 0.0660 (1000 reps); n=1000 0.0500 (1000 reps); n=4000 0.0400 (1000 reps); n=16000 0.0575 (400 reps) | range 0.0400-0.0700, outside 1 of 56
+## Fixed-part alternatives (CvM min-p): O0, O, max O_l; O0 - O (paired SE, replicates)
+  fixed        single    n= 1000: O0 0.2410 (5000 reps)  O 0.0882  maxO_l -- | O0-O +0.1528 (0.0065, 5000)
+  fixed        single    n= 4000: O0 0.7078 (5000 reps)  O 0.2154  maxO_l -- | O0-O +0.4924 (0.0077, 5000)
+  fixed        single    n=16000: O0 0.9990 (2000 reps)  O 0.7155  maxO_l -- | O0-O +0.2835 (0.0101, 2000)
+  fixed        nested    n=  250: O0 0.0704 (5000 reps)  O 0.0490  maxO_l 0.0504 | O0-O +0.0214 (0.0046, 5000)
+  fixed        nested    n=  500: O0 0.1002 (5000 reps)  O 0.0592  maxO_l 0.0638 | O0-O +0.0410 (0.0052, 5000)
+  fixed        nested    n= 1000: O0 0.1618 (5000 reps)  O 0.0632  maxO_l 0.0788 | O0-O +0.0986 (0.0059, 5000)
+  fixed        nested    n= 2000: O0 0.2820 (5000 reps)  O 0.0712  maxO_l 0.1114 | O0-O +0.2108 (0.0070, 5000)
+  fixed        nested    n= 4000: O0 0.4808 (5000 reps)  O 0.0912  maxO_l 0.1716 | O0-O +0.3896 (0.0077, 5000)
+  fixed        nested    n= 8000: O0 0.7685 (2000 reps)  O 0.1480  maxO_l 0.3150 | O0-O +0.6205 (0.0115, 2000)
+  fixed        nested    n=16000: O0 0.9765 (2000 reps)  O 0.2830  maxO_l 0.6075 | O0-O +0.6935 (0.0104, 2000)
+  fixed        nested    n=32000: O0 0.9995 (2000 reps)  O 0.5192  maxO_l 0.9163 | O0-O +0.4865 (0.0112, 2000)
+  fixed        crossed   n=  250: O0 0.0942 (5000 reps)  O 0.0534  maxO_l 0.0592 | O0-O +0.0408 (0.0051, 5000)
+  fixed        crossed   n=  500: O0 0.1578 (5000 reps)  O 0.0566  maxO_l 0.0706 | O0-O +0.1012 (0.0061, 5000)
+  fixed        crossed   n= 1000: O0 0.2898 (5000 reps)  O 0.0506  maxO_l 0.0972 | O0-O +0.2392 (0.0071, 5000)
+  fixed        crossed   n= 2000: O0 0.5214 (5000 reps)  O 0.0658  maxO_l 0.1722 | O0-O +0.4556 (0.0077, 5000)
+  fixed        crossed   n= 4000: O0 0.8304 (5000 reps)  O 0.0758  maxO_l 0.2964 | O0-O +0.7546 (0.0064, 5000)
+  fixed        crossed   n= 8000: O0 0.9840 (2000 reps)  O 0.0870  maxO_l 0.5205 | O0-O +0.8970 (0.0068, 2000)
+  fixed        crossed   n=16000: O0 1.0000 (2000 reps)  O 0.1410  maxO_l 0.8710 | O0-O +0.8590 (0.0078, 2000)
+  fixed        crossed   n=32000: O0 1.0000 (2000 reps)  O 0.2530  maxO_l 0.9900 | O0-O +0.7470 (0.0097, 2000)
+  fixed        finite    n=  250: O0 0.0916 (5000 reps)  O 0.0580  maxO_l 0.0666 | O0-O +0.0336 (0.0050, 5000)
+  fixed        finite    n= 1000: O0 0.2460 (5000 reps)  O 0.0662  maxO_l 0.1210 | O0-O +0.1798 (0.0067, 5000)
+  fixed        finite    n= 4000: O0 0.7146 (5000 reps)  O 0.1548  maxO_l 0.3422 | O0-O +0.5598 (0.0076, 5000)
+  fixed        finite    n=16000: O0 0.9990 (2000 reps)  O 0.5315  maxO_l 0.8775 | O0-O +0.4675 (0.0112, 2000)
+  fixed        finite    n=32000: O0 1.0000 (2000 reps)  O 0.8230  maxO_l 0.9780 | O0-O +0.1770 (0.0085, 2000)
+  fixed        three     n=  250: O0 0.0896 (5000 reps)  O 0.0446  maxO_l 0.0654 | O0-O +0.0450 (0.0049, 5000)
+  fixed        three     n=  500: O0 0.1426 (5000 reps)  O 0.0512  maxO_l 0.0778 | O0-O +0.0914 (0.0058, 5000)
+  fixed        three     n= 1000: O0 0.2358 (5000 reps)  O 0.0530  maxO_l 0.1062 | O0-O +0.1828 (0.0067, 5000)
+  fixed        three     n= 2000: O0 0.4236 (5000 reps)  O 0.0634  maxO_l 0.1580 | O0-O +0.3602 (0.0077, 5000)
+  fixed        three     n= 4000: O0 0.6986 (5000 reps)  O 0.0628  maxO_l 0.2844 | O0-O +0.6358 (0.0072, 5000)
+  fixed        three     n= 8000: O0 0.9410 (2000 reps)  O 0.0860  maxO_l 0.5675 | O0-O +0.8550 (0.0081, 2000)
+  fixed        three     n=16000: O0 0.9990 (2000 reps)  O 0.1250  maxO_l 0.8905 | O0-O +0.8740 (0.0075, 2000)
+  fixed        three     n=32000: O0 1.0000 (2000 reps)  O 0.1800  maxO_l 0.9973 | O0-O +0.8275 (0.0084, 2000)
+  fixed        crossfix  n=  250: O0 0.0840 (2000 reps)  O 0.0460  maxO_l 0.0555 | O0-O +0.0380 (0.0079, 2000)
+  fixed        crossfix  n= 1000: O0 0.2580 (2000 reps)  O 0.0485  maxO_l 0.0960 | O0-O +0.2095 (0.0109, 2000)
+  fixed        crossfix  n= 4000: O0 0.7095 (2000 reps)  O 0.0740  maxO_l 0.2505 | O0-O +0.6355 (0.0115, 2000)
+  fixed        crossfix  n=16000: O0 0.9975 (400 reps)  O 0.1175  maxO_l 0.6925 | O0-O +0.8800 (0.0162, 400)
+  fixed_slope1 single    n= 1000: O0 0.2804 (5000 reps)  O 0.4766  maxO_l -- | O0-O -0.1962 (0.0086, 5000)
+  fixed_slope1 single    n= 4000: O0 0.7994 (5000 reps)  O 0.9646  maxO_l -- | O0-O -0.1652 (0.0060, 5000)
+  fixed_slope1 single    n=16000: O0 1.0000 (2000 reps)  O 1.0000  maxO_l -- | O0-O +0.0000 (0.0000, 2000)
+  fixed_slope1 nested    n= 1000: O0 0.2620 (5000 reps)  O 0.2354  maxO_l 0.3954 | O0-O +0.0266 (0.0082, 5000)
+  fixed_slope1 nested    n= 4000: O0 0.7514 (5000 reps)  O 0.6748  maxO_l 0.9310 | O0-O +0.0766 (0.0084, 5000)
+  fixed_slope1 nested    n=16000: O0 1.0000 (2000 reps)  O 0.9975  maxO_l 1.0000 | O0-O +0.0025 (0.0011, 2000)
+  fixed_slope1 crossed   n= 1000: O0 0.2992 (5000 reps)  O 0.1714  maxO_l 0.5158 | O0-O +0.1278 (0.0083, 5000)
+  fixed_slope1 crossed   n= 4000: O0 0.8184 (5000 reps)  O 0.4960  maxO_l 0.9194 | O0-O +0.3224 (0.0086, 5000)
+  fixed_slope1 crossed   n=16000: O0 1.0000 (2000 reps)  O 0.9410  maxO_l 1.0000 | O0-O +0.0590 (0.0053, 2000)
+  x1x2         single    n= 1000: O0 0.4214  O 0.0952  maxO_l -- | O0-O +0.3262 (0.0076, 5000)
+  x1x2         single    n= 4000: O0 0.9562  O 0.2436  maxO_l -- | O0-O +0.7126 (0.0065, 5000)
+  x1x2         nested    n= 1000: O0 0.2852  O 0.0708  maxO_l 0.1142 | O0-O +0.2144 (0.0070, 5000)
+  x1x2         nested    n= 4000: O0 0.8264  O 0.1132  maxO_l 0.3832 | O0-O +0.7132 (0.0067, 5000)
+  x1x2         crossed   n= 1000: O0 0.4736  O 0.0550  maxO_l 0.1064 | O0-O +0.4186 (0.0077, 5000)
+  x1x2         crossed   n= 4000: O0 0.9820  O 0.0914  maxO_l 0.2966 | O0-O +0.8906 (0.0045, 5000)
+  x1x2         finite    n= 1000: O0 0.4258  O 0.0746  maxO_l 0.1642 | O0-O +0.3512 (0.0076, 5000)
+  x1x2         finite    n= 4000: O0 0.9510  O 0.1632  maxO_l 0.4640 | O0-O +0.7878 (0.0059, 5000)
+  x1x2         three     n= 1000: O0 0.3846  O 0.0568  maxO_l 0.1682 | O0-O +0.3278 (0.0075, 5000)
+  x1x2         three     n= 4000: O0 0.9328  O 0.0764  maxO_l 0.5578 | O0-O +0.8564 (0.0051, 5000)
+  x1x2         crossfix  n= 1000: O0 0.4174  O 0.0548  maxO_l 0.1126 | O0-O +0.3626 (0.0076, 5000)
+  x1x2         crossfix  n= 4000: O0 0.9508  O 0.0912  maxO_l 0.3026 | O0-O +0.8596 (0.0050, 5000)
+
+# Eighth pass (18 Nov 2026): the numbers N1-N7 for the text (RESULTS_FOR_TEXT.md, "Eighth pass")
+
+## N1. Null cells of the first five designs, ML, projected processes including O0 (5000 replicates; 99% band 0.05 ± 0.0079)
+all cells (every process, KS and CvM, indicator, five scales, min-p, eight n): cells 2128, min 0.0394, median 0.0492, max 0.0596; outside the 99% band 38 (below 29, above 9; expected 21.3); of these at n = 250 below the band: 18, at n = 250 above: 0
+  single   cells 224, min 0.0422, median 0.0500, max 0.0596; outside the 99% band 8 (below 0, above 8; expected 2.2); of these at n = 250 below the band: 0, at n = 250 above: 0
+  nested   cells 448, min 0.0396, median 0.0498, max 0.0580; outside the 99% band 14 (below 13, above 1; expected 4.5); of these at n = 250 below the band: 9, at n = 250 above: 0
+  crossed  cells 448, min 0.0420, median 0.0490, max 0.0564; outside the 99% band 2 (below 2, above 0; expected 4.5); of these at n = 250 below the band: 0, at n = 250 above: 0
+  finite   cells 448, min 0.0394, median 0.0484, max 0.0566; outside the 99% band 11 (below 11, above 0; expected 4.5); of these at n = 250 below the band: 6, at n = 250 above: 0
+  three    cells 560, min 0.0398, median 0.0490, max 0.0568; outside the 99% band 3 (below 3, above 0; expected 5.6); of these at n = 250 below the band: 3, at n = 250 above: 0
+  outside the band by process: O0 10, O 8, O_1 3, O_2 15, O_3 2; by n: 250: 18, 500: 1, 1000: 10, 2000: 1, 4000: 3, 8000: 0, 16000: 0, 32000: 5
+  outside the band at n = 250 by design: single 0, nested 9, crossed 0, finite 6, three 3
+CvM with the minimum-p rule only (every process, eight n): cells 152, min 0.0418, median 0.0482, max 0.0574; outside the 99% band 1 (below 1, above 0; expected 1.5); of these at n = 250 below the band: 0, at n = 250 above: 0
+  single   cells 16, min 0.0452, median 0.0481, max 0.0574; outside the 99% band 0 (below 0, above 0; expected 0.2); of these at n = 250 below the band: 0, at n = 250 above: 0
+  nested   cells 32, min 0.0418, median 0.0486, max 0.0528; outside the 99% band 1 (below 1, above 0; expected 0.3); of these at n = 250 below the band: 0, at n = 250 above: 0
+  crossed  cells 32, min 0.0448, median 0.0484, max 0.0548; outside the 99% band 0 (below 0, above 0; expected 0.3); of these at n = 250 below the band: 0, at n = 250 above: 0
+  finite   cells 32, min 0.0428, median 0.0473, max 0.0532; outside the 99% band 0 (below 0, above 0; expected 0.3); of these at n = 250 below the band: 0, at n = 250 above: 0
+  three    cells 40, min 0.0430, median 0.0482, max 0.0552; outside the 99% band 0 (below 0, above 0; expected 0.4); of these at n = 250 below the band: 0, at n = 250 above: 0
+  O0       cells 40, min 0.0446, median 0.0492, max 0.0574; outside the 99% band 0 (below 0, above 0; expected 0.4); of these at n = 250 below the band: 0, at n = 250 above: 0
+  O        cells 40, min 0.0428, median 0.0482, max 0.0546; outside the 99% band 0 (below 0, above 0; expected 0.4); of these at n = 250 below the band: 0, at n = 250 above: 0
+  O_1      cells 32, min 0.0434, median 0.0484, max 0.0550; outside the 99% band 0 (below 0, above 0; expected 0.3); of these at n = 250 below the band: 0, at n = 250 above: 0
+  O_2      cells 32, min 0.0418, median 0.0469, max 0.0548; outside the 99% band 1 (below 1, above 0; expected 0.3); of these at n = 250 below the band: 0, at n = 250 above: 0
+  O_3      cells 8, min 0.0444, median 0.0475, max 0.0552; outside the 99% band 0 (below 0, above 0; expected 0.1); of these at n = 250 below the band: 0, at n = 250 above: 0
+  CvM min-p cells outside the band: nested/O_2/n=4000 0.0418
+  median rate of the counted cells at n = 250 by design: single 0.0514, nested 0.0453, crossed 0.0487, finite 0.0496, three 0.0459
+  r (rank of R) of the null model at n = 250: single 199, nested 145, crossed 187, finite 199, three 180
+
+## N2. Designs with a fixed number of groups: CvM min-p null rates (ML)
+five centres, the n of sim-fixed-levels.tex (250, 1000, 4000, 16000, 32000): all projected processes 0.0430 to 0.0532 (rounded 0.043 to 0.053); O0 0.0458 to 0.0506 (rounded 0.046 to 0.051); O 0.0440 to 0.0504 (rounded 0.044 to 0.050); O_1 0.0472 to 0.0532 (rounded 0.047 to 0.053); O_2 0.0430 to 0.0468 (rounded 0.043 to 0.047)
+five centres, all eight n: all projected processes 0.0428 to 0.0532 (rounded 0.043 to 0.053); O0 0.0456 to 0.0506 (rounded 0.046 to 0.051); O 0.0428 to 0.0504 (rounded 0.043 to 0.050); O_1 0.0472 to 0.0532 (rounded 0.047 to 0.053); O_2 0.0430 to 0.0488 (rounded 0.043 to 0.049)
+10 items (250, 1000, 4000, 8000, 16000; O0 with 5000 replicates, the others 2000): all projected processes 0.0380 to 0.0550 (rounded 0.038 to 0.055); O0 0.0380 to 0.0524 (rounded 0.038 to 0.052); O 0.0415 to 0.0550 (rounded 0.042 to 0.055); O_1 0.0395 to 0.0525 (rounded 0.040 to 0.053); O_2 0.0465 to 0.0515 (rounded 0.047 to 0.052)
+10 items, n = 8000: O 0.0535 (0.054), O_1 0.0440 (0.044), O_2 0.0510 (0.051), O0 0.0492 (0.049); range 0.0440 to 0.0535 (rounded 0.044 to 0.054)
+10 items, n = 16000: O 0.0500 (0.050), O_1 0.0445 (0.045), O_2 0.0515 (0.052), O0 0.0444 (0.044); range 0.0444 to 0.0515 (rounded 0.044 to 0.052)
+10 items, n = 8000 and 16000 together: 0.0440 to 0.0535 (rounded 0.044 to 0.054); without O0: 0.0440 to 0.0535 (rounded 0.044 to 0.054)
+10 items, all null cells (KS+CvM, all weights, five n): cells 280, min 0.0380, median 0.0498, max 0.0600; outside the 99% band 7 (below 7, above 0; expected 2.8); of these at n = 250 below the band: 0, at n = 250 above: 0; median rounded 0.050; outside the band: O0/n=4000/CvM/c=1 0.0414; O0/n=4000/KS/c=1 0.0400; O0/n=4000/CvM/c=10 0.0414; O0/n=4000/CvM/c=2 0.0414; O0/n=4000/KS/c=2 0.0418; O0/n=4000/CvM/minp 0.0380; O0/n=4000/KS/minp 0.0390
+10 items, O0 (CvM min-p) on replicates 1-2000, the replicates of O and the factor processes (paper0_oempty/paired.csv): n=250 0.0540 (2000 reps); n=1000 0.0535 (2000 reps); n=4000 0.0400 (2000 reps); n=8000 0.0520 (2000 reps); n=16000 0.0470 (2000 reps)
+
+## N3. Power, CvM min-p, ML (5000 replicates at n <= 4000, 2000 at n = 16000); * = largest rate of the row's n
+  fixed  nested   most powerful at n = 1000 / 4000 / 16000: O0 / O0 / O0 | O0 0.162* / 0.481* / 0.977*; O 0.063 / 0.091 / 0.283; O_1 0.067 / 0.147 / 0.498; O_2 0.079 / 0.172 / 0.608
+  fixed  crossed  most powerful at n = 1000 / 4000 / 16000: O0 / O0 / O0 | O0 0.290* / 0.830* / 1.000*; O 0.051 / 0.076 / 0.141; O_1 0.097 / 0.296 / 0.871; O_2 0.069 / 0.131 / 0.386
+  fixed  three    most powerful at n = 1000 / 4000 / 16000: O0 / O0 / O0 | O0 0.236* / 0.699* / 0.999*; O 0.053 / 0.063 / 0.125; O_1 0.088 / 0.243 / 0.773; O_2 0.106 / 0.284 / 0.891; O_3 0.078 / 0.180 / 0.545
+  slope1 nested   most powerful at n = 1000 / 4000 / 16000: O_1 / O_1 / O_1 | O 0.121 / 0.311 / 0.858; O_1 0.177* / 0.503* / 0.987*; O_2 0.068 / 0.079 / 0.093
+  slope1 crossed  most powerful at n = 1000 / 4000 / 16000: O_1 / O_1 / O_1 | O 0.065 / 0.162 / 0.438; O_1 0.297* / 0.691* / 0.978*; O_2 0.054 / 0.050 / 0.048
+  slope1 three    most powerful at n = 1000 / 4000 / 16000: O_1 / O_1 / O_1 | O 0.076 / 0.124 / 0.382; O_1 0.191* / 0.561* / 0.991*; O_2 0.095 / 0.116 / 0.215; O_3 0.052 / 0.048 / 0.052
+  slope2 nested   most powerful at n = 1000 / 4000 / 16000: O_2 / O_2 / O_2 | O 0.210 / 0.483 / 0.963; O_1 0.059 / 0.069 / 0.091; O_2 0.363* / 0.707* / 0.994*
+  slope2 crossed  most powerful at n = 1000 / 4000 / 16000: O_2 / O_2 / O_2 | O 0.074 / 0.159 / 0.447; O_1 0.050 / 0.047 / 0.052; O_2 0.285* / 0.706* / 0.980*
+  slope2 three    most powerful at n = 1000 / 4000 / 16000: O_2 / O_2 / O_2 | O 0.085 / 0.153 / 0.425; O_1 0.070 / 0.100 / 0.215; O_2 0.399* / 0.752* / 0.998*; O_3 0.051 / 0.046 / 0.053
+  slopes nested   most powerful at n = 1000 / 4000 / 16000: O / O / O | O 0.342* / 0.841* / 1.000*; O_1 0.205 / 0.595 / 0.998; O_2 0.318 / 0.654 / 0.987
+  slopes crossed  most powerful at n = 1000 / 4000 / 16000: O_1 / O_2 / O_1 | O 0.135 / 0.425 / 0.915; O_1 0.290* / 0.682 / 0.978*; O_2 0.281 / 0.697* / 0.977
+  slopes three    most powerful at n = 1000 / 4000 / 16000: O_2 / O_1 / O_1 | O 0.148 / 0.390 / 0.924; O_1 0.258 / 0.703* / 1.000*; O_2 0.346* / 0.697 / 0.997; O_3 0.053 / 0.045 / 0.049
+  quadratic term omitted, n = 4000, every design: one level O0 0.708, O 0.215; nested O0 0.481, O 0.091; crossed O0 0.830, O 0.076; 5 centres O0 0.715, O 0.155; three-level O0 0.699, O 0.063; 10 items O0 0.710, O 0.074
+    ranges over the six designs: O0 0.4808 to 0.8304 (rounded 0.481 to 0.830); O 0.0628 to 0.2154 (rounded 0.063 to 0.215)
+  omitted factor, nested (cluster factor omitted), O at n = 1000 / 4000 / 16000: 0.188 / 0.437 / 0.943 (O_1: 0.188 / 0.437 / 0.943)
+  omitted crossed items (crossed), omitted item intercept (three-level), omitted centre intercept (five centres); every process with rates, n = 1000, 4000, 16000: 21 cells, 0.0434 to 0.0624 (rounded 0.043 to 0.062); by design: crossed 0.0514 to 0.0590 (rounded 0.051 to 0.059); three 0.0434 to 0.0624 (rounded 0.043 to 0.062); finite 0.0435 to 0.0446 (rounded 0.044 to 0.045) (O0 was not run under these alternatives)
+  10-item design (2000 replicates; 400 at n = 16000), n = 250 / 1000 / 4000 / 16000: item slope omitted, O_2 0.117 / 0.383 / 0.780 / 0.938; subject slope omitted, O_1 0.103 / 0.232 / 0.634 / 0.995; quadratic term omitted, O0 0.084 / 0.258 / 0.710 / 0.998
+
+## N4. O_∅ (O0), CvM min-p
+null, ML, first five designs, eight n (5000 replicates): 0.0446 to 0.0574 (rounded 0.045 to 0.057); by design: single 0.0452 to 0.0574 (rounded 0.045 to 0.057); nested 0.0478 to 0.0524 (rounded 0.048 to 0.052); crossed 0.0448 to 0.0520 (rounded 0.045 to 0.052); finite 0.0456 to 0.0506 (rounded 0.046 to 0.051); three 0.0446 to 0.0520 (rounded 0.045 to 0.052)
+null, ML, 10 items (5000 replicates): n=250 0.0482, n=1000 0.0524, n=4000 0.0380, n=8000 0.0492, n=16000 0.0444; all six designs 0.0380 to 0.0574 (rounded 0.038 to 0.057); all six designs without the 10-item cell at n = 4000: 0.0444 to 0.0574 (rounded 0.044 to 0.057)
+null, REML (1000 replicates; 10 items 400 at n = 16000), n = 250, 1000, 4000, 16000: five designs 0.0390 to 0.0680 (rounded 0.039 to 0.068); 10 items 0.0400 to 0.0660 (rounded 0.040 to 0.066); all six 0.0390 to 0.0680 (rounded 0.039 to 0.068); smallest single n=4000 0.0390, largest nested n=4000 0.0680
+power against x1^2 at n = 4000 (5000 replicates; 10 items 2000): one level 0.708, nested 0.481, crossed 0.830, 5 centres 0.715, three-level 0.699, 10 items 0.710
+  with RESET on the benchmark's replicates 1-2000 (nested, crossed only): nested RESET 0.682, O0 0.482, LRT 0.985; crossed RESET 0.786, O0 0.833, LRT 0.997
+power against x1*x2 at n = 4000 (5000 replicates): one level 0.956, nested 0.826, crossed 0.982, 5 centres 0.951, three-level 0.933, 10 items 0.951; range 0.8264 to 0.9820 (rounded 0.826 to 0.982)
+  O on the same replicates: x1^2, n = 4000: one level 0.215, nested 0.091, crossed 0.076, 5 centres 0.155, three-level 0.063, 10 items 0.074; x1*x2, n = 4000: one level 0.244, nested 0.113, crossed 0.091, 5 centres 0.163, three-level 0.076, 10 items 0.091; range over both 0.0628 to 0.2436 (rounded 0.063 to 0.244)
+  x1^2 and the subject slope omitted, n = 1000 / 4000 / 16000, O0 against O: one level O0 0.280 / 0.799 / 1.000, O 0.477 / 0.965 / 1.000; nested O0 0.262 / 0.751 / 1.000, O 0.235 / 0.675 / 0.998; crossed O0 0.299 / 0.818 / 1.000, O 0.171 / 0.496 / 0.941
+  with RESET on replicates 1-2000 of the x1*x2 data sets (paper0_review/x1x2_reset_rates.csv), n = 4000: one level RESET 0.963, O0 0.958 (difference -0.0050); nested RESET 0.946, O0 0.833 (difference -0.1125); crossed RESET 0.976, O0 0.984 (difference +0.0075); 5 centres RESET 0.968, O0 0.952 (difference -0.0160); three-level RESET 0.957, O0 0.931 (difference -0.0265); 10 items RESET 0.969, O0 0.953 (difference -0.0160)
+  the same at n = 1000: one level RESET 0.440, O0 0.418 (difference -0.0215); nested RESET 0.371, O0 0.287 (difference -0.0840); crossed RESET 0.465, O0 0.489 (difference +0.0240); 5 centres RESET 0.448, O0 0.431 (difference -0.0170); three-level RESET 0.401, O0 0.379 (difference -0.0215); 10 items RESET 0.429, O0 0.413 (difference -0.0155)
+only a slope omitted, pilot (n = 4000, 1000 replicates, 10 cells over the six designs): 0.0400 to 0.0650 (rounded 0.040 to 0.065); crossed/slope1 0.051, crossed/slope2 0.048, crossfix/slope1 0.040, crossfix/slope2 0.042, finite/slope1 0.045, nested/slope1 0.059, nested/slope2 0.065, single/slope1 0.047, three/slope1 0.058, three/slope2 0.053
+only a slope omitted, new run (nested and crossed, n = 250, 1000, 4000, 16000, replicates 1-2000; 16 cells): min-p 0.0410 to 0.0605 (rounded 0.041 to 0.061); indicator 0.0430 to 0.0560 (rounded 0.043 to 0.056); 99% band of 2000 replicates 0.05 ± 0.0126: outside 0 (min-p), 0 (indicator)
+  min-p by cell: crossed/slope1/n=250 0.0500, crossed/slope1/n=1000 0.0515, crossed/slope1/n=4000 0.0510, crossed/slope1/n=16000 0.0565, crossed/slope2/n=250 0.0485, crossed/slope2/n=1000 0.0435, crossed/slope2/n=4000 0.0480, crossed/slope2/n=16000 0.0530, nested/slope1/n=250 0.0490, nested/slope1/n=1000 0.0510, nested/slope1/n=4000 0.0605, nested/slope1/n=16000 0.0410, nested/slope2/n=250 0.0545, nested/slope2/n=1000 0.0495, nested/slope2/n=4000 0.0580, nested/slope2/n=16000 0.0460
+
+## N5. Benchmark (tables/sim-benchmark.tex; replicates 1-2000; CvM)
+null entries (8 columns x 8 cells = 64): 0.0365 to 0.0655 (rounded 0.037 to 0.066); by column: rej_lrt_mix 0.0415 to 0.0600 (rounded 0.042 to 0.060); rej_reset 0.0390 to 0.0655 (rounded 0.039 to 0.066); rej_O0_ind 0.0435 to 0.0570 (rounded 0.044 to 0.057); rej_O0_minp 0.0435 to 0.0550 (rounded 0.044 to 0.055); rej_O_ind 0.0425 to 0.0535 (rounded 0.043 to 0.054); rej_O_minp 0.0460 to 0.0585 (rounded 0.046 to 0.059); rej_O1_minp 0.0405 to 0.0545 (rounded 0.041 to 0.055); rej_O2_minp 0.0365 to 0.0620 (rounded 0.037 to 0.062)
+quadratic term omitted, nested, n = 1000: LRT 0.525, RESET 0.209, O0 min-p 0.160, O0 indicator 0.151
+quadratic term omitted, nested, n = 4000: LRT 0.985, RESET 0.682, O0 min-p 0.482, O0 indicator 0.432
+quadratic term omitted, crossed, n = 1000: LRT 0.603, RESET 0.266, O0 min-p 0.302, O0 indicator 0.285
+quadratic term omitted, crossed, n = 4000: LRT 0.997, RESET 0.786, O0 min-p 0.833, O0 indicator 0.805
+quadratic term omitted, O0 min-p minus RESET over the 8 cells: crossed/n=250 -0.0165, crossed/n=1000 +0.0360, crossed/n=4000 +0.0470, crossed/n=16000 +0.0000, nested/n=250 -0.0340, nested/n=1000 -0.0495, nested/n=4000 -0.2000, nested/n=16000 -0.0230
+slope1 omitted, n = 1000, over the two designs: LRT 0.6410 to 0.9165 (rounded 0.641 to 0.917); O_1 (min-p) 0.1905 to 0.2870 (rounded 0.191 to 0.287) [crossed LRT 0.9165, O_1 0.2870; nested LRT 0.6410, O_1 0.1905]
+    n = 4000: LRT 0.9965 to 1.0000 (rounded 0.997 to 1.000); O_1 0.4960 to 0.6965 (rounded 0.496 to 0.697)
+    n = 16000: LRT 1.0000 to 1.0000 (rounded 1.000 to 1.000); O_1 0.9780 to 0.9870 (rounded 0.978 to 0.987)
+slope2 omitted, n = 1000, over the two designs: LRT 0.8735 to 0.9135 (rounded 0.874 to 0.914); O_2 (min-p) 0.2855 to 0.3730 (rounded 0.286 to 0.373) [crossed LRT 0.9135, O_2 0.2855; nested LRT 0.8735, O_2 0.3730]
+    n = 4000: LRT 1.0000 to 1.0000 (rounded 1.000 to 1.000); O_2 0.7040 to 0.7160 (rounded 0.704 to 0.716)
+    n = 16000: LRT 1.0000 to 1.0000 (rounded 1.000 to 1.000); O_2 0.9795 to 0.9940 (rounded 0.980 to 0.994)
+either slope omitted, n = 1000, two designs x two slopes: LRT 0.6410 to 0.9165 (rounded 0.641 to 0.917); process of the factor 0.1905 to 0.3730 (rounded 0.191 to 0.373)
+either slope omitted, all n (16 cells): RESET 0.0395 to 0.0660 (rounded 0.040 to 0.066); O0 min-p 0.0410 to 0.0605 (rounded 0.041 to 0.061); O0 indicator 0.0430 to 0.0560 (rounded 0.043 to 0.056)
+
+## N6. Minimum-p rule against single scales (tables/sim-scales.tex is n = 4000; CvM, target process, ML); best = largest of the six single-scale rates
+n = 1000 (replicates 5000): best single scale per alternative (ties at the displayed 3 decimals listed):
+    single   fixed         O0   best c=1 (0.258); min-p 0.241; min-p - best -0.0170; min-p - indicator +0.0230
+    single   slope1        O_1  best c=1 (0.264); min-p 0.225; min-p - best -0.0390; min-p - indicator +0.0842
+    single   fixed_slope1  O0   best c=1 (0.302); min-p 0.280; min-p - best -0.0212; min-p - indicator +0.0204
+    nested   fixed         O0   best c=1 (0.172); min-p 0.162; min-p - best -0.0102; min-p - indicator +0.0106
+    nested   slope1        O_1  best c=1 (0.215); min-p 0.177; min-p - best -0.0378; min-p - indicator +0.0634
+    nested   slope2        O_2  best c=1 (0.385); min-p 0.363; min-p - best -0.0218; min-p - indicator +0.1154
+    nested   slopes        O    best c=1 (0.406); min-p 0.342; min-p - best -0.0634; min-p - indicator +0.1632
+    nested   fixed_slope1  O0   best c=1 (0.276); min-p 0.262; min-p - best -0.0140; min-p - indicator +0.0196
+    nested   omit2         O    best c=1 (0.225); min-p 0.188; min-p - best -0.0372; min-p - indicator +0.0784
+    crossed  fixed         O0   best c=1 (0.311); min-p 0.290; min-p - best -0.0212; min-p - indicator +0.0204
+    crossed  slope1        O_1  best c=1 (0.319); min-p 0.297; min-p - best -0.0222; min-p - indicator +0.0820
+    crossed  slope2        O_2  best c=1 (0.312); min-p 0.285; min-p - best -0.0270; min-p - indicator +0.0666
+    crossed  slopes        O    best c=1 (0.160); min-p 0.135; min-p - best -0.0250; min-p - indicator +0.0340
+    crossed  fixed_slope1  O0   best c=1 (0.323); min-p 0.299; min-p - best -0.0238; min-p - indicator +0.0176
+    crossed  omit2         O    best c=10 (0.059); min-p 0.059; min-p - best +0.0004; min-p - indicator +0.0026
+    finite   fixed         O0   best c=1 (0.260); min-p 0.246; min-p - best -0.0142; min-p - indicator +0.0228
+    finite   slope1        O_1  best c=1 (0.264); min-p 0.222; min-p - best -0.0420; min-p - indicator +0.0844
+    finite   omit2         O    best c=1 (0.051); min-p 0.045; min-p - best -0.0064; min-p - indicator -0.0018
+    three    fixed         O0   best c=1 (0.253); min-p 0.236; min-p - best -0.0170; min-p - indicator +0.0098
+    three    slope1        O_1  best c=1 (0.230); min-p 0.191; min-p - best -0.0382; min-p - indicator +0.0664
+    three    slope2        O_2  best c=1 (0.423); min-p 0.399; min-p - best -0.0248; min-p - indicator +0.1174
+    three    slopes        O    best c=1 (0.179); min-p 0.148; min-p - best -0.0312; min-p - indicator +0.0462
+    three    omit3         O    best c=2 (0.052); min-p 0.049; min-p - best -0.0030; min-p - indicator -0.0012
+  omitted slope(s) or factor (target O or O_l): 15 alternatives; best scale c=1 in 13, c=2 in 1, c=10 in 1
+  one omitted slope (target O_l): 8 alternatives; best scale c=1 in 8
+  quadratic term omitted (target O0): 8 alternatives; best scale c=1 in 8
+  quadratic term (O0): largest spread among indicator weights and c >= 2: 0.0190; c = 1 minus the best single scale: single/fixed +0.0000, single/fixed_slope1 +0.0000, nested/fixed +0.0000, nested/fixed_slope1 +0.0000, crossed/fixed +0.0000, crossed/fixed_slope1 +0.0000, finite/fixed +0.0000, three/fixed +0.0000
+  all alternatives (23): min-p minus the best single scale: smallest -0.0634 (nested/slopes), largest +0.0004; min-p minus indicator weights: largest +0.1632 (nested/slopes), smallest -0.0018 (finite/omit2)
+  alternatives with best single-scale power in [0.1, 0.95] (20): min-p minus the best single scale: smallest -0.0634 (nested/slopes), largest -0.0102; min-p minus indicator weights: largest +0.1632 (nested/slopes), smallest +0.0098 (three/fixed)
+n = 4000 (replicates 5000): best single scale per alternative (ties at the displayed 3 decimals listed):
+    single   fixed         O0   best c=1 (0.737); min-p 0.708; min-p - best -0.0292; min-p - indicator +0.0348
+    single   slope1        O_1  best c=1 (0.709); min-p 0.637; min-p - best -0.0714; min-p - indicator +0.2868
+    single   fixed_slope1  O0   best c=1 (0.816); min-p 0.799; min-p - best -0.0170; min-p - indicator +0.0274
+    nested   fixed         O0   best c=1 (0.516); min-p 0.481; min-p - best -0.0350; min-p - indicator +0.0462
+    nested   slope1        O_1  best c=1 (0.595); min-p 0.503; min-p - best -0.0914; min-p - indicator +0.2420
+    nested   slope2        O_2  best c=1 (0.741); min-p 0.707; min-p - best -0.0344; min-p - indicator +0.2478
+    nested   slopes        O    best c=1 (0.886); min-p 0.841; min-p - best -0.0444; min-p - indicator +0.3450
+    nested   fixed_slope1  O0   best c=1 (0.770); min-p 0.751; min-p - best -0.0188; min-p - indicator +0.0264
+    nested   omit2         O    best c=1 (0.516); min-p 0.437; min-p - best -0.0790; min-p - indicator +0.2558
+    crossed  fixed         O0   best c=1 (0.846); min-p 0.830; min-p - best -0.0152; min-p - indicator +0.0286
+    crossed  slope1        O_1  best c=1 (0.731); min-p 0.691; min-p - best -0.0400; min-p - indicator +0.1874
+    crossed  slope2        O_2  best c=1 (0.735); min-p 0.706; min-p - best -0.0290; min-p - indicator +0.1788
+    crossed  slopes        O    best c=1 (0.484); min-p 0.425; min-p - best -0.0594; min-p - indicator +0.1492
+    crossed  fixed_slope1  O0   best c=1 (0.835); min-p 0.818; min-p - best -0.0166; min-p - indicator +0.0224
+    crossed  omit2         O    best c=1 (0.054); min-p 0.051; min-p - best -0.0024; min-p - indicator +0.0044
+    finite   fixed         O0   best c=1 (0.749); min-p 0.715; min-p - best -0.0340; min-p - indicator +0.0356
+    finite   slope1        O_1  best c=1 (0.712); min-p 0.643; min-p - best -0.0690; min-p - indicator +0.3000
+    finite   omit2         O    best c=2 (0.048); min-p 0.044; min-p - best -0.0040; min-p - indicator -0.0014
+    three    fixed         O0   best c=1 (0.729); min-p 0.699; min-p - best -0.0304; min-p - indicator +0.0350
+    three    slope1        O_1  best c=1 (0.633); min-p 0.561; min-p - best -0.0718; min-p - indicator +0.2520
+    three    slope2        O_2  best c=1 (0.788); min-p 0.752; min-p - best -0.0368; min-p - indicator +0.2438
+    three    slopes        O    best c=1 (0.459); min-p 0.390; min-p - best -0.0690; min-p - indicator +0.1854
+    three    omit3         O    best Ind. (0.059); min-p 0.062; min-p - best +0.0038; min-p - indicator +0.0038
+  omitted slope(s) or factor (target O or O_l): 15 alternatives; best scale Ind. in 1, c=1 in 13, c=2 in 1
+  one omitted slope (target O_l): 8 alternatives; best scale c=1 in 8
+  quadratic term omitted (target O0): 8 alternatives; best scale c=1 in 8
+  quadratic term (O0): largest spread among indicator weights and c >= 2: 0.0306; c = 1 minus the best single scale: single/fixed +0.0000, single/fixed_slope1 +0.0000, nested/fixed +0.0000, nested/fixed_slope1 +0.0000, crossed/fixed +0.0000, crossed/fixed_slope1 +0.0000, finite/fixed +0.0000, three/fixed +0.0000
+  all alternatives (23): min-p minus the best single scale: smallest -0.0914 (nested/slope1), largest +0.0038; min-p minus indicator weights: largest +0.3450 (nested/slopes), smallest -0.0014 (finite/omit2)
+  alternatives with best single-scale power in [0.1, 0.95] (20): min-p minus the best single scale: smallest -0.0914 (nested/slope1), largest -0.0152; min-p minus indicator weights: largest +0.3450 (nested/slopes), smallest +0.0224 (crossed/fixed_slope1)
+n = 16000 (replicates 2000): best single scale per alternative (ties at the displayed 3 decimals listed):
+    single   fixed         O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (0.999); min-p 0.999; min-p - best +0.0000; min-p - indicator +0.0005
+    single   slope1        O_1  best c=1 (0.999); min-p 0.997; min-p - best -0.0015; min-p - indicator +0.0850
+    single   fixed_slope1  O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (1.000); min-p 1.000; min-p - best +0.0000; min-p - indicator +0.0000
+    nested   fixed         O0   best c=1 (0.981); min-p 0.977; min-p - best -0.0040; min-p - indicator +0.0210
+    nested   slope1        O_1  best c=1 (0.994); min-p 0.987; min-p - best -0.0065; min-p - indicator +0.1475
+    nested   slope2        O_2  best c=1 (0.995); min-p 0.994; min-p - best -0.0010; min-p - indicator +0.0865
+    nested   slopes        O    best c=1, c=2 (1.000); min-p 1.000; min-p - best +0.0000; min-p - indicator +0.0140
+    nested   fixed_slope1  O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (1.000); min-p 1.000; min-p - best +0.0000; min-p - indicator +0.0005
+    nested   omit2         O    best c=1 (0.967); min-p 0.943; min-p - best -0.0235; min-p - indicator +0.3705
+    crossed  fixed         O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (1.000); min-p 1.000; min-p - best +0.0000; min-p - indicator +0.0000
+    crossed  slope1        O_1  best c=1 (0.981); min-p 0.978; min-p - best -0.0030; min-p - indicator +0.0595
+    crossed  slope2        O_2  best c=1 (0.981); min-p 0.980; min-p - best -0.0010; min-p - indicator +0.0690
+    crossed  slopes        O    best c=1 (0.938); min-p 0.915; min-p - best -0.0235; min-p - indicator +0.1480
+    crossed  fixed_slope1  O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (1.000); min-p 1.000; min-p - best +0.0000; min-p - indicator +0.0000
+    crossed  omit2         O    best c=2 (0.055); min-p 0.053; min-p - best -0.0015; min-p - indicator +0.0055
+    finite   fixed         O0   best c=1, c=2 (1.000); min-p 0.999; min-p - best -0.0005; min-p - indicator +0.0000
+    finite   slope1        O_1  best c=1 (1.000); min-p 0.999; min-p - best -0.0005; min-p - indicator +0.0725
+    finite   omit2         O    best c=10 (0.052); min-p 0.044; min-p - best -0.0080; min-p - indicator -0.0030
+    three    fixed         O0   best Ind., c=1, c=2, c=10, c=100, c=1000 (0.999); min-p 0.999; min-p - best +0.0000; min-p - indicator +0.0005
+    three    slope1        O_1  best c=1 (0.996); min-p 0.991; min-p - best -0.0050; min-p - indicator +0.1050
+    three    slope2        O_2  best c=1 (1.000); min-p 0.998; min-p - best -0.0020; min-p - indicator +0.0590
+    three    slopes        O    best c=1 (0.952); min-p 0.924; min-p - best -0.0280; min-p - indicator +0.2370
+    three    omit3         O    best c=1, c=2, c=10, c=1000 (0.046); min-p 0.046; min-p - best +0.0000; min-p - indicator +0.0010
+  omitted slope(s) or factor (target O or O_l): 15 alternatives; best scale c=1 in 12, c=2 in 2, c=10 in 1
+  one omitted slope (target O_l): 8 alternatives; best scale c=1 in 8
+  quadratic term omitted (target O0): 8 alternatives; best scale Ind. in 3, c=1 in 5
+  quadratic term (O0): largest spread among indicator weights and c >= 2: 0.0155; c = 1 minus the best single scale: single/fixed +0.0000, single/fixed_slope1 +0.0000, nested/fixed +0.0000, nested/fixed_slope1 +0.0000, crossed/fixed +0.0000, crossed/fixed_slope1 +0.0000, finite/fixed +0.0000, three/fixed +0.0000
+  all alternatives (23): min-p minus the best single scale: smallest -0.0280 (three/slopes), largest +0.0000; min-p minus indicator weights: largest +0.3705 (nested/omit2), smallest -0.0030 (finite/omit2)
+  alternatives with best single-scale power in [0.1, 0.95] (1): min-p minus the best single scale: smallest -0.0235 (crossed/slopes), largest -0.0235; min-p minus indicator weights: largest +0.1480 (crossed/slopes), smallest +0.1480 (crossed/slopes)
+
+## N7. Singular fits, H0, ML, n = 250 and 500 (tables/sim-limits.tex (a); CvM min-p; 5000 replicates)
+O0: among singular fits 0.0426 to 0.0530 (rounded 0.043 to 0.053); among nonsingular fits 0.0405 to 0.0572 (rounded 0.041 to 0.057); both 0.0405 to 0.0572 (rounded 0.041 to 0.057)
+O: among singular fits 0.0392 to 0.0504 (rounded 0.039 to 0.050); among nonsingular fits 0.0435 to 0.0558 (rounded 0.043 to 0.056); both 0.0392 to 0.0558 (rounded 0.039 to 0.056)
+O0 and O together: 0.0392 to 0.0572 (rounded 0.039 to 0.057); share of singular fits: largest 0.6546 (nested, n = 250), smallest 0.1302 (single, n = 500)
+  single   n=250 share 0.2722 O0  singular 0.0492 nonsingular 0.0572
+  single   n=250 share 0.2722 O   singular 0.0463 nonsingular 0.0528
+  single   n=500 share 0.1302 O0  singular 0.0461 nonsingular 0.0451
+  single   n=500 share 0.1302 O   singular 0.0430 nonsingular 0.0462
+  nested   n=250 share 0.6546 O0  singular 0.0516 nonsingular 0.0405
+  nested   n=250 share 0.6546 O   singular 0.0455 nonsingular 0.0510
+  nested   n=500 share 0.3172 O0  singular 0.0530 nonsingular 0.0518
+  nested   n=500 share 0.3172 O   singular 0.0504 nonsingular 0.0513
+  crossed  n=250 share 0.4696 O0  singular 0.0426 nonsingular 0.0483
+  crossed  n=250 share 0.4696 O   singular 0.0490 nonsingular 0.0535
+  crossed  n=500 share 0.1762 O0  singular 0.0443 nonsingular 0.0495
+  crossed  n=500 share 0.1762 O   singular 0.0488 nonsingular 0.0558
+  finite   n=250 share 0.3612 O0  singular 0.0498 nonsingular 0.0488
+  finite   n=250 share 0.3612 O   singular 0.0487 nonsingular 0.0476
+  finite   n=500 share 0.1580 O0  singular 0.0468 nonsingular 0.0468
+  finite   n=500 share 0.1580 O   singular 0.0392 nonsingular 0.0435
+  three    n=250 share 0.6530 O0  singular 0.0453 nonsingular 0.0461
+  three    n=250 share 0.6530 O   singular 0.0426 nonsingular 0.0455
+  three    n=500 share 0.2852 O0  singular 0.0477 nonsingular 0.0504
+  three    n=500 share 0.2852 O   singular 0.0498 nonsingular 0.0484

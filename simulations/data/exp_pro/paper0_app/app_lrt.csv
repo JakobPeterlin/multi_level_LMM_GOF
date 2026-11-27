@@ -1,0 +1,8 @@
+set,model0,model1,stat,ddof,reference,p
+main,D1 random intercepts,D2 + subject trial slope,31.03971835412017,2,0.5 chi2_1 + 0.5 chi2_2,1.0358550968592121e-7
+main,D2 + subject trial slope,D3 + subject length slope,24.26048287606477,3,0.5 chi2_2 + 0.5 chi2_3,1.3716640981794987e-5
+reml,D1 random intercepts,D2 + subject trial slope,31.989426055167087,2,0.5 chi2_1 + 0.5 chi2_2,6.431656338222754e-8
+reml,D2 + subject trial slope,D3 + subject length slope,24.62098666966267,3,0.5 chi2_2 + 0.5 chi2_3,1.1517328642660118e-5
+inverse,S1 random intercepts,S2 + subject trial slope,30.95623832793251,2,0.5 chi2_1 + 0.5 chi2_2,1.080174358662314e-7
+inverse,S2 + subject trial slope,S3 + subject length slope,12.31300087249474,3,0.5 chi2_2 + 0.5 chi2_3,0.004252011583292654
+word slope,D3 + subject length slope,D4 + word native-language slope,3.504016194264068,2,0.5 chi2_1 + 0.5 chi2_2,0.11732276743466943

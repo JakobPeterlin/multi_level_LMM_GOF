@@ -1,0 +1,4 @@
+set,model0,model1,stat,ddof,ref,p
+lex2,L3 subject trial and length slopes,L4 L3 + documented fixed part,78.79743586737436,4,chi2_4,3.131279178737287e-16
+lex2,L4 L3 + documented fixed part,L5 L4 + word native-language slope,3.504016194264068,2,mix chi2_1/chi2_2,0.11732276743466943
+lex2,L4 L3 + documented fixed part,L6 L4 + quadratic frequency,3.148838822665084,1,chi2_1,0.0759810142201303

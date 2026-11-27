@@ -1,0 +1,11 @@
+main       D1 random intercepts             stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1555
+main       D2 + subject trial slope         stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1535
+main       D3 + subject length slope        stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1516
+reml       D1 random intercepts             stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1555
+reml       D2 + subject trial slope         stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1535
+reml       D3 + subject length slope        stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1516
+inverse    S1 random intercepts             stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1555
+inverse    S2 + subject trial slope         stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1535
+inverse    S3 + subject length slope        stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1516
+trimmed    D3 + subject length slope        stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1438
+word slope D4 + word native-language slope  stored p-values reproduced 70/70; joint rule on one process = package min-p: true; Gaussian p-values recomputed from the mark matrices = package's 56/56; r=1439

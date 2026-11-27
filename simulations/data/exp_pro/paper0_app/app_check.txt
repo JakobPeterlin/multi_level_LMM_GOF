@@ -1,0 +1,11 @@
+panel a (main, D1 random intercepts, O_Subject): KS statistic of the stored primary path = max |path| at the block ends: true
+panel b (main, D3 + subject length slope, O_Subject): KS statistic of the stored primary path = max |path| at the block ends: true
+panel c (main, D3 + subject length slope, O_Word): KS statistic of the stored primary path = max |path| at the block ends: true
+panel d (inverse, S3 + subject length slope, O_Word): KS statistic of the stored primary path = max |path| at the block ends: true
+normalisation check (main, D3 + subject length slope): F statistics identical: true; secondary O-type statistics identical: true
+  observed O-type statistics: max relative |new - old/d| = 1.08e-12 (d = 1.000762)
+  norm of the normalised primary marks / sqrt(r): 1.000000000000
+  rerun under :norm reproduces all 32 p-values: true
+every fit: recomputed per-scale, adaptive and min-p p-values identical to the package's (checked in test_fit)
+every fit: largest relative leak of the package's projection of a column of [X, Z]: 3.3e-13; max relative |‖Ry‖ package − exact|: 1.4e-15; r_package == r exact in 11 of 11 fits
+total time 89.4 s

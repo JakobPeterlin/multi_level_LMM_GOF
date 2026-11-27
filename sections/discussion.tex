@@ -1,0 +1,38 @@
+\section{Discussion}\label{sec:discussion}
+
+The ordering determines how far the multilevel construction extends beyond
+Gaussian errors. With the fixed-prediction ordering the oracle path is a
+linear form in independent errors. The primary path inherits its limit
+when the projected coefficients are diffuse and fitting changes the
+weights slowly enough once the common intercept is removed. A
+random-effect ordering itself uses the observation errors. Centred
+secondary marks cannot reproduce a systematic shift caused by dependence
+between a mark and its position in the ordering, as can arise in small
+groups with fitted random slopes.
+
+Fresh draws for the fixed-prediction ordering assume a common error
+variance and a random component that lies in the fitted span. An omitted
+random coefficient outside that span changes the variance of the primary
+path, which fresh draws do not follow; a mean term inside the span is
+removed by the projection. For a test of the marginal mean under a potentially
+wrong covariance, one must retain informative mean contrasts and estimate
+their covariance under the actual dependence. For a test of the full
+fitted model, the different orderings locate where the discrepancy is
+visible, while its cause requires a model-based follow-up.
+
+The constructions offer different guarantees. Under Gaussian errors, Gaussian draws are valid in
+any design for large $r$, and the rotation test is exact for every $r$. When complete profiles have errors that are independent across
+profiles, one multiplier per profile estimates the covariance of the
+fixed-prediction path even when the covariance within a profile is
+misspecified. The argument requires enough independent profiles for a
+single profile to have negligible influence. In a crossed design, whether
+such units exist depends on the covariate profiles and on the proposed
+partition. For random slopes of crossed factors and non-Gaussian errors,
+the results above give no secondary construction for a random-effect
+ordering that includes those slopes.
+
+\paragraph{Proofs and computation.}\label{sec:lean}
+The proofs are formalised in Lean~4. For every numbered statement of this
+paper a Lean theorem states the printed conclusion under the printed
+hypotheses and is checked by the Lean kernel; Section~\ref{S-sec:si-lean}
+names the theorems and describes the formalisation of the supplement.

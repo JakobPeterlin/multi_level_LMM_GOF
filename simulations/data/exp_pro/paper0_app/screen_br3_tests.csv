@@ -1,0 +1,97 @@
+process,weights,KS,CvM,c_sel_KS,c_sel_CvM,KS_norm,CvM_norm,set,model,oscale
+F,indicator,0.301,0.13,NaN,NaN,0.301,0.13,br3,M2w M2 + word rs slope,sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,indicator,0.007,0.001,NaN,NaN,0.007,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,indicator,0.011,0.001,NaN,NaN,0.011,0.001,br3,M2w M2 + word rs slope,sigma
+F,c=1,0.112,0.274,NaN,NaN,0.112,0.274,br3,M2w M2 + word rs slope,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,c=1,0.001,0.002,NaN,NaN,0.001,0.002,br3,M2w M2 + word rs slope,sigma
+F,c=2,0.118,0.114,NaN,NaN,0.118,0.114,br3,M2w M2 + word rs slope,sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,c=2,0.001,0.002,NaN,NaN,0.001,0.002,br3,M2w M2 + word rs slope,sigma
+F,c=10,0.277,0.131,NaN,NaN,0.277,0.131,br3,M2w M2 + word rs slope,sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,c=10,0.01,0.001,NaN,NaN,0.01,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,c=10,0.004,0.002,NaN,NaN,0.004,0.002,br3,M2w M2 + word rs slope,sigma
+F,c=100,0.33,0.132,NaN,NaN,0.33,0.132,br3,M2w M2 + word rs slope,sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,c=100,0.005,0.001,NaN,NaN,0.005,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,c=100,0.011,0.001,NaN,NaN,0.011,0.001,br3,M2w M2 + word rs slope,sigma
+F,c=1000,0.325,0.129,NaN,NaN,0.325,0.129,br3,M2w M2 + word rs slope,sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,c=1000,0.007,0.001,NaN,NaN,0.007,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,c=1000,0.012,0.001,NaN,NaN,0.012,0.001,br3,M2w M2 + word rs slope,sigma
+F,adaptive,0.325,0.133,1000.0,1000.0,0.325,0.133,br3,M2w M2 + word rs slope,sigma
+F,minp,0.179,0.172,1.0,2.0,0.179,0.172,br3,M2w M2 + word rs slope,sigma
+O,adaptive,0.001,0.001,1.0,1000.0,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,adaptive,0.007,0.001,1000.0,1000.0,0.007,0.001,br3,M2w M2 + word rs slope,sigma
+O_Word,minp,0.003,0.001,1.0,1.0,0.003,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,adaptive,0.006,0.001,2.0,1000.0,0.006,0.001,br3,M2w M2 + word rs slope,sigma
+O_Subject,minp,0.003,0.003,1.0,100.0,0.003,0.003,br3,M2w M2 + word rs slope,sigma
+F,indicator,0.26,0.071,NaN,NaN,0.26,0.071,br3,M2q M2 + subject trial curvature,sigma
+O,indicator,0.006,0.002,NaN,NaN,0.006,0.002,br3,M2q M2 + subject trial curvature,sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,indicator,0.015,0.067,NaN,NaN,0.015,0.067,br3,M2q M2 + subject trial curvature,sigma
+F,c=1,0.063,0.141,NaN,NaN,0.063,0.141,br3,M2q M2 + subject trial curvature,sigma
+O,c=1,0.001,0.006,NaN,NaN,0.001,0.006,br3,M2q M2 + subject trial curvature,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,c=1,0.008,0.07,NaN,NaN,0.008,0.069,br3,M2q M2 + subject trial curvature,sigma
+F,c=2,0.069,0.061,NaN,NaN,0.069,0.061,br3,M2q M2 + subject trial curvature,sigma
+O,c=2,0.001,0.002,NaN,NaN,0.001,0.002,br3,M2q M2 + subject trial curvature,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,c=2,0.014,0.047,NaN,NaN,0.014,0.047,br3,M2q M2 + subject trial curvature,sigma
+F,c=10,0.18,0.068,NaN,NaN,0.18,0.068,br3,M2q M2 + subject trial curvature,sigma
+O,c=10,0.011,0.002,NaN,NaN,0.011,0.002,br3,M2q M2 + subject trial curvature,sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,c=10,0.008,0.056,NaN,NaN,0.008,0.056,br3,M2q M2 + subject trial curvature,sigma
+F,c=100,0.233,0.075,NaN,NaN,0.233,0.075,br3,M2q M2 + subject trial curvature,sigma
+O,c=100,0.006,0.002,NaN,NaN,0.006,0.002,br3,M2q M2 + subject trial curvature,sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,c=100,0.012,0.066,NaN,NaN,0.012,0.066,br3,M2q M2 + subject trial curvature,sigma
+F,c=1000,0.246,0.071,NaN,NaN,0.246,0.071,br3,M2q M2 + subject trial curvature,sigma
+O,c=1000,0.007,0.002,NaN,NaN,0.007,0.002,br3,M2q M2 + subject trial curvature,sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,c=1000,0.012,0.066,NaN,NaN,0.012,0.066,br3,M2q M2 + subject trial curvature,sigma
+F,adaptive,0.247,0.073,1000.0,1000.0,0.247,0.073,br3,M2q M2 + subject trial curvature,sigma
+F,minp,0.109,0.102,1.0,2.0,0.109,0.102,br3,M2q M2 + subject trial curvature,sigma
+O,adaptive,0.007,0.002,1000.0,1000.0,0.007,0.002,br3,M2q M2 + subject trial curvature,sigma
+O,minp,0.002,0.004,1.0,2.0,0.002,0.004,br3,M2q M2 + subject trial curvature,sigma
+O_Word,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,adaptive,0.012,0.066,1000.0,1000.0,0.012,0.066,br3,M2q M2 + subject trial curvature,sigma
+O_Subject,minp,0.021,0.083,1.0,2.0,0.021,0.083,br3,M2q M2 + subject trial curvature,sigma
+F,indicator,0.044,0.007,NaN,NaN,0.044,0.007,br3,M2i M2 + rs interactions,sigma
+O,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,indicator,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+F,c=1,0.004,0.042,NaN,NaN,0.004,0.042,br3,M2i M2 + rs interactions,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,c=1,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+F,c=2,0.004,0.004,NaN,NaN,0.004,0.004,br3,M2i M2 + rs interactions,sigma
+O,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,c=2,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+F,c=10,0.034,0.006,NaN,NaN,0.034,0.006,br3,M2i M2 + rs interactions,sigma
+O,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,c=10,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,c=10,0.002,0.001,NaN,NaN,0.002,0.001,br3,M2i M2 + rs interactions,sigma
+F,c=100,0.037,0.007,NaN,NaN,0.037,0.007,br3,M2i M2 + rs interactions,sigma
+O,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,c=100,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,c=100,0.002,0.001,NaN,NaN,0.002,0.001,br3,M2i M2 + rs interactions,sigma
+F,c=1000,0.044,0.007,NaN,NaN,0.044,0.007,br3,M2i M2 + rs interactions,sigma
+O,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,c=1000,0.001,0.001,NaN,NaN,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+F,adaptive,0.044,0.007,1000.0,1000.0,0.044,0.007,br3,M2i M2 + rs interactions,sigma
+F,minp,0.009,0.01,1.0,2.0,0.009,0.01,br3,M2i M2 + rs interactions,sigma
+O,adaptive,0.001,0.001,1.0,1000.0,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O,minp,0.001,0.001,1.0,1.0,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,adaptive,0.001,0.001,1.0,1000.0,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Word,minp,0.001,0.001,1.0,1.0,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,adaptive,0.001,0.001,1000.0,1000.0,0.001,0.001,br3,M2i M2 + rs interactions,sigma
+O_Subject,minp,0.003,0.001,1.0,1.0,0.003,0.001,br3,M2i M2 + rs interactions,sigma

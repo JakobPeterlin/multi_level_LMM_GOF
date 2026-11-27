@@ -1,0 +1,4 @@
+set,model0,model1,stat,ddof,ref,p
+br5,V1 intercepts (speed),V2 subject trial slope (speed),588.6559916876076,2,mix chi2_1/chi2_2,7.726352220223507e-129
+br5,V2 subject trial slope (speed),"V3 subject slopes trial, len, freq (speed)",59.420381981894025,7,mix chi2_2/chi2_3,4.5339250270310354e-13
+br5,V2 subject trial slope (speed),V2b V2 + subject-block intercepts (100),397.86212272406647,1,mix chi2_0/chi2_1,8.040753427654682e-89

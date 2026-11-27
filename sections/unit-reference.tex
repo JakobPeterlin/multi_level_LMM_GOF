@@ -1,0 +1,135 @@
+\section{Unit multipliers}
+\label{sec:unit-reference}
+
+Fresh draws start from an independent draw for each observation. When
+repeated measurements have correlated errors, their contributions to the
+path can reinforce or offset one another even when the fixed mean is
+correct. To retain this dependence, we partition the observations into
+\emph{units}, sum the observed contributions within each unit at every
+threshold, and multiply each sum by one random draw.
+
+The choice of unit depends on the design. The one-factor procedure of
+\citet{LMMpaper} used each independent group as a unit. In the designs of
+Section~\ref{sec:balanced} a natural unit is a profile. Individual
+profiles can bend even when the mean trajectory is linear, and if the
+errors are independent across profiles, one multiplier per profile
+captures the variation that these bends contribute to the path. Coarser
+units are the centres in the nested design and the subjects in the
+crossed design.
+
+For a partition into units $U$, write
+$\hat c_j(t)=\bm R\bm\sigma_{\hat\lambda_j}(\hat{\bm y}^a,t)$ for the
+projected weights of column $j$. The secondary process of \emph{unit
+multipliers} is
+\begin{equation}
+ W^{*}_{j}(t)=\sum_U \xi_U\widehat\psi_{jU}(t),\qquad
+ \widehat\psi_{jU}(t)=n^{-1/2}\hat c_{j,U}(t)^{\mathsf T}
+                                   (\bm R\bm y)_U/\widetilde\sigma ,
+ \label{eq:scores}
+\end{equation}
+with iid multipliers $\xi_U$ of mean zero and variance one, a wild
+bootstrap in the sense of \citet{Mammen1993}. We call $\widehat\psi_{jU}$
+the \emph{score} of unit $U$. The scores sum to the primary path because
+$\bm R$ is idempotent. One multiplier serves all thresholds and columns of
+its unit. Given the data, the covariance of the secondary process is
+$\sum_U\widehat\psi_{jU}(s)\widehat\psi_{kU}(t)$ for every law of the
+multipliers.
+
+\begin{samepage}
+\begin{proposition}[A criterion for unit multipliers]\label{prop:unit}
+Stack a fixed finite list of thresholds and columns into vectors
+$\widehat\psi_U$. Suppose the corresponding vector of the primary process
+tends to $N(0,K)$,
+$\sum_U\widehat\psi_U\widehat\psi_U^{\mathsf T}\to_p K$ and
+$\max_U\|\widehat\psi_U\|\to_p0$. Then iid centred, variance-one unit
+multipliers give the same conditional limit in probability. The rank
+conclusions of Theorem~\ref{thm:fixed-path} apply to statistics on this
+grid with continuous marginal limits.
+\end{proposition}
+\end{samepage}
+
+In the two designs of Section~\ref{sec:balanced}, take the units to be the
+centres or the subjects, respectively. Every unit consists of complete
+profiles. Consequently the projected weight of a unit, padded by zeros
+outside the unit, is orthogonal to \emph{all} fitted columns, and its
+score in \eqref{eq:scores} equals a weighted sum of its own independent
+errors, divided by $\widetilde\sigma$. If the largest unit contains $o(n)$
+observations, the two conditions of Proposition~\ref{prop:unit} follow
+from fourth moments. In the crossed design the subjects share items, but
+their scores have lost every item intercept. This argument uses the
+complete profiles. For an incomplete crossed design, or an ordering that
+contains an item prediction, subject labels alone give no such identity.
+Units that are independent in the raw data exist when the incidence graph
+of subjects and items splits into components with independent latent
+effects; a central limit theorem over such units additionally requires
+many components, each with a negligible contribution.
+
+\begin{theorem}[Profile multipliers under within-profile dependence]
+\label{thm:whole-profile}
+Take either design of Section~\ref{sec:balanced}, with $m\to\infty$
+profiles of fixed size $d$. A profile is one subject in the nested design
+or one subject--item pair in the crossed design. Allow arbitrary fitted
+group intercepts. Within profile $g$, let the remaining error $u_g\in\R^d$
+have mean zero and covariance $\Omega_g$. Conditional on the design the
+vectors $u_g$ are independent across profiles, with uniformly bounded
+fourth moments and $m^{-1}\sum_g\Omega_g\to\bar\Omega$. Use the fitted
+grid of the fixed-prediction ordering, with indicator weights or positive
+relative scales as in Section~\ref{sec:balanced}, with positive true slope
+and positive central profile range. Let $C$ stack the rows
+$(P_df_j)^{\mathsf T}$ for the chosen thresholds and scales.
+
+Let the units be the profiles, with iid centred, unit-variance
+multipliers independent of the data. Then the grid vector of the primary
+process and the conditional law of the secondary grid vector have the same
+Gaussian limit after removal of their common factor $1/\widetilde\sigma$.
+Its covariance is $K=C\bar\Omega C^{\mathsf T}/d$. The empirical covariance
+of the profile scores, without that factor, converges in probability to
+$K$. For statistics with continuous limiting marginals, the KS, root CvM
+and minimum-$p$ tests on the fitted grid have the calibration of
+Supplementary Proposition~\ref{S-prop:joint-statistic-ranks}.
+\end{theorem}
+
+The theorem allows both unequal variances and correlations of either sign
+within a profile. In the example announced in
+Section~\ref{sec:fixed-order}, the model omits a curvature specific to
+each subject--item pair. Gaussian draws then underestimate the variance of
+the path at a single threshold by a factor of two when the two variance
+components are equal, and as the number of draws grows, their nominal 5\%
+test rejects a correct fixed mean with limiting probability 16.6\%.
+Profile multipliers recover the variance; in a Monte Carlo check they
+rejected in 5.6\% of samples, against 16.4\% for Gaussian draws
+(Section~\ref{S-sec:si-fixed-path}). The proof identifies exactly why
+shared fitted intercepts disappear from each profile score. A further
+unmodelled effect shared across profiles can invalidate that calculation
+of the covariance. Projection also removes mean departures in the fitted
+span before either construction is applied.
+
+\paragraph{Single observations and leverage.}
+Putting one multiplier on each observed residual in \eqref{eq:scores}
+underestimates the variance. With known $\sigma$ and fixed weights, the
+expected variance of the secondary process at $t$ is
+$n^{-1}\sum_i c_i(t)^2R_{ii}$, whereas the target is
+$n^{-1}\sum_i c_i(t)^2$. The correction divides the $i$th residual by
+$\sqrt{R_{ii}}$ when this is positive. For general units, set
+$A_U=(R_{UU}^{+})^{1/2}$ and replace the residual subvector in
+\eqref{eq:scores} by $A_U(\bm R\bm y)_U$; this block form is related to
+the adjustment of \citet{BellMcCaffrey2002}. We then speak of
+\emph{corrected} unit multipliers. With known $\sigma$ their covariance is
+unbiased at deterministic weights, for every partition, under independent
+errors with common variance. Section~\ref{S-sec:si-fixed-path} proves the
+identity and a consistency bound on a finite grid. It covers single
+observations whose residual variances $R_{ii}$ are bounded away from zero
+where they are positive. In a crossed design the same bound can be checked
+for proposed units. It is a condition on the projected scores, not an
+independence assumption on the crossed responses.
+
+\paragraph{Random signs.}
+Random signs preserve the absolute size of every unit score; Gaussian
+multipliers also randomise its size, which can affect finite-sample
+rejection rates although both have the same limit
+(Section~\ref{sec:profile-sim}). With $m_{\rm u}$ units and an even
+statistic, the all-positive and all-negative sign vectors tie, so a test
+that enumerates all sign vectors has $p\ge2^{1-m_{\rm u}}$: with five
+units it cannot reject at 5\%. Finite-sample exactness needs invariance
+under the selected signs; the moment conditions above yield large-sample
+validity.

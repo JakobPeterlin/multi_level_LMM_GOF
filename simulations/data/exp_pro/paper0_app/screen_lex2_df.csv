@@ -1,0 +1,13 @@
+set,model,method,process,blocks,df,maxeig
+lex2,L3 subject trial and length slopes,ML,O,1659,1519,NaN
+lex2,L3 subject trial and length slopes,ML,O_Word,1607,1513,0.9999333080022649
+lex2,L3 subject trial and length slopes,ML,O_Subject,1659,1519,NaN
+lex2,L4 L3 + documented fixed part,ML,O,1659,1516,NaN
+lex2,L4 L3 + documented fixed part,ML,O_Word,1634,1516,0.9999282429298153
+lex2,L4 L3 + documented fixed part,ML,O_Subject,1659,1516,NaN
+lex2,L5 L4 + word native-language slope,ML,O,1659,1439,NaN
+lex2,L5 L4 + word native-language slope,ML,O_Word,1634,1439,0.9999275578736093
+lex2,L5 L4 + word native-language slope,ML,O_Subject,1659,1439,NaN
+lex2,L6 L4 + quadratic frequency,ML,O,1659,1516,NaN
+lex2,L6 L4 + quadratic frequency,ML,O_Word,1634,1516,0.9999282429298151
+lex2,L6 L4 + quadratic frequency,ML,O_Subject,1659,1516,NaN

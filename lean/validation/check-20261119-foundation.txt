@@ -1,0 +1,36 @@
+paper 0 Lean check, 2026-11-19 15:17
+command: python3 check.py --built ../paper/Lean
+PASS module list: 313 base modules (closed under import), 24 extension modules
+PASS sources: all 313 vendored modules byte-identical to ../paper/Lean/ResidualProcesses
+PASS no sorry/admit/axiom in 337 sources (74380 + 5048 = 79428 lines)
+PASS built project: the 313 .olean files were compiled from these sources (Lake source hashes and .olean hashes agree)
+PASS Paper0.AuditModel
+PASS Paper0.AuditLimits
+PASS Paper0.AuditStatistics
+PASS Paper0.AuditEstimation
+PASS Paper0.RMarks
+PASS Paper0.TildeCalibration
+PASS Paper0.FKnown
+PASS Paper0.FPerturbation
+PASS Paper0.TildeRepresentation
+PASS Paper0.TildeBL
+PASS Paper0.AuditGaussianO
+PASS Paper0.AuditFPerturbation
+PASS Paper0.AuditFixedPart
+PASS Paper0.NormalisedSecondary
+PASS Paper0.AuditNormalised
+PASS Paper0.ProfileCLT
+PASS Paper0.ProfileMultiplier
+PASS Paper0.ProfileScores
+PASS Paper0.ProfileValidity
+PASS Paper0.WholeProfile
+PASS Paper0.ProfileDesign
+PASS Paper0.ProfileFit
+PASS Paper0.ProfileRanks
+PASS Paper0.ReferenceMoments
+PASS axiom audit: 6325 declarations in 337 modules (4675 named, of which 3950 theorems) depend only on propext, Classical.choice, Quot.sound
+PASS PROOF_MAP.md: 392 cited Lean names exist; all 46 labels present (tools/labels.txt and the theorem-like labels of the manuscript in ../paper0)
+Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Mathlib c7765f47afb820bd2999764f62969e3fb42d7214
+sha256 of the 337 sources (sorted by path, concatenated): a66a02e5c41be2db0b7d852bcdcdbc013beaf7ece7ad53178c7c248da77f6720
+ALL CHECKS PASSED

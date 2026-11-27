@@ -1,0 +1,75 @@
+
+### L1 size  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           
+old (d940077)           0.044 / 0.054 0.071 / 0.068 0.054 / 0.041 
+new (all changes)       0.042 / 0.059 0.055 / 0.057 0.055 / 0.057 
+new, old O_l ordering   0.042 / 0.059 0.055 / 0.057 0.045 / 0.050 
+new, Rademacher         0.049 / 0.053 0.071 / 0.069 0.071 / 0.069 
+   O_1 KS   new − old ordering: +0.010 (MC SE 0.010)
+   O_1 CvM  new − old ordering: +0.007 (MC SE 0.010)
+
+### L1 omitted random slope  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           
+old (d940077)           0.055 / 0.052 0.328 / 0.473 0.371 / 0.467 
+new (all changes)       0.047 / 0.047 0.297 / 0.450 0.297 / 0.450 
+new, old O_l ordering   0.047 / 0.047 0.297 / 0.450 0.161 / 0.326 
+new, Rademacher         0.051 / 0.046 0.339 / 0.462 0.339 / 0.462 
+   O_1 KS   new − old ordering: +0.136 (MC SE 0.019)
+   O_1 CvM  new − old ordering: +0.124 (MC SE 0.022)
+
+### L1 omitted quadratic fixed effect  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           
+old (d940077)           0.663 / 0.781 0.113 / 0.164 0.066 / 0.051 
+new (all changes)       0.663 / 0.780 0.105 / 0.170 0.105 / 0.170 
+new, old O_l ordering   0.663 / 0.780 0.105 / 0.170 0.065 / 0.072 
+new, Rademacher         0.673 / 0.781 0.123 / 0.186 0.123 / 0.186 
+   O_1 KS   new − old ordering: +0.040 (MC SE 0.012)
+   O_1 CvM  new − old ordering: +0.098 (MC SE 0.014)
+
+### L2 size  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           O_2           
+old (d940077)           0.003 / 0.006 0.038 / 0.034 0.043 / 0.054 0.051 / 0.043 
+new (all changes)       0.053 / 0.048 0.044 / 0.041 0.050 / 0.047 0.047 / 0.050 
+new, old O_l ordering   0.053 / 0.048 0.044 / 0.041 0.045 / 0.056 0.052 / 0.042 
+new, Rademacher         0.056 / 0.045 0.046 / 0.039 0.051 / 0.047 0.049 / 0.050 
+   O_1 KS   new − old ordering: +0.005 (MC SE 0.009)
+   O_1 CvM  new − old ordering: -0.009 (MC SE 0.010)
+   O_2 KS   new − old ordering: -0.005 (MC SE 0.010)
+   O_2 CvM  new − old ordering: +0.008 (MC SE 0.009)
+
+### L2 omitted level-2 slope  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           O_2           
+old (d940077)           0.016 / 0.013 0.053 / 0.055 0.045 / 0.032 0.140 / 0.187 
+new (all changes)       0.051 / 0.049 0.053 / 0.062 0.053 / 0.052 0.035 / 0.035 
+new, old O_l ordering   0.051 / 0.049 0.053 / 0.062 0.045 / 0.041 0.047 / 0.054 
+new, Rademacher         0.047 / 0.045 0.059 / 0.053 0.055 / 0.054 0.057 / 0.047 
+   O_1 KS   new − old ordering: +0.008 (MC SE 0.010)
+   O_1 CvM  new − old ordering: +0.011 (MC SE 0.009)
+   O_2 KS   new − old ordering: -0.012 (MC SE 0.009)
+   O_2 CvM  new − old ordering: -0.019 (MC SE 0.009)
+
+### L2 omitted level-1 slope  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           O_2           
+old (d940077)           0.002 / 0.001 0.122 / 0.215 0.058 / 0.048 0.142 / 0.195 
+new (all changes)       0.069 / 0.055 0.151 / 0.245 0.052 / 0.060 0.622 / 0.743 
+new, old O_l ordering   0.069 / 0.055 0.151 / 0.245 0.065 / 0.056 0.052 / 0.063 
+new, Rademacher         0.063 / 0.052 0.160 / 0.236 0.053 / 0.052 0.630 / 0.738 
+   O_1 KS   new − old ordering: -0.013 (MC SE 0.010)
+   O_1 CvM  new − old ordering: +0.004 (MC SE 0.010)
+   O_2 KS   new − old ordering: +0.570 (MC SE 0.017)
+   O_2 CvM  new − old ordering: +0.680 (MC SE 0.016)
+
+### L2 size, level 2 intercept only  (1000 replicates, rejection rate at α = 0.05; KS / CvM)
+variant                 F             O             O_1           O_2           
+old (d940077)           0.001 / 0.001 0.043 / 0.047 0.040 / 0.038 0.103 / 0.137 
+new (all changes)       0.045 / 0.049 0.052 / 0.050 0.051 / 0.056 0.036 / 0.039 
+new, old O_l ordering   0.045 / 0.049 0.052 / 0.050 0.046 / 0.042 0.047 / 0.046 
+new, Rademacher         0.051 / 0.052 0.056 / 0.055 0.056 / 0.053 0.037 / 0.043 
+   O_1 KS   new − old ordering: +0.005 (MC SE 0.010)
+   O_1 CvM  new − old ordering: +0.014 (MC SE 0.009)
+   O_2 KS   new − old ordering: -0.011 (MC SE 0.009)
+   O_2 CvM  new − old ordering: -0.007 (MC SE 0.009)
+old (d940077)            O_2 KS p-values: mean 0.397, P(p < 0.05) 0.103, P(p == 0) 0.009
+new (all changes)        O_2 KS p-values: mean 0.515, P(p < 0.05) 0.036, P(p == 0) 0.001
+new, old O_l ordering    O_2 KS p-values: mean 0.488, P(p < 0.05) 0.047, P(p == 0) 0.001
+new, Rademacher          O_2 KS p-values: mean 0.511, P(p < 0.05) 0.037, P(p == 0) 0.000

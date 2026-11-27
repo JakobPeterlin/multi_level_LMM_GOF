@@ -1,0 +1,31 @@
+# LaTeX build files of the two documents (the .bbl files are kept)
+/build/
+/main.aux
+/main.log
+/main.out
+/main.toc
+/main.fls
+/main.fdb_latexmk
+/main.blg
+/main.synctex.gz
+/supplement.aux
+/supplement.log
+/supplement.out
+/supplement.toc
+/supplement.fls
+/supplement.fdb_latexmk
+/supplement.blg
+/supplement.synctex.gz
+# Lean build cache and local toolchain
+/lean/.lake/
+/lean/.tools/
+# raw simulation output (summarised to simulations/data/exp_pro)
+/simulations/data/sims/
+/simulations/logs/
+# Python, system
+__pycache__/
+*.pyc
+.DS_Store
+# conflict copies left by file-sync services ("name 2.ext")
+* [0-9]
+* [0-9].*

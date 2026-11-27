@@ -1,0 +1,164 @@
+\section{Random-effect orderings under Gaussian errors}
+\label{sec:theory}
+
+\subsection{Exact orthogonality}
+For a random-effect ordering, $S\ne\varnothing$, the term
+$\bm H_S\epsilon$ in the oracle ordering shares errors with the marks
+$\bm R\epsilon$. The two are uncorrelated, but uncorrelated linear
+combinations of independent non-Gaussian errors can remain dependent: the
+sum and the difference of two iid random signs are uncorrelated, yet one
+is zero whenever the other is nonzero. Gaussian
+errors make the marks independent of all orderings together, so that one
+can condition on the orderings.
+
+\begin{lemma}[Exact orthogonality]
+\label{lem:orth-main}
+Under \eqref{eq:model-main}, conditionally on $\mathcal D_n$ and for every
+set $S$ of factors, the marks $\sigma^{-1}\bm R\bm e$ are $N(\bm0,\bm R)$
+and independent of the ordering $\bm y^{O_S}=\bm X\bm\beta+\bm H_S\bm e$.
+\end{lemma}
+
+Indeed $\bm R\bm V\bm H_S^{\mathsf T}=\bm R\bm C_S=0$.
+More generally the predicted random contributions depend only on the
+random effects and on $(\bm I-\bm R)\epsilon$. Under Gaussian observation
+errors these are independent of $\bm R\epsilon$ for any independent
+random-effect law. The Gaussian results below therefore hold under
+\[
+ H_0:\ \ \bm y=\bm X\bm\beta+\bm v+\bm\epsilon,\quad
+ \bm v\in\col(\bm Z)\text{ of any law},\quad
+ \bm\epsilon\sim N(\bm0,\sigma^2\bm I)\text{ independent of }\bm v .
+\]
+
+\subsection{A common limit for oracle, primary and secondary paths}
+\label{sec:gaussian-paths}
+
+\begin{theorem}[Oracle, primary and secondary paths]\label{thm:gauss-path}
+Fix finitely many columns and a compact threshold interval $T$. For
+their weight vectors $w_j(t)$ define $F_{j,n}(t)=n^{-1}\sum_i w_{j,i}(t)$
+and $K_{jk,n}(s,t)=n^{-1}w_j(s)^{\mathsf T}\bm R w_k(t)$, using either
+all oracle or all fitted weights. Suppose both kernels converge pointwise in probability to the same
+$K_{jk}$, using its continuous version when random.
+Assume the Gaussian error null above, $r\to\infty$, and a feasible fit
+depending only on $(\bm\Pi\bm y,\|\bm R\bm y\|)$, where
+$\bm\Pi=\bm I-\bm R$. For indicator columns assume both versions of
+$F_{j,n}$ converge uniformly in probability to continuous functions
+on $T$. For smooth columns assume scales stay in a compact subset of
+$(0,\infty)$ with probability tending to one. Oracle scales may depend
+on the oracle orderings and design.
+
+The conditional laws of the oracle path vector (given all oracle
+orderings and the design), of the primary path vector (given the fitting
+summaries $\bm\Pi\bm y$ and $\|\bm R\bm y\|$), and of the secondary
+path vector from Gaussian draws (given the data) each approach the centred
+Gaussian law with kernel $K$ in bounded-Lipschitz distance in probability
+on $\ell^\infty(T)^J$. An additional sufficient condition for other
+fresh draws, with any iid centred, variance-one law, is
+$\max_{j,i}\sup_{t\in T}|(\bm Rw_j(t))_i|/\sqrt n\to_p0$ for the fitted
+weights. Smooth columns then admit every such law; for indicator columns
+assume the law is sub-Gaussian, as for random signs.
+\end{theorem}
+
+A random $K$ gives an unconditional mixture of Gaussian laws; it allows,
+for example, the realised effects of five centres to influence the
+limiting ordering. Under the grid conditions following
+Theorem~\ref{thm:fixed-path}, with possibly random limiting grids or grid
+measures and almost surely continuous conditional marginal statistic laws,
+the same rank conclusions follow (Section~\ref{S-sec:si-fixed-path}). For
+limits on the whole real line with estimated orderings,
+Sections~\ref{S-sec:shared-conditions} and~\ref{S-sec:si-asymptotic} give
+separate conditions and proofs for the oracle, primary and secondary
+processes (Theorems~\ref{S-thm:oracle}, \ref{S-thm:estimated}
+and~\ref{S-thm:secondary}). When neither the ordering nor the kernel
+stabilises, the next result still compares the primary and the secondary
+process at the current sample size.
+
+\subsection{Gaussian draws and rotations}
+\label{sec:exact-link}
+Let $\bm\Pi=\bm I-\bm R$ and let $\mathcal H$ be the information generated
+by $\bm\Pi\bm y$ and $\|\bm R\bm y\|$. Every feasible covariance, one of the
+family of \eqref{eq:model-main}, acts on the
+range of $\bm R$ as a multiple of the identity, so ML and REML fits, the
+fitted orderings and the relative scales are functions of
+$(\bm\Pi\bm y,\|\bm R\bm y\|)$, and under $H_0$ the direction of
+$\bm R\bm y$ is uniform on the unit sphere of the range of $\bm R$ given
+$\mathcal H$ (Lemma~\ref{S-lem:residual-space}). This is the classical
+independence of the direction of a least-squares residual from the fit and
+the residual sum of squares, here for the regression of $\bm y$ on
+$[\bm X,\bm Z]$; the mixed model enters only through the ordering.
+
+\begin{proposition}[Gaussian draws for the projected processes]
+\label{prop:gaussian-O-main}
+Suppose $\bm y=\bm X\bm\beta+\bm Z\bm b+\bm\epsilon$ with $\bm X$ of full
+column rank, $r\ge1$, and $\bm\epsilon\sim N(\bm0,\sigma^2\bm I)$
+independent of $\bm b$, whose law is arbitrary, and fit a feasible
+covariance by a measurable function of $(\bm\Pi\bm y,\|\bm R\bm y\|)$, with
+the GLS fixed effects at that covariance, as ML
+and REML fits are when ties between equally good fits are broken by a
+rule that depends only on these summaries.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Conditionally on $\mathcal H$, the primary marks
+$\bm R\bm y/\widetilde\sigma$ are $\sqrt r\,\bm U_0$ and the secondary marks
+of Gaussian draws are $\bm R\bm\xi_b=d_b^\#\sqrt r\,\bm U_b$, where
+$d_b^\#=\|\bm R\bm\xi_b\|/\sqrt r$, $\bm U_0,\ldots,\bm U_B$
+are uniform on the unit sphere of the range of $\bm R$, and
+$\bm U_0,\bm U_1,d_1^\#,\ldots,\bm U_B,d_B^\#$ are independent and
+independent of $\mathcal H$.
+\item Fix one process, one statistic and $J$ scale columns with
+$\mathcal H$-measurable scales, including indicator weights and the
+relative scales $c/I_n$. Given $\mathcal H$, the conditional laws of the
+primary and a secondary process vector have bounded-Lipschitz distance
+(over functions bounded by one with Lipschitz constant at most one in the
+product supremum norm) at most $(24J/r)^{1/2}$.
+\item Let $\widehat v_j$ be the maximum (KS) or the average (CvM) over the
+fitted ordering values of the variance
+$n^{-1}\bm\sigma_j(\widehat y_i^a)^{\mathsf T}\bm R\,\bm\sigma_j(\widehat y_i^a)$
+of the secondary process of column $j$, with $\bm\sigma_j(t)$ the weight
+vector of that column. If $r\to\infty$ and the secondary processes do not
+degenerate, $(\min_j\widehat v_j)^{-1}=O_p(1)$, then for fixed $B$ the
+single-column test has rejection probability
+$\lfloor\alpha(B+1)\rfloor/(B+1)+o(1)$ and the minimum-$p$ rule over the
+$J$ columns satisfies the bounds of Proposition~\ref{prop:finite-rank-main}
+up to $o(1)$; and for $B=B_n\to\infty$ both $p$-values converge to $U(0,1)$.
+\end{enumerate}
+\end{proposition}
+
+By (i), a secondary path from Gaussian draws differs from a copy of the
+primary path only by the radial factor $d_b^\#$, whose square has the law
+$\chi_r^2/r$. The variance in (iii) prevents the rank
+comparison from degenerating, and the same argument applies to columns
+from several processes. For rotations \eqref{eq:exact-draw-main} the
+radial factor is one: this is the rotation test of \citet{Langsrud2005}
+on the residual space, whose exactness and small-sample behaviour in
+mixed models \citet{exactpaper} establishes. It is the benchmark here and
+is preferable when a small $r$ makes Gaussian draws inaccurate
+(Section~\ref{S-sec:si-exact}).
+
+\subsection{Corrected unit multipliers}
+
+\begin{proposition}[Corrected unit multipliers under Gaussian errors]\label{prop:gauss-unit}
+Under the Gaussian error null and the fitting rule of
+Proposition~\ref{prop:gaussian-O-main}, consider finitely many fitted
+weight vectors $w_j$ given the fitting summaries $\mathcal H$. Use
+the corrected unit multipliers of Section~\ref{sec:unit-reference}.
+Write $c_j=\bm Rw_j$, $b_n=\max_{j,U}\|c_{j,U}\|^2$ and
+$\chi_n=\|\operatorname{diag}_U(A_U)\,\bm R\,
+\operatorname{diag}_U(A_U)\|_{\rm op}$. Given $\mathcal H$, the
+covariance of their secondary process is unbiased for the kernel of
+Gaussian draws. If $\chi_n^2 b_n/n\to_p0$ and $r\to\infty$, the
+finite-dimensional law of their secondary process given the data
+approaches that of Gaussian draws in bounded-Lipschitz distance in
+probability, for any iid centred, variance-one multipliers.
+For smooth columns in Theorem~\ref{thm:gauss-path} this extends to path
+convergence on $T$ if the bound holds at every finite list of thresholds.
+\end{proposition}
+
+Here the Gaussian assumption concerns the errors of the data, not the
+multipliers. It permits conditioning on a random-effect ordering. A
+partition of a crossed design into subjects can be assessed by the two
+quantities $b_n$ and $\chi_n$, even when the raw subject vectors share
+item effects. If $\bm R$ is block diagonal over the chosen units, the
+correction reduces to the identity on each residual block. Independent
+random signs on those blocks then preserve the law of the residual
+direction and its length, and the upper bound of
+Proposition~\ref{prop:finite-rank-main} holds exactly at every sample
+size, ties included (Section~\ref{S-sec:si-fixed-path}).

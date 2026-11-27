@@ -1,0 +1,28 @@
+(1) O0 of the new run paper0_oempty_benchRSN (O0 computed alone) against the O0 of the pilot paper0_oempty_pilotRSN (every process computed) on the common replicates; rows = replicate x 8 weights rows x KS/CvM:
+    crossed  slope1  n= 4000: replicates 1-1000 (1000), 16000 of 16000 p-values and selected scales identical (p-values alone: 16000)
+    crossed  slope2  n= 4000: replicates 1-1000 (1000), 16000 of 16000 p-values and selected scales identical (p-values alone: 16000)
+    nested   slope1  n= 4000: replicates 1-1000 (1000), 16000 of 16000 p-values and selected scales identical (p-values alone: 16000)
+    nested   slope2  n= 4000: replicates 1-1000 (1000), 16000 of 16000 p-values and selected scales identical (p-values alone: 16000)
+    total: 4 cells, 64000 of 64000 p-values and selected scales identical
+(2) data sets and fits of the new run against the reruns paperRSN (O rows, CvM indicator: one row per replicate) on replicates 1-2000: singular flag, radial factor d and rank r per replicate:
+    crossed  slope1  n=  250: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    crossed  slope1  n= 1000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 1949, max |d - d_ref| 2.22e-16
+    crossed  slope1  n= 4000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    crossed  slope1  n=16000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    crossed  slope2  n=  250: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    crossed  slope2  n= 1000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 1964, max |d - d_ref| 2.22e-16
+    crossed  slope2  n= 4000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    crossed  slope2  n=16000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope1  n=  250: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope1  n= 1000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope1  n= 4000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope1  n=16000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope2  n=  250: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope2  n= 1000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope2  n= 4000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    nested   slope2  n=16000: singular flag and r identical in 2000 of 2000 replicates, d bit-identical in 2000, max |d - d_ref| 0
+    total: singular flag and r identical in 32000 of 32000 replicates; d bit-identical in 31913, largest |d - d_ref| 2.22e-16 (one unit in the last place of a number near 1 is 2.2e-16: the two runs form d on different code paths, every process computed in paperRSN at n <= 2000 against O0 alone here)
+    share of singular fits of the fitted model on replicates 1-2000 against the stored benchmark (extraARS/lrt_rates.csv, column singular_red): equal in 32 of 32 cells (replicates equal in 32); max |difference| 0
+(3) new run: 16 cells, 320 chunk files, failed replicates 0; replicates per cell 2000; bench_O0.csv: 32 cells, replicates 2000
+(4) rates_O0_by_singular.csv (H0, n = 250 and 500, ML): 320 cells; pooled over the two groups they give the rate, replicates and singular share of rates_O0.csv in 160 of 160 cells (max |rate difference| 6.9e-18)
+    numbers of singular and nonsingular fits equal to those of O in paperRSN/rejection_rates_by_singular.csv in 320 of 320 cells

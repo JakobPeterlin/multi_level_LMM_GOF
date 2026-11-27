@@ -1,0 +1,8 @@
+O0 of the full run (O0-only, Cholesky-type whitener) against the pilot's O0 (every process, symmetric root) on the common replicates: 30 cells, 896000 of 896000 p-values and selected scales identical
+replicates per O0 cell (ML / REML):
+  ML    5000 replicates: 71 cells
+  ML    2000 replicates: 18 cells
+  ML     400 replicates: 1 cells
+  REML  1000 replicates: 23 cells
+  REML   400 replicates: 1 cells
+x1*x2 cells: 12 (replicates 5000)

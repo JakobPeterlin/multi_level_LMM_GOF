@@ -1,0 +1,10 @@
+set,model,method,process,blocks,df,maxeig
+br3,M2w M2 + word rs slope,ML,O,7923,7439,NaN
+br3,M2w M2 + word rs slope,ML,O_Word,7869,7396,0.9999999430945232
+br3,M2w M2 + word rs slope,ML,O_Subject,7923,7439,NaN
+br3,M2q M2 + subject trial curvature,ML,O,7923,7563,NaN
+br3,M2q M2 + subject trial curvature,ML,O_Word,7869,7523,0.9999991948314182
+br3,M2q M2 + subject trial curvature,ML,O_Subject,7923,7563,NaN
+br3,M2i M2 + rs interactions,ML,O,7923,7619,NaN
+br3,M2i M2 + rs interactions,ML,O_Word,7869,7576,0.9999999432831888
+br3,M2i M2 + rs interactions,ML,O_Subject,7923,7619,NaN

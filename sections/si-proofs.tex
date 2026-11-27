@@ -1,0 +1,211 @@
+\section[Proofs for the sections on the tests and their validity]{Proofs for Sections~\ref{M-sec:model} and~\ref{M-sec:theory} of the paper}
+\label{sec:si-proofs}
+
+Section~\ref{sec:si-rank} proves the rank bounds of the minimum-$p$ rule
+(Proposition~\ref{M-prop:finite-rank-main} of the paper),
+Section~\ref{sec:oracle} the exact orthogonality
+(Lemma~\ref{M-lem:orth-main}) and the covariance modulus used in
+Section~\ref{sec:si-detection}, and Section~\ref{sec:si-exact} the
+properties of the fit and of the projected residual on which the rotation
+test rests, and Proposition~\ref{M-prop:gaussian-O-main}.
+
+\subsection{Finite-sample and asymptotic calibration of the minimum-$p$ rule}
+\label{sec:minp-scales}\label{sec:si-rank}
+
+The rank bounds of Proposition~\ref{M-prop:finite-rank-main} of the paper
+need the $N=B+1$ rows of statistics, one entry per column, to be
+exchangeable. For rotations (Section~\ref{M-sec:exact-link} of the
+paper) this holds at every $n$, by Lemma~\ref{lem:residual-space} and the
+paragraph after its proof; for Gaussian draws it holds in the
+limit, by Proposition~\ref{prop:gaussian-O}.
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:finite-rank-main} of the paper]
+We first count how many scores can have a given inclusive rank, then use
+exchangeability to obtain the probability bound.
+For realised scores $M_0,\ldots,M_B$ let $R_b=\#\{r:M_r\le M_b\}$ and
+$A_k=\#\{b:R_b\le k\}$. By \eqref{M-eq:minp-main},
+$\widehat p_{\min}=R_0/N$, so $\widehat p_{\min}\le\alpha$ if and only
+if $R_0\le k_\alpha$. Sorting the scores shows that $A_k\le k$, because an
+entire tie block receives the rank of its last member. The score
+calculation commutes with permutations of the input rows, so
+exchangeability gives $\Pr(R_0\le k)=\mathbb E(A_k)/N$, which is the upper
+bound with $k=k_\alpha$. When the statistics in each column are distinct,
+the marginal ranks $Np_{bc}$ form a permutation of $1,\ldots,N$. At most
+$J$ rows can share a minimum rank: assign to each such row one scale
+attaining its minimum; two rows assigned the same scale would have the same
+marginal rank at that scale, which is impossible. Every tie block of the
+$M_b$ therefore has at most $J$ members, so the first block ending after
+position $k$ starts no earlier than position $k+2-J$, that is,
+$A_k\ge k+1-J$. Taking expectations gives the lower bound.
+\end{proof}
+
+\Needspace{15\baselineskip}
+The same rank calculation applies when the primary and secondary rows
+have a common joint limit. Each column may specify an ordering, a smoothing
+scale and a statistic. The result is stated at the level of the statistics
+so that it also applies to other ways of generating secondary processes.
+
+\begin{proposition}[Joint calibration of a finite set of statistics]
+\label{prop:joint-statistic-ranks}
+Fix $J\ge1$. Let $T_{n,0}\in\R^J$ be the observed vector and, given the
+data, draw independent secondary vectors $T_{n,b}$ from a common law
+$L_n$. Suppose $T_{n,0}\wconv T$ and $L_n$ converges in probability in
+bounded-Lipschitz distance to the deterministic law $L=\mathcal L(T)$.
+Assume each marginal distribution function $F_j$ of $L$ is continuous.
+Use all $J$ columns in \eqref{M-eq:minp-main}.
+\begin{enumerate}[label=(\alph*)]
+\item For fixed $B$, the $B+1$ rows converge jointly to independent
+copies of $T$.
+\item For $0<\alpha<1$, $N=B+1$ fixed and $k=\lfloor\alpha N\rfloor$,
+the rejection probability converges to the probability for those independent
+rows. Its limit lies between $\max(0,k+1-J)/N$ and $k/N$.
+\item For any $B=B_n\to\infty$, the adjusted $\widehat p_{\min}$
+converges in law to $\operatorname{Unif}(0,1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For bounded Lipschitz functions $f_0,\ldots,f_B$, conditioning on
+the data gives
+\[
+ \EE\!\left[\prod_{b=0}^B f_b(T_{n,b})\right]
+ =\EE\!\left[f_0(T_{n,0})\prod_{b=1}^B\int f_b\,dL_n\right].
+\]
+The secondary integrals are bounded and converge in probability to the
+constants $\int f_b\,dL$. The right side therefore converges to
+$\prod_{b=0}^B\int f_b\,dL$, which gives the joint product law.
+
+(b) The limiting rows almost surely have no ties within any column.
+At each such array the ordering of every column is locally constant,
+so the ranks, including any ties among the row minima, and the rejection
+decision are locally constant. Part (a) and the continuous mapping theorem
+transfer the rejection probability to the limiting rows.
+Proposition~\ref{M-prop:finite-rank-main} gives both bounds.
+
+(c) Let $\widehat F_{n,j}$ be the empirical distribution function of
+the $B_n$ secondary values in column $j$. Conditional on the data, the
+Dvoretzky--Kiefer--Wolfowitz inequality controls its uniform distance
+from the marginal distribution function of $L_n$. The latter converges
+uniformly in probability to $F_j$ by continuity of $F_j$ and P\'olya's
+theorem. Since $J$ is fixed,
+$e_n=\max_j\|\widehat F_{n,j}-F_j\|_\infty=o_p(1)$. The same bound
+holds for the left limits relative to $F_j$. Inclusive upper ranks use
+these left limits, and adding the primary row changes a proportion by
+at most $1/(B_n+1)$. Thus, simultaneously for all rows,
+\[
+ |M_b-h(T_{n,b})|\le \delta_n,\qquad
+ h(t)=\min_{j\le J}\{1-F_j(t_j)\},\qquad
+ \delta_n=e_n+1/(B_n+1).
+\]
+Write $H$ for the distribution function of $h(T)$. Each $1-F_j(T_j)$
+is uniform, so the event that their finite minimum equals a given value
+has probability zero. Hence $H$ is continuous. The map $h$ is continuous,
+and the conditional law of $h(T_{n,b})$ for a secondary draw converges
+weakly in probability to the law of $h(T)$. Applying the same empirical
+distribution bound to these scalar secondary values yields
+$\|\widehat H_n-H\|_\infty=o_p(1)$ for their empirical distribution
+function $\widehat H_n$. The secondary fraction with $M_b\le M_0$ lies
+between $\widehat H_n(h(T_{n,0})-2\delta_n)$ and
+$\widehat H_n(h(T_{n,0})+2\delta_n)$. Including the primary row changes that
+fraction by at most $1/(B_n+1)$. Uniform continuity of $H$ now gives
+$\widehat p_{\min}=H(h(T_{n,0}))+o_p(1)$, whose limit $H(h(T))$ is uniform.
+\end{proof}
+
+\paragraph{Ranks in a common random environment.}
+\label{sec:rank-kernel}
+Let $\mathcal H_n$ contain the fitted ordering and grid. Suppose that,
+given $\mathcal H_n$, the primary row has law $P_n$, the secondary rows are
+iid with law $L_n$, and the primary row is independent of the secondary
+rows. If
+both $P_n$ and $L_n$ approach the same random probability measure $L$
+in bounded-Lipschitz distance in probability, and its marginal cdfs are
+almost surely continuous, the conditional fixed-$B$ rejection probability
+approaches that for $B+1$ independent rows from $L$, in probability.
+For $B_n\to\infty$ the conditional rejection probability approaches
+$\alpha$ at every interior level. To see this, take any subsequence and
+then a further subsequence along which both distances vanish almost surely.
+At each such realisation the conditional experiment has product law
+$P_n\otimes L_n^{B}$, or $P_n\otimes L_n^{B_n}$. Apply the proof of
+Proposition~\ref{prop:joint-statistic-ranks} to these deterministic laws.
+For growing $B_n$ the conditional empirical-cdf bounds there are uniform
+in the row law. The subsequence criterion gives the assertions in
+probability; boundedness permits integration to obtain the unconditional
+level bounds. No conditioning on the limiting kernel in addition to
+$\mathcal H_n$ is needed.
+
+\subsection{Exact orthogonality and the universal modulus}
+\label{sec:oracle}
+
+\begin{lemma}[Exact orthogonality]
+\label{lem:orthogonality}
+Assume \eqref{eq:LMM_multi_level}. For every $S\subseteq S_\star$, the
+marks $\bm e_n^{O}$ and the ordering $\bm y_n^{O_S}$ of
+\eqref{eq:oracleOS} are independent conditionally on $\Dn$, and
+$\bm e_n^{O}\mid\Dn\sim N(\bm0,\bm R_n)$.  Consequently, conditional on
+$\bm y_n^{O_S}$ and $\Dn$, the oracle process $W_n^{O_S}$ is a centred
+Gaussian process with covariance $K_n^{O_S}$ in \eqref{eq:kernel}.
+\end{lemma}
+\begin{proof}
+The vectors $\bm R_n\bm e_n/\sigma$ and $\bm H_{n,S}\bm e_n$ are jointly
+Gaussian given $\Dn$, and
+$\operatorname{Cov}(\bm R_n\bm e_n/\sigma,\bm H_{n,S}\bm e_n\mid\Dn)
+=\sigma\bm R_n\bm V_n\bm H_{n,S}^{\mathsf T}=\sigma\bm R_n\bm C_{n,S}=\bm0$
+by \eqref{eq:P-annihilates}, which gives independence, while the
+covariance of the marks is $\bm R_n\bm V_n\bm R_n=\bm R_n$. Thus, with
+independent $\bm\xi\sim N(\bm0,\bm I_n)$,
+\begin{equation}
+ \mathcal L(\bm y_n^{O_S},\bm e_n^{O}\mid\Dn)
+ =\mathcal L(\bm y_n^{O_S}\mid\Dn)\otimes
+   \mathcal L(\bm R_n\bm\xi\mid\Dn).
+ \label{eq:oracle-product-law}
+\end{equation}
+The projection is design-measurable, so this is a measurable Gaussian
+kernel also at singular covariances. Applying the fixed weight vectors
+conditional on ordering and design gives \eqref{eq:kernel}.
+\end{proof}
+
+The independence in Lemma~\ref{lem:orthogonality} is exact and holds for
+every $n$, every design, and every choice of $S$; it is the reason why no
+independence across groups is needed. With estimated parameters, and with
+random effects of any law, the same independence holds for the direction of
+the marks given the summaries on which the fit depends
+(Lemma~\ref{lem:residual-space}).
+
+\begin{lemma}[Universal covariance modulus]
+\label{lem:modulus}
+For every $S\subseteq S_\star$ the marks of $O_S$ have the conditional
+covariance $\bm R_n\bm V_n\bm R_n=\bm R_n$, of operator norm at most one,
+and for $a=O_S$
+\begin{equation}
+ \rho_{n,a}^2(s,t)\le F_n^a(t)-F_n^a(s)\qquad(s\le t).
+ \label{eq:universal-modulus}
+\end{equation}
+More generally, for every ordering vector $\bm v\in\R^n$, every orthogonal
+projection $\bm Q$ of $\R^n$ and all $s\le t$,
+\[
+ \frac1n\bigl\|\bm Q\{\Sigf{\bm v}{t}-\Sigf{\bm v}{s}\}\bigr\|^2
+ \le\frac1n\bm1^{\mathsf T}\{\Sigf{\bm v}{t}-\Sigf{\bm v}{s}\};
+\]
+in particular the secondary process of every projected process, at its
+fitted ordering, satisfies
+\begin{equation}
+ \widehat\rho_{n,a}^2(s,t)\le\widehat F_n^a(t)-\widehat F_n^a(s)
+ \qquad(s\le t).
+ \label{eq:universal-modulus-secondary}
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{lem:modulus}]
+$\bm R_n\bm V_n\bm R_n=\bm R_n$ because $\bm R_n\bm Z_n=\bm0$,
+independently of $S$, and an orthogonal projection has operator norm at
+most one.  For $s\le t$ the coordinates
+$d_i=\sigf{v_i-t}-\sigf{v_i-s}$ of the weight increment lie
+in $[0,1]$ because $\sigma_\lambda$ is nonincreasing with values in
+$[0,1]$, so $d_i^2\le d_i$ and
+\[
+ \frac1n\|\bm Q\bm d\|^2\le\frac1n\sum_id_i^2\le\frac1n\sum_id_i .
+\]
+With $\bm Q=\bm R_n$ this is \eqref{eq:universal-modulus} for
+$\bm v=\bm y_n^a$ and \eqref{eq:universal-modulus-secondary} for
+$\bm v=\widehat{\bm y}_n^a$. For $\lambda=\infty$ the right-hand side is
+exactly the fraction of ordering values in $(s,t]$.
+\end{proof}
+

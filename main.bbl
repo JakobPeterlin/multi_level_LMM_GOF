@@ -1,0 +1,77 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Baayen(2008)}]{BaayenBook2008}
+Baayen RH (2008) Analyzing Linguistic Data: A Practical Introduction to
+  Statistics using {R}. Cambridge University Press,
+  \doi{10.1017/CBO9780511801686}
+
+\bibitem[{Baayen and Shafaei-Bajestan(2025)}]{languageR}
+Baayen RH, Shafaei-Bajestan E (2025) {languageR}: Data Sets and Functions with
+  Analyzing Linguistic Data: A Practical Introduction to Statistics.
+  \doi{10.32614/CRAN.package.languageR}, {R} package version 1.6
+
+\bibitem[{Barnard(1963)}]{Barnard1963}
+Barnard GA (1963) Discussion of {P}rofessor {B}artlett's paper. Journal of the
+  Royal Statistical Society, Series B 25:294
+
+\bibitem[{Bell and McCaffrey(2002)}]{BellMcCaffrey2002}
+Bell RM, McCaffrey DF (2002) Bias reduction in standard errors for linear
+  regression with multi-stage samples. Survey Methodology 28(2):169--181
+
+\bibitem[{Hemerik and Goeman(2018)}]{Hemerik2018}
+Hemerik J, Goeman JJ (2018) Exact testing with random permutations. TEST
+  27(4):811--825
+
+\bibitem[{Langsrud(2005)}]{Langsrud2005}
+Langsrud {\O} (2005) Rotation tests. Statistics and Computing 15(1):53--60.
+  \doi{10.1007/s11222-005-4789-5}
+
+\bibitem[{Lin et~al.(2002)Lin, Wei, and Ying}]{Lin02}
+Lin DY, Wei LJ, Ying Z (2002) Model-checking techniques based on cumulative
+  residuals. Biometrics 58:1--12
+
+\bibitem[{Mammen(1993)}]{Mammen1993}
+Mammen E (1993) Bootstrap and wild bootstrap for high dimensional linear
+  models. The Annals of Statistics 21(1):255--285. \doi{10.1214/aos/1176349025}
+
+\bibitem[{Pan and Lin(2005)}]{Pan05}
+Pan Z, Lin DY (2005) Goodness-of-fit methods for generalized linear mixed
+  models. Biometrics 61:1000--1009
+
+\bibitem[{Peterlin(2026)}]{exactpaper}
+Peterlin J (2026) Exact conditional calibration of residual processes in linear
+  mixed models, companion preprint
+
+\bibitem[{Peterlin et~al.(2023)Peterlin, Kej{\v z}ar, and Blagus}]{LMMpaper}
+Peterlin J, Kej{\v z}ar N, Blagus R (2023) Correct specification of design
+  matrices in linear mixed effects models: tests with graphical representation.
+  TEST 32(1):184--210. \doi{10.1007/s11749-022-00830-1}
+
+\bibitem[{Robinson(1991)}]{Robinson91}
+Robinson GK (1991) That {BLUP} is a good thing: the estimation of random
+  effects. Statistical Science 6:15--32
+
+\bibitem[{Stute(1997)}]{stute97}
+Stute W (1997) Nonparametric model checks for regression. The Annals of
+  Statistics 25:613--641
+
+\bibitem[{Su and Wei(1991)}]{Su91}
+Su JQ, Wei LJ (1991) A lack-of-fit test for the mean function in a generalized
+  linear model. Journal of the American Statistical Association 86:420--426
+
+\bibitem[{Tang et~al.(2014)Tang, Slud, and Pfeiffer}]{TangSludPfeiffer2014}
+Tang M, Slud EV, Pfeiffer RM (2014) Goodness of fit tests for linear mixed
+  models. Journal of Multivariate Analysis 130:176--193.
+  \doi{10.1016/j.jmva.2014.03.012}
+
+\bibitem[{Westfall and Young(1993)}]{WestfallYoung1993}
+Westfall PH, Young SS (1993) Resampling-Based Multiple Testing: Examples and
+  Methods for $p$-Value Adjustment. Wiley, New York
+
+\end{thebibliography}

@@ -1,0 +1,26 @@
+% Custom math commands used throughout paper.tex
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% Auto-sized parentheses
+\newcommand{\fun}[1]{\left(#1\right)}
+\newcommand{\ldo}[1]{\left(#1\right)}
+
+% Indicator function used in the empirical-process definitions
+\newcommand{\sfun}[2]{\mathbf{1}\left\{#1 \le #2\right\}}
+
+% Variance operator
+\DeclareMathOperator{\VAR}{var}
+\newcommand{\Var}[1]{\VAR\fun{#1}}
+
+% Probability operators
+\DeclareMathOperator{\EE}{E}
+\DeclareMathOperator{\COV}{cov}
+\newcommand{\E}[1]{\EE\left[#1\right]}
+\newcommand{\Cov}[1]{\COV\left(#1\right)}
+
+% Norms and linear-algebra notation
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\col}{col}

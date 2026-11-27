@@ -1,0 +1,64 @@
+item,value
+n,1659.0
+subjects,21.0
+words,79.0
+"distinct (subject, word) pairs",1659.0
+observations per subject: min,79.0
+observations per subject: max,79.0
+observations per word: min,21.0
+observations per word: max,21.0
+distinct trial positions within a subject: min,79.0
+distinct lengths within a subject: min,8.0
+distinct frequencies within a subject: min,74.0
+distinct trial positions within a word: min,16.0
+distinct trial positions within a word: median,20.0
+trial position (rank in the list): min,23.0
+trial position: max,185.0
+first trial position of a subject: min,23.0
+last trial position of a subject: max,185.0
+subjects with native language English,12.0
+subjects with native language other,9.0
+incorrect responses,65.0
+previous item a nonword,855.0
+word length (letters): min,3.0
+word length: max,10.0
+distinct lengths,8.0
+log frequency: min,1.791759
+log frequency: max,7.77191
+meanWeight: min,0.8244
+meanWeight: max,4.7138
+log RT: mean,6.38508974141049
+log RT: SD,0.24150909181816735
+log RT: skewness,0.9930124082467591
+log RT: kurtosis,4.405578896785105
+log RT: distinct values,531.0
+log RT: quantile 0,5.828946
+log RT: quantile 0.01,5.970591540000001
+log RT: quantile 0.5,6.345636
+log RT: quantile 0.99,7.11382534
+log RT: quantile 1,7.587311
+-1000/RT: mean,-1.732684993524279
+-1000/RT: SD,0.37948538088084455
+-1000/RT: skewness,0.23080264255918204
+-1000/RT: kurtosis,2.990383114872769
+-1000/RT: distinct values,531.0
+-1000/RT: quantile 0,-2.9411753459125882
+-1000/RT: quantile 0.01,-2.5527491951758727
+-1000/RT: quantile 0.5,-1.7543865979450195
+-1000/RT: quantile 0.99,-0.8137763226617274
+-1000/RT: quantile 1,-0.5068421216536937
+RT (ms): min,340.0001300125545
+RT (ms): median,569.9997943277374
+RT (ms): max,1973.00097461762
+most frequent log RT value: count,13.0
+trimmed: observations removed (|standardised conditional residual of D3| >= 2),78.0
+trimmed: removed with positive residual,72.0
+trimmed: n,1581.0
+D3 conditional residuals: skewness,1.3554039734473893
+D3 conditional residuals: kurtosis,7.2836169137242495
+S3 conditional residuals: skewness,0.5878247398259984
+S3 conditional residuals: kurtosis,4.61264165906098
+"Box-Cox (D3, ML): lambda maximising the profile on the grid -2:0.1:0.5",-1.2
+Box-Cox: 2 (l(-1) - l(0)),265.5211592793712
+Box-Cox: 2 (l(max) - l(-1)),7.69509525104877
+Box-Cox: 2 (l(max) - l(0)),273.21625453042

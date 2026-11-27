@@ -1,0 +1,76 @@
+\section{Numerical results}\label{sec:simulations}
+\subsection{Fresh draws and unit multipliers under skewed errors}
+\label{sec:profile-sim}
+We simulated the two designs of Section~\ref{sec:balanced} at $n=600$,
+with five covariate values per profile and 40 units: 40 centres of three
+subjects in the nested design, and 40 subjects who each meet three items
+in the crossed design. The errors were independent centred exponentials.
+Each sample was tested against its fitted line, using $O_\varnothing$,
+root CvM and a single relative scale $c=2$.
+Table~\ref{tab:fixed-reference} compares three laws for fresh draws with
+two laws for unit multipliers, the units being the centres or the
+subjects. Details and the underlying counts are in
+Section~\ref{S-sec:si-profile-sim}.
+
+\begin{table}[ht]
+\centering
+\caption{Rejections (\%) at nominal 5\% in 2000 samples per row, with
+$B=199$ secondary processes per test. The mean is $x$ plus the stated
+curvature times $x^2$. Monte Carlo standard errors are about 0.5
+percentage points at 5\% and 1.1 at 35\%.}
+\label{tab:fixed-reference}
+\input{tables/fixed-reference-rows.tex}
+\end{table}
+
+Fresh signs and draws from the asymmetric two-point law of
+\citet{Mammen1993} gave power within half a percentage point of Gaussian
+draws in both designs. In the crossed design, unit multipliers were more
+conservative than Gaussian draws. The results support the use of several
+laws for fresh draws in this example; they do not establish a general
+power advantage for signs.
+
+\subsection{Ordering and detection in fitted mixed models}\label{sec:sim-power}
+A larger ML and REML study varied the fitted random effects, group counts,
+orderings and scales. Its six designs include subjects within many
+centres, subjects within five centres, subjects crossed with items, and a
+crossed design with ten items. All tests used Gaussian draws. Across the
+five main designs, root CvM with the minimum-$p$ rule rejected in
+4.2--5.7\% of null samples. With an omitted quadratic term at $n=4000$,
+$O_\varnothing$ rejected in 48--83\% over the six designs, compared with
+6--22\% for $O$. With an omitted subject slope in the nested design, the
+subject ordering $O_1$ rejected in 17.7\%, 50.3\% and 98.7\% at
+$n=1000,4000,16000$. Here a random-effect ordering revealed a departure
+that was weak along the fixed prediction. The complete designs, power
+curves and comparisons with other tests are in
+Section~\ref{S-sec:si-simulations}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.72\linewidth]{ordering-power.pdf}
+\caption{Rejection rates at $n=4000$ for the orderings $O_\varnothing$,
+$O_1$ (subjects) and $O$ under two omissions (ML, root CvM, minimum-$p$
+rule over the scales, Gaussian draws). The dotted line marks the nominal
+5\% level. Rates use 5000 samples, except $O_\varnothing$ under an
+omitted slope, which uses 2000 samples per design. Labels give rounded
+percentages.}
+\label{fig:ordering-power}
+\end{figure}
+
+Figure~\ref{fig:ordering-power} holds the statistic and the construction
+fixed and varies the ordering. The fixed-prediction ordering detects an
+omitted quadratic mean most often in both designs. If only the subject
+slope is omitted, the mean is still correct and the subject ordering gives
+the highest rejection rate of the three.
+
+\paragraph{Residual dimension and error law.}\label{sec:sim-limits}
+In a constructed random-intercept and slope model with residual rank
+$r=50$, Gaussian draws gave null rejection rates of 3.4--3.7\%; rotations
+of the same draws gave 4.3--4.8\% (the same runs are analysed in
+\citealp{exactpaper}). With independent $t_5$ or centred
+$\chi^2_4$ errors in three of the designs (subjects only, subjects
+crossed with items, five centres), root CvM minimum-$p$ rates with
+Gaussian draws ranged from 3.9\% to 6.2\% up to $n=4000$. Under
+non-Gaussian errors Theorem~\ref{thm:fixed-path} covers only the
+fixed-prediction ordering with smooth weights, under its slope, design and
+grid conditions; the rates for random-effect orderings and for indicator
+weights in these multivariable simulations are empirical.

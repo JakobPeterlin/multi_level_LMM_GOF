@@ -1,0 +1,317 @@
+Null rejection rates at alpha = 0.05 with non-Gaussian errors (ML, B = 999, Gaussian reference, R marks normalised, symmetric root for F)
+source: data/exp_pro/paper0_nongauss/rates.csv; z = (rate - 0.05)/sqrt(0.05 * 0.95 / reps); 99% band 0.05 +- 2.576 sqrt(0.05 * 0.95 / reps)
+2000 replicates: normal band 0.0374 to 0.0626; exact binomial 0.5% and 99.5% quantiles 76 and 126 of 2000 (0.0380, 0.0630)
+
+== CvM, minimum-p (the table) ==
+design   law      n      reps  sing%   F       O       O_1     O_2     O0
+single   gauss      250  2000  27.9   0.0620  0.0540  0.0540     --    0.0570 
+single   gauss     1000  2000   3.1   0.0525  0.0480  0.0480     --    0.0590 
+single   gauss     4000  2000   0.0   0.0530  0.0570  0.0570     --    0.0480 
+single   t5         250  2000  29.6   0.0555  0.0525  0.0525     --    0.0495 
+single   t5        1000  2000   3.9   0.0580  0.0520  0.0520     --    0.0545 
+single   t5        4000  2000   0.1   0.0505  0.0485  0.0485     --    0.0555 
+single   chisq4     250  2000  27.7   0.0530  0.0590  0.0590     --    0.0460 
+single   chisq4    1000  2000   3.4   0.0465  0.0590  0.0590     --    0.0525 
+single   chisq4    4000  2000   0.0   0.0535  0.0500  0.0500     --    0.0515 
+single   hetero     250  2000  28.5   0.0640* 0.0530  0.0530     --    0.0580 
+single   hetero    1000  2000   3.8   0.0545  0.0655* 0.0655*    --    0.0600 
+single   hetero    4000  2000   0.0   0.0580  0.1015* 0.1015*    --    0.0545 
+single   hetero   16000  1000   0.0   0.0470  0.3130* 0.3130*    --    0.0480 
+crossed  gauss      250  2000  47.1   0.0560  0.0515  0.0470  0.0475  0.0530 
+crossed  gauss     1000  2000   2.1   0.0465  0.0460  0.0485  0.0620  0.0475 
+crossed  gauss     4000  2000   0.0   0.0505  0.0480  0.0510  0.0570  0.0445 
+crossed  t5         250  2000  48.1   0.0545  0.0445  0.0500  0.0485  0.0520 
+crossed  t5        1000  2000   1.6   0.0510  0.0550  0.0500  0.0470  0.0525 
+crossed  t5        4000  2000   0.0   0.0455  0.0530  0.0535  0.0415  0.0535 
+crossed  chisq4     250  2000  48.1   0.0425  0.0610  0.0545  0.0520  0.0435 
+crossed  chisq4    1000  2000   2.0   0.0425  0.0545  0.0525  0.0390  0.0435 
+crossed  chisq4    4000  2000   0.0   0.0540  0.0565  0.0485  0.0550  0.0580 
+crossed  hetero     250  2000  48.7   0.0640* 0.0535  0.0480  0.0480  0.0530 
+crossed  hetero    1000  2000   2.3   0.0495  0.0530  0.0545  0.0610  0.0525 
+crossed  hetero    4000  2000   0.0   0.0550  0.0550  0.0545  0.0610  0.0540 
+finite   gauss      250  2000  35.7   0.0495  0.0465  0.0520  0.0445  0.0495 
+finite   gauss     1000  2000   4.6   0.0495  0.0420  0.0525  0.0435  0.0460 
+finite   gauss     4000  2000   0.1   0.0395  0.0445  0.0455  0.0455  0.0425 
+finite   t5         250  2000  37.5   0.0565  0.0620  0.0600  0.0435  0.0510 
+finite   t5        1000  2000   4.0   0.0430  0.0450  0.0550  0.0480  0.0450 
+finite   t5        4000  2000   0.1   0.0515  0.0465  0.0430  0.0470  0.0415 
+finite   chisq4     250  2000  36.1   0.0460  0.0600  0.0500  0.0480  0.0465 
+finite   chisq4    1000  2000   5.3   0.0470  0.0615  0.0555  0.0490  0.0470 
+finite   chisq4    4000  2000   0.1   0.0580  0.0510  0.0525  0.0510  0.0550 
+finite   hetero     250  2000  37.3   0.0555  0.0510  0.0575  0.0460  0.0555 
+finite   hetero    1000  2000   5.4   0.0580  0.0540  0.0705* 0.0485  0.0540 
+finite   hetero    4000  2000   0.1   0.0450  0.0820* 0.1025* 0.0545  0.0480 
+finite   hetero   16000  1000   0.0   0.0620  0.2290* 0.3100* 0.0540  0.0620 
+(* outside the 99% band of the cell's replicates)
+
+== KS, minimum-p ==
+design   law      n      reps  sing%   F       O       O_1     O_2     O0
+single   gauss      250  2000  27.9   0.0560  0.0475  0.0475     --    0.0535 
+single   gauss     1000  2000   3.1   0.0520  0.0465  0.0465     --    0.0635*
+single   gauss     4000  2000   0.0   0.0500  0.0505  0.0505     --    0.0445 
+single   t5         250  2000  29.6   0.0590  0.0510  0.0510     --    0.0450 
+single   t5        1000  2000   3.9   0.0545  0.0455  0.0455     --    0.0540 
+single   t5        4000  2000   0.1   0.0530  0.0475  0.0475     --    0.0570 
+single   chisq4     250  2000  27.7   0.0490  0.0530  0.0530     --    0.0430 
+single   chisq4    1000  2000   3.4   0.0510  0.0545  0.0545     --    0.0555 
+single   chisq4    4000  2000   0.0   0.0535  0.0425  0.0425     --    0.0550 
+single   hetero     250  2000  28.5   0.0565  0.0510  0.0510     --    0.0510 
+single   hetero    1000  2000   3.8   0.0535  0.0645* 0.0645*    --    0.0615 
+single   hetero    4000  2000   0.0   0.0530  0.0845* 0.0845*    --    0.0505 
+single   hetero   16000  1000   0.0   0.0520  0.2340* 0.2340*    --    0.0480 
+crossed  gauss      250  2000  47.1   0.0530  0.0460  0.0495  0.0400  0.0500 
+crossed  gauss     1000  2000   2.1   0.0500  0.0440  0.0470  0.0525  0.0470 
+crossed  gauss     4000  2000   0.0   0.0550  0.0515  0.0535  0.0550  0.0490 
+crossed  t5         250  2000  48.1   0.0495  0.0440  0.0535  0.0460  0.0530 
+crossed  t5        1000  2000   1.6   0.0470  0.0475  0.0485  0.0575  0.0525 
+crossed  t5        4000  2000   0.0   0.0470  0.0560  0.0610  0.0430  0.0595 
+crossed  chisq4     250  2000  48.1   0.0400  0.0530  0.0560  0.0500  0.0475 
+crossed  chisq4    1000  2000   2.0   0.0480  0.0570  0.0490  0.0395  0.0440 
+crossed  chisq4    4000  2000   0.0   0.0605  0.0550  0.0495  0.0585  0.0560 
+crossed  hetero     250  2000  48.7   0.0555  0.0550  0.0475  0.0420  0.0500 
+crossed  hetero    1000  2000   2.3   0.0460  0.0455  0.0515  0.0515  0.0495 
+crossed  hetero    4000  2000   0.0   0.0595  0.0560  0.0560  0.0535  0.0455 
+finite   gauss      250  2000  35.7   0.0545  0.0505  0.0405  0.0405  0.0520 
+finite   gauss     1000  2000   4.6   0.0560  0.0360* 0.0475  0.0440  0.0500 
+finite   gauss     4000  2000   0.1   0.0425  0.0435  0.0470  0.0510  0.0425 
+finite   t5         250  2000  37.5   0.0460  0.0535  0.0590  0.0470  0.0465 
+finite   t5        1000  2000   4.0   0.0435  0.0435  0.0485  0.0425  0.0405 
+finite   t5        4000  2000   0.1   0.0470  0.0485  0.0465  0.0485  0.0455 
+finite   chisq4     250  2000  36.1   0.0480  0.0535  0.0435  0.0440  0.0405 
+finite   chisq4    1000  2000   5.3   0.0515  0.0505  0.0535  0.0520  0.0455 
+finite   chisq4    4000  2000   0.1   0.0530  0.0435  0.0545  0.0470  0.0500 
+finite   hetero     250  2000  37.3   0.0535  0.0490  0.0500  0.0365* 0.0505 
+finite   hetero    1000  2000   5.4   0.0565  0.0410  0.0525  0.0495  0.0525 
+finite   hetero    4000  2000   0.1   0.0380  0.0675* 0.0775* 0.0545  0.0475 
+finite   hetero   16000  1000   0.0   0.0540  0.1590* 0.2310* 0.0560  0.0610 
+(* outside the 99% band of the cell's replicates)
+
+== CvM, indicator weights ==
+design   law      n      reps  sing%   F       O       O_1     O_2     O0
+single   gauss      250  2000  27.9   0.0550  0.0505  0.0505     --    0.0545 
+single   gauss     1000  2000   3.1   0.0515  0.0535  0.0535     --    0.0530 
+single   gauss     4000  2000   0.0   0.0530  0.0525  0.0525     --    0.0475 
+single   t5         250  2000  29.6   0.0530  0.0500  0.0500     --    0.0490 
+single   t5        1000  2000   3.9   0.0525  0.0455  0.0455     --    0.0540 
+single   t5        4000  2000   0.1   0.0595  0.0435  0.0435     --    0.0580 
+single   chisq4     250  2000  27.7   0.0470  0.0435  0.0435     --    0.0450 
+single   chisq4    1000  2000   3.4   0.0485  0.0445  0.0445     --    0.0490 
+single   chisq4    4000  2000   0.0   0.0575  0.0450  0.0450     --    0.0530 
+single   hetero     250  2000  28.5   0.0540  0.0445  0.0445     --    0.0520 
+single   hetero    1000  2000   3.8   0.0560  0.0570  0.0570     --    0.0585 
+single   hetero    4000  2000   0.0   0.0525  0.0590  0.0590     --    0.0480 
+single   hetero   16000  1000   0.0   0.0570  0.1290* 0.1290*    --    0.0480 
+crossed  gauss      250  2000  47.1   0.0510  0.0465  0.0500  0.0490  0.0485 
+crossed  gauss     1000  2000   2.1   0.0450  0.0515  0.0530  0.0535  0.0495 
+crossed  gauss     4000  2000   0.0   0.0520  0.0470  0.0490  0.0520  0.0490 
+crossed  t5         250  2000  48.1   0.0530  0.0455  0.0505  0.0455  0.0525 
+crossed  t5        1000  2000   1.6   0.0535  0.0470  0.0555  0.0510  0.0510 
+crossed  t5        4000  2000   0.0   0.0495  0.0515  0.0635* 0.0445  0.0550 
+crossed  chisq4     250  2000  48.1   0.0420  0.0515  0.0490  0.0495  0.0410 
+crossed  chisq4    1000  2000   2.0   0.0450  0.0500  0.0495  0.0450  0.0475 
+crossed  chisq4    4000  2000   0.0   0.0570  0.0550  0.0555  0.0595  0.0540 
+crossed  hetero     250  2000  48.7   0.0550  0.0530  0.0475  0.0510  0.0475 
+crossed  hetero    1000  2000   2.3   0.0460  0.0545  0.0530  0.0590  0.0490 
+crossed  hetero    4000  2000   0.0   0.0500  0.0460  0.0470  0.0565  0.0480 
+finite   gauss      250  2000  35.7   0.0560  0.0450  0.0505  0.0410  0.0525 
+finite   gauss     1000  2000   4.6   0.0565  0.0390  0.0510  0.0445  0.0520 
+finite   gauss     4000  2000   0.1   0.0405  0.0505  0.0495  0.0550  0.0460 
+finite   t5         250  2000  37.5   0.0505  0.0535  0.0490  0.0410  0.0460 
+finite   t5        1000  2000   4.0   0.0435  0.0440  0.0500  0.0405  0.0420 
+finite   t5        4000  2000   0.1   0.0510  0.0455  0.0450  0.0415  0.0460 
+finite   chisq4     250  2000  36.1   0.0470  0.0500  0.0445  0.0450  0.0365*
+finite   chisq4    1000  2000   5.3   0.0445  0.0565  0.0505  0.0565  0.0470 
+finite   chisq4    4000  2000   0.1   0.0565  0.0425  0.0455  0.0460  0.0565 
+finite   hetero     250  2000  37.3   0.0550  0.0445  0.0515  0.0395  0.0545 
+finite   hetero    1000  2000   5.4   0.0580  0.0430  0.0545  0.0425  0.0560 
+finite   hetero    4000  2000   0.1   0.0385  0.0550  0.0610  0.0505  0.0470 
+finite   hetero   16000  1000   0.0   0.0560  0.0950* 0.1250* 0.0540  0.0620 
+(* outside the 99% band of the cell's replicates)
+
+== main grid (n = 250, 1000, 4000; 2000 replicates): ranges per law and design, over processes (F, O, O_l, O0; one level: O_1 = O counted once) and n ==
+CvM minp:
+  gauss   single 0.0480-0.0620 (out 0/9); crossed 0.0445-0.0620 (out 0/15); finite 0.0395-0.0525 (out 0/15); max |z| 2.46 (single, F, n = 250, rate 0.0620); out 0/39
+  t5      single 0.0485-0.0580 (out 0/9); crossed 0.0415-0.0550 (out 0/15); finite 0.0415-0.0620 (out 0/15); max |z| 2.46 (finite, O, n = 250, rate 0.0620); out 0/39
+  chisq4  single 0.0460-0.0590 (out 0/9); crossed 0.0390-0.0610 (out 0/15); finite 0.0460-0.0615 (out 0/15); max |z| 2.36 (finite, O, n = 1000, rate 0.0615); out 0/39
+  hetero  single 0.0530-0.1015 (out 3/9); crossed 0.0480-0.0640 (out 1/15); finite 0.0450-0.1025 (out 3/15); max |z| 10.77 (finite, O_1, n = 4000, rate 0.1025); out 7/39
+KS minp:
+  gauss   single 0.0445-0.0635 (out 1/9); crossed 0.0400-0.0550 (out 0/15); finite 0.0360-0.0560 (out 1/15); max |z| 2.87 (finite, O, n = 1000, rate 0.0360); out 2/39
+  t5      single 0.0450-0.0590 (out 0/9); crossed 0.0430-0.0610 (out 0/15); finite 0.0405-0.0590 (out 0/15); max |z| 2.26 (crossed, O_1, n = 4000, rate 0.0610); out 0/39
+  chisq4  single 0.0425-0.0555 (out 0/9); crossed 0.0395-0.0605 (out 0/15); finite 0.0405-0.0545 (out 0/15); max |z| 2.15 (crossed, O_2, n = 1000, rate 0.0395); out 0/39
+  hetero  single 0.0505-0.0845 (out 2/9); crossed 0.0420-0.0595 (out 0/15); finite 0.0365-0.0775 (out 3/15); max |z| 7.08 (single, O, n = 4000, rate 0.0845); out 5/39
+CvM indicator:
+  gauss   single 0.0475-0.0550 (out 0/9); crossed 0.0450-0.0535 (out 0/15); finite 0.0390-0.0565 (out 0/15); max |z| 2.26 (finite, O, n = 1000, rate 0.0390); out 0/39
+  t5      single 0.0435-0.0595 (out 0/9); crossed 0.0445-0.0635 (out 1/15); finite 0.0405-0.0535 (out 0/15); max |z| 2.77 (crossed, O_1, n = 4000, rate 0.0635); out 1/39
+  chisq4  single 0.0435-0.0575 (out 0/9); crossed 0.0410-0.0595 (out 0/15); finite 0.0365-0.0565 (out 1/15); max |z| 2.77 (finite, O0, n = 250, rate 0.0365); out 1/39
+  hetero  single 0.0445-0.0590 (out 0/9); crossed 0.0460-0.0590 (out 0/15); finite 0.0385-0.0610 (out 0/15); max |z| 2.36 (finite, F, n = 4000, rate 0.0385); out 0/39
+
+== main grid, projected processes only (O, O_l, O0) and F only, CvM minimum-p: range, max |z| ==
+  gauss   projected 0.0420-0.0620, mean 0.0494, max |z| 2.46 (crossed, O_2, n = 1000, rate 0.0620), out 0/30
+  gauss   F         0.0395-0.0620, mean 0.0510, max |z| 2.46 (single, F, n = 250, rate 0.0620), out 0/9
+  t5      projected 0.0415-0.0620, mean 0.0500, max |z| 2.46 (finite, O, n = 250, rate 0.0620), out 0/30
+  t5      F         0.0430-0.0580, mean 0.0518, max |z| 1.64 (single, F, n = 1000, rate 0.0580), out 0/9
+  chisq4  projected 0.0390-0.0615, mean 0.0521, max |z| 2.36 (finite, O, n = 1000, rate 0.0615), out 0/30
+  chisq4  F         0.0425-0.0580, mean 0.0492, max |z| 1.64 (finite, F, n = 4000, rate 0.0580), out 0/9
+  hetero  projected 0.0460-0.1025, mean 0.0588, max |z| 10.77 (finite, O_1, n = 4000, rate 0.1025), out 5/30
+  hetero  F         0.0450-0.0640, mean 0.0559, max |z| 2.87 (single, F, n = 250, rate 0.0640), out 2/9
+
+== main grid, all cells of paper 0 (KS and CvM; indicator, five scales, minimum-p), per law: range, max |z|, cells outside the 99% band ==
+  gauss   0.0330-0.0635; max |z| 3.49 (finite, O_2, n = 250, KS c=100, rate 0.0330); out 7/546 (above 2, below 5)
+  t5      0.0360-0.0670; max |z| 3.49 (finite, O_1, n = 250, CvM c=1, rate 0.0670); out 7/546 (above 5, below 2)
+  chisq4  0.0365-0.0675; max |z| 3.59 (crossed, O, n = 250, CvM c=1, rate 0.0675); out 5/546 (above 4, below 1)
+  hetero  0.0310-0.1330; max |z| 17.03 (finite, O_1, n = 4000, CvM c=1, rate 0.1330); out 46/546 (above 42, below 4)
+
+== cells outside the 99% band, CvM minimum-p (every n) ==
+  single   hetero  n =   250 F    rate 0.0640 (reps 2000, z +2.87)
+  single   hetero  n =  1000 O    rate 0.0655 (reps 2000, z +3.18)
+  single   hetero  n =  4000 O    rate 0.1015 (reps 2000, z +10.57)
+  single   hetero  n = 16000 O    rate 0.3130 (reps 1000, z +38.16)
+  crossed  hetero  n =   250 F    rate 0.0640 (reps 2000, z +2.87)
+  finite   hetero  n =  1000 O_1  rate 0.0705 (reps 2000, z +4.21)
+  finite   hetero  n =  4000 O    rate 0.0820 (reps 2000, z +6.57)
+  finite   hetero  n =  4000 O_1  rate 0.1025 (reps 2000, z +10.77)
+  finite   hetero  n = 16000 O    rate 0.2290 (reps 1000, z +25.97)
+  finite   hetero  n = 16000 O_1  rate 0.3100 (reps 1000, z +37.72)
+
+== all cells outside the 99% band in the main grid (KS and CvM, the seven rules of paper 0) ==
+  single   gauss   n =  1000 O0   KS  minp      rate 0.0635 (z +2.77)
+  single   gauss   n =  1000 O0   KS  c=1       rate 0.0630 (z +2.67)
+  single   t5      n =  4000 O    KS  indicator rate 0.0360 (z -2.87)
+  single   t5      n =  4000 O    KS  c=1000    rate 0.0370 (z -2.67)
+  single   hetero  n =   250 F    CvM minp      rate 0.0640 (z +2.87)
+  single   hetero  n =   250 F    KS  c=1       rate 0.0645 (z +2.98)
+  single   hetero  n =   250 O    CvM c=1       rate 0.0635 (z +2.77)
+  single   hetero  n =   250 O0   CvM c=1       rate 0.0635 (z +2.77)
+  single   hetero  n =  1000 O    CvM minp      rate 0.0655 (z +3.18)
+  single   hetero  n =  1000 O    CvM c=1       rate 0.0770 (z +5.54)
+  single   hetero  n =  1000 O    CvM c=2       rate 0.0660 (z +3.28)
+  single   hetero  n =  1000 O    KS  minp      rate 0.0645 (z +2.98)
+  single   hetero  n =  1000 O    KS  c=1       rate 0.0655 (z +3.18)
+  single   hetero  n =  1000 O0   CvM c=1       rate 0.0645 (z +2.98)
+  single   hetero  n =  1000 O0   CvM c=2       rate 0.0690 (z +3.90)
+  single   hetero  n =  1000 O0   KS  indicator rate 0.0640 (z +2.87)
+  single   hetero  n =  1000 O0   KS  c=100     rate 0.0635 (z +2.77)
+  single   hetero  n =  4000 O    CvM minp      rate 0.1015 (z +10.57)
+  single   hetero  n =  4000 O    CvM c=1       rate 0.1310 (z +16.62)
+  single   hetero  n =  4000 O    CvM c=2       rate 0.0875 (z +7.69)
+  single   hetero  n =  4000 O    KS  minp      rate 0.0845 (z +7.08)
+  single   hetero  n =  4000 O    KS  c=1       rate 0.1085 (z +12.00)
+  single   hetero  n =  4000 O    KS  c=2       rate 0.0765 (z +5.44)
+  crossed  t5      n =  4000 O_1  CvM indicator rate 0.0635 (z +2.77)
+  crossed  t5      n =  4000 O_1  CvM c=1000    rate 0.0630 (z +2.67)
+  crossed  chisq4  n =   250 O    CvM c=1       rate 0.0675 (z +3.59)
+  crossed  chisq4  n =   250 O    KS  c=1       rate 0.0650 (z +3.08)
+  crossed  chisq4  n =  1000 O    CvM c=2       rate 0.0630 (z +2.67)
+  crossed  hetero  n =   250 F    CvM minp      rate 0.0640 (z +2.87)
+  crossed  hetero  n =   250 F    KS  c=1       rate 0.0640 (z +2.87)
+  crossed  hetero  n =  1000 O_2  CvM c=1       rate 0.0660 (z +3.28)
+  crossed  hetero  n =  1000 O_2  CvM c=2       rate 0.0645 (z +2.98)
+  crossed  hetero  n =  4000 O_2  CvM c=2       rate 0.0650 (z +3.08)
+  finite   gauss   n =   250 O_2  KS  indicator rate 0.0345 (z -3.18)
+  finite   gauss   n =   250 O_2  KS  c=10      rate 0.0355 (z -2.98)
+  finite   gauss   n =   250 O_2  KS  c=100     rate 0.0330 (z -3.49)
+  finite   gauss   n =   250 O_2  KS  c=1000    rate 0.0350 (z -3.08)
+  finite   gauss   n =  1000 O    KS  minp      rate 0.0360 (z -2.87)
+  finite   t5      n =   250 O    CvM c=1       rate 0.0645 (z +2.98)
+  finite   t5      n =   250 O_1  CvM c=1       rate 0.0670 (z +3.49)
+  finite   t5      n =   250 O_1  KS  c=1       rate 0.0645 (z +2.98)
+  finite   chisq4  n =   250 O    CvM c=1       rate 0.0660 (z +3.28)
+  finite   chisq4  n =   250 O0   CvM indicator rate 0.0365 (z -2.77)
+  finite   hetero  n =   250 O_2  KS  indicator rate 0.0310 (z -3.90)
+  finite   hetero  n =   250 O_2  KS  minp      rate 0.0365 (z -2.77)
+  finite   hetero  n =   250 O_2  KS  c=100     rate 0.0330 (z -3.49)
+  finite   hetero  n =   250 O_2  KS  c=1000    rate 0.0325 (z -3.59)
+  finite   hetero  n =  1000 F    CvM c=2       rate 0.0645 (z +2.98)
+  finite   hetero  n =  1000 O    CvM c=1       rate 0.0630 (z +2.67)
+  finite   hetero  n =  1000 O_1  CvM minp      rate 0.0705 (z +4.21)
+  finite   hetero  n =  1000 O_1  CvM c=1       rate 0.0760 (z +5.34)
+  finite   hetero  n =  1000 O_1  CvM c=2       rate 0.0640 (z +2.87)
+  finite   hetero  n =  1000 O_1  KS  c=1       rate 0.0670 (z +3.49)
+  finite   hetero  n =  4000 O    CvM minp      rate 0.0820 (z +6.57)
+  finite   hetero  n =  4000 O    CvM c=1       rate 0.1060 (z +11.49)
+  finite   hetero  n =  4000 O    CvM c=2       rate 0.0695 (z +4.00)
+  finite   hetero  n =  4000 O    KS  minp      rate 0.0675 (z +3.59)
+  finite   hetero  n =  4000 O    KS  c=1       rate 0.0845 (z +7.08)
+  finite   hetero  n =  4000 O    KS  c=2       rate 0.0645 (z +2.98)
+  finite   hetero  n =  4000 O_1  CvM minp      rate 0.1025 (z +10.77)
+  finite   hetero  n =  4000 O_1  CvM c=1       rate 0.1330 (z +17.03)
+  finite   hetero  n =  4000 O_1  CvM c=2       rate 0.0890 (z +8.00)
+  finite   hetero  n =  4000 O_1  KS  minp      rate 0.0775 (z +5.64)
+  finite   hetero  n =  4000 O_1  KS  c=1       rate 0.1075 (z +11.80)
+  finite   hetero  n =  4000 O_1  KS  c=2       rate 0.0705 (z +4.21)
+
+== condition of the n = 16 000 extension: non-Gaussian law, projected process (O, O_l, O0), CvM minimum-p, above the 99% band at n = 4000 and higher than at n = 1000 ==
+  single   hetero  O    n = 1000: 0.0655, n = 4000: 0.1015
+  finite   hetero  O    n = 1000: 0.0540, n = 4000: 0.0820
+  finite   hetero  O_1  n = 1000: 0.0705, n = 4000: 0.1025
+  extension cells: ext=single:hetero,finite:hetero
+
+== extension n = 16 000, CvM minimum-p, with the rates of the same cell at n = 1000 and 4000 ==
+  single   hetero  F    n = 1000: 0.0545, 4000: 0.0580, 16000: 0.0470 (reps 1000, se 0.0067, z -0.44)
+  single   hetero  O    n = 1000: 0.0655, 4000: 0.1015, 16000: 0.3130 (reps 1000, se 0.0147, z +38.16, outside)
+  single   hetero  O0   n = 1000: 0.0600, 4000: 0.0545, 16000: 0.0480 (reps 1000, se 0.0068, z -0.29)
+  finite   hetero  F    n = 1000: 0.0580, 4000: 0.0450, 16000: 0.0620 (reps 1000, se 0.0076, z +1.74)
+  finite   hetero  O    n = 1000: 0.0540, 4000: 0.0820, 16000: 0.2290 (reps 1000, se 0.0133, z +25.97, outside)
+  finite   hetero  O0   n = 1000: 0.0540, 4000: 0.0480, 16000: 0.0620 (reps 1000, se 0.0076, z +1.74)
+  finite   hetero  O_1  n = 1000: 0.0705, 4000: 0.1025, 16000: 0.3100 (reps 1000, se 0.0146, z +37.72, outside)
+  finite   hetero  O_2  n = 1000: 0.0485, 4000: 0.0545, 16000: 0.0540 (reps 1000, se 0.0071, z +0.58)
+
+== unequal variance minus Gaussian on the same replicates, CvM minimum-p: difference (SE of the paired difference) ==
+  single   F    n =   250: +0.0020 (0.0029)
+  single   F    n =  1000: +0.0020 (0.0025)
+  single   F    n =  4000: +0.0050 (0.0028)
+  single   O    n =   250: -0.0010 (0.0035)
+  single   O    n =  1000: +0.0175 (0.0045)  |diff| > 2.576 SE
+  single   O    n =  4000: +0.0445 (0.0066)  |diff| > 2.576 SE
+  single   O0   n =   250: +0.0010 (0.0032)
+  single   O0   n =  1000: +0.0010 (0.0025)
+  single   O0   n =  4000: +0.0065 (0.0028)
+  crossed  F    n =   250: +0.0080 (0.0026)  |diff| > 2.576 SE
+  crossed  F    n =  1000: +0.0030 (0.0029)
+  crossed  F    n =  4000: +0.0045 (0.0025)
+  crossed  O    n =   250: +0.0020 (0.0021)
+  crossed  O    n =  1000: +0.0070 (0.0026)  |diff| > 2.576 SE
+  crossed  O    n =  4000: +0.0070 (0.0027)
+  crossed  O0   n =   250: +0.0000 (0.0025)
+  crossed  O0   n =  1000: +0.0050 (0.0023)
+  crossed  O0   n =  4000: +0.0095 (0.0032)  |diff| > 2.576 SE
+  crossed  O_1  n =   250: +0.0010 (0.0028)
+  crossed  O_1  n =  1000: +0.0060 (0.0032)
+  crossed  O_1  n =  4000: +0.0035 (0.0032)
+  crossed  O_2  n =   250: +0.0005 (0.0034)
+  crossed  O_2  n =  1000: -0.0010 (0.0035)
+  crossed  O_2  n =  4000: +0.0040 (0.0034)
+  finite   F    n =   250: +0.0060 (0.0028)
+  finite   F    n =  1000: +0.0085 (0.0029)  |diff| > 2.576 SE
+  finite   F    n =  4000: +0.0055 (0.0028)
+  finite   O    n =   250: +0.0045 (0.0029)
+  finite   O    n =  1000: +0.0120 (0.0036)  |diff| > 2.576 SE
+  finite   O    n =  4000: +0.0375 (0.0054)  |diff| > 2.576 SE
+  finite   O0   n =   250: +0.0060 (0.0024)
+  finite   O0   n =  1000: +0.0080 (0.0026)  |diff| > 2.576 SE
+  finite   O0   n =  4000: +0.0055 (0.0029)
+  finite   O_1  n =   250: +0.0055 (0.0030)
+  finite   O_1  n =  1000: +0.0180 (0.0044)  |diff| > 2.576 SE
+  finite   O_1  n =  4000: +0.0570 (0.0064)  |diff| > 2.576 SE
+  finite   O_2  n =   250: +0.0015 (0.0025)
+  finite   O_2  n =  1000: +0.0050 (0.0027)
+  finite   O_2  n =  4000: +0.0090 (0.0025)  |diff| > 2.576 SE
+
+== replicates, failures, singular fits ==
+cells 38; failed replicates 0; NaN p-values 0; replicates per cell: 1000/2000
+  singular share (%), single: gauss 27.9/3.1/0.0; t5 29.6/3.9/0.1; chisq4 27.7/3.4/0.0; hetero 28.5/3.8/0.0/0.0   (n = 250/1000/4000/16000; extension cells last)
+  singular share (%), crossed: gauss 47.1/2.1/0.0; t5 48.1/1.6/0.0; chisq4 48.1/2.0/0.0; hetero 48.7/2.3/0.0   (n = 250/1000/4000; extension cells last)
+  singular share (%), finite: gauss 35.7/4.6/0.1; t5 37.5/4.0/0.1; chisq4 36.1/5.3/0.1; hetero 37.3/5.4/0.1/0.0   (n = 250/1000/4000/16000; extension cells last)
+one level: O_1 rates equal to O rates in 208 of 208 rows
+
+== moments of 10^6 generated errors (empirical / theoretical): a direct draw through GOFLMM.draw_errors!, and the errors of 250 data sets ==
+  gauss   mean +0.0009 / 0   variance 1.0015 / 1.0000   skewness +0.0040 / 0.0000   kurtosis 3.004 / 3.000   range -4.91 to 4.60   [direct]
+  gauss   mean +0.0007 / 0   variance 1.0008 / 1.0000   skewness +0.0003 / 0.0000   kurtosis 2.997 / 3.000   range -5.35 to 4.86   [data (crossed, n = 4000, replicates 1-250)]
+  t5      mean -0.0010 / 0   variance 1.0034 / 1.0000   skewness +0.0162 / 0.0000   kurtosis 9.118 / 9.000   range -24.23 to 27.39   [direct]
+  t5      mean +0.0009 / 0   variance 1.0009 / 1.0000   skewness -0.0937 / 0.0000   kurtosis 14.251 / 9.000   range -48.66 to 26.71   [data (crossed, n = 4000, replicates 1-250)]
+  chisq4  mean -0.0005 / 0   variance 0.9959 / 1.0000   skewness +1.4079 / 1.4142   kurtosis 5.965 / 6.000   range -1.41 to 10.59   [direct]
+  chisq4  mean +0.0006 / 0   variance 1.0021 / 1.0000   skewness +1.4174 / 1.4142   kurtosis 6.027 / 6.000   range -1.41 to 11.56   [data (crossed, n = 4000, replicates 1-250)]
+  hetero  mean +0.0009 / 0   variance 1.0116 / 1.0104   skewness +0.0043 / 0.0000   kurtosis 3.124 / 3.123   range -5.04 to 4.97   [direct]
+  hetero  mean +0.0006 / 0   variance 1.0112 / 1.0104   skewness +0.0008 / 0.0000   kurtosis 3.118 / 3.123   range -4.98 to 5.33   [data (crossed, n = 4000, replicates 1-250)]
+  t5: empirical kurtosis of 10^6 draws over the seeds 1-20: 7.36 to 15.53, median 8.04 (theory 9; the eighth moment is infinite); P(|T| > 2.5706) = 0.0501 (0.05), P(|T| > 4.0321) = 0.0101 (0.01) in 4 x 10^6 draws
+  chisq4: P(W > 9.4877) = 0.0500 (0.05), P(W > 13.2767) = 0.0100 (0.01), P(W < 0.7107) = 0.0500 (0.05) in 4 x 10^6 draws, W = sqrt(8) e + 4

@@ -1,0 +1,41 @@
+# Rscript --vanilla screen_diag_br.R data/exp_raw/languageR/beginningReaders.csv (lme4 1.x, ML fits)
+within-subject lag-1 autocorrelation of conditional residuals (by trial order): mean 0.135  median 0.123  share > 0: 0.7966102 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.000   1.000   3.000   3.752   5.000  44.000 
+resid quantiles -1.911 -1.534 -1.016 -0.532 -0.004 0.575 0.825 1.102 1.518 
+LogRT < log(300): 21  < log(400): 86  > log(3000): 529 
+Data: br
+Models:
+m3: LogRT ~ trial + rs + len + freq + fam + (1 | Word) + (1 + trial + len + freq | Subject)
+m3w: LogRT ~ trial + rs + len + freq + fam + (1 + trial + len + freq | Subject) + (1 + rs | Word)
+    npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m3    18 6893.5 7019.0 -3428.7    6857.5                         
+m3w   20 6867.0 7006.5 -3413.5    6827.0 30.454  2  2.437e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Data: br
+Models:
+m3: LogRT ~ trial + rs + len + freq + fam + (1 | Word) + (1 + trial + len + freq | Subject)
+m3p: LogRT ~ trial + rs + len + freq + fam + (1 | Word) + (1 + trial + len + freq | Subject) + PC1 + PC2 + PC3
+    npar    AIC  BIC  logLik -2*log(L) Chisq Df Pr(>Chisq)    
+m3    18 6893.5 7019 -3428.7    6857.5                        
+m3p   21 5849.4 5996 -2903.7    5807.4  1050  3  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+autocorrelation after PCs: mean -0.025 
+Data: br
+Models:
+m3: LogRT ~ trial + rs + len + freq + fam + (1 | Word) + (1 + trial + len + freq | Subject)
+m3q: LogRT ~ trial + rs + len + freq + fam + (1 | Word) + (1 + trial + len + freq | Subject) + I(trial^2) + I(len^2)
+    npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+m3    18 6893.5 7019.0 -3428.7    6857.5                     
+m3q   20 6893.0 7032.5 -3426.5    6853.0 4.4724  2     0.1069
+                Estimate  Std. Error    t value
+(Intercept)  7.411049595 0.039089550 189.591581
+trial       -0.032697368 0.016392039  -1.994710
+rs          -0.078359261 0.012691777  -6.174018
+len          0.043500505 0.005284809   8.231236
+freq        -0.045638114 0.008144523  -5.603534
+fam         -0.019386870 0.009190344  -2.109482
+I(trial^2)   0.001418086 0.002532232   0.560014
+I(len^2)    -0.003712880 0.001842256  -2.015399

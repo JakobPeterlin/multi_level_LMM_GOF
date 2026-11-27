@@ -1,0 +1,355 @@
+\section{Gaussian approximation with estimated orderings and scales}
+\label{sec:shared-conditions}
+Theorems~\ref{thm:oracle}, \ref{thm:estimated} and~\ref{thm:secondary}
+separate the conditions on the oracle ordering (O), the primary
+path (E) and the secondary processes from Gaussian draws (S). This formulation on the
+whole real line permits limits with atoms and allows for re-estimation in
+a secondary draw. Theorem~\ref{M-thm:gauss-path} gives a direct conditional
+route on a compact interval for projected marks.
+
+Use the fixed dimensions and design of Section~\ref{sec:model} (M1) and
+its Gaussian mixed model (M2). In addition to $O_S$, the notation admits
+a whitened fixed-part process $F$ so the results can be cited when
+re-estimation affects the marks. In these two sections set
+$\lab=\{F\}\cup\{O_S:S\subseteq\{1,\ldots,L\}\}$. Write $B^a=R$ for $O_S$ and
+$B^F=V^{-1/2}$ for $F$, with ordering $X\beta$ for $F$.
+For either process substitute $\sigma^{-1}B^a e$ for the oracle marks in
+\eqref{eq:oracle-process}, and $B^a V(B^a)^{\mathsf T}$ for $R$ in its
+kernel. These covariances are $R$ and $I$, respectively. The orthogonality
+and increment bounds of Lemmas~\ref{lem:orthogonality} and~\ref{lem:modulus}
+apply to $O_S$; for $F$ the ordering is fixed given the design and the
+whitened error is standard Gaussian. Other whitening matrices with
+$B^F V(B^F)^{\mathsf T}=I$ give the same bounds.
+
+Write $\widehat B^a=R$ or $\widehat V^{-1/2}$ and use primary marks
+$\widehat s_a^{-1}\widehat B^a(y-X\widehat\beta)$.
+This paper uses $\widehat s_{O_S}=\widetilde\sigma$; the conditions below
+also allow $\widehat s_{O_S}=\widehat\sigma$ (the likelihood estimate of
+the error standard deviation).
+Use $\widehat s_F=\widehat\sigma$. In a Gaussian draw put
+$e^\#=\widehat\sigma\widehat V^{1/2}\xi$, refit the fixed effects at the
+working covariance to $X\widehat\beta+e^\#$, and accumulate
+$\widehat\sigma^{-1}\widehat B^a\{e^\#-X(\widehat\beta^\#-\widehat\beta)\}$
+along the original fitted ordering. Its leading process $W_n^{a\#}$ uses
+$\widehat B^a\widehat V^{1/2}\xi$ alone. For $O_S$, $RX=0$ and
+$R\widehat V^{1/2}=R$, giving exactly the Gaussian draw in
+\eqref{M-eq:secondary-main}. For $F$ the refit contributes an additional
+term. Indicator-path limits in the supremum norm use outer probability;
+the fitted-grid statistics are measurable as in Section~\ref{sec:tests}.
+
+\subsection{Conditions on the oracle process}
+\label{sec:oracle-conditions}
+
+The following conditions describe the asymptotic behaviour of an oracle
+process $a\in\lab$. They specify a limiting ordering distribution, a
+limiting covariance kernel and control of increments between nearby
+thresholds. That increment control allows finite-dimensional convergence
+to extend to convergence of whole paths.
+
+\assumptionheading{(O1) Ordering distribution.}
+There is a possibly random distribution function $F^a$ such that
+$\sup_t|F_n^a(t)-F^a(t)|\convP0$.
+
+\assumptionheading{(O2) Covariance limit.}
+There is a possibly random, symmetric, nonnegative-definite kernel $K^a$
+with measurable coordinates such that, for every finite collection of
+pairs $(s_j,t_j)$,
+$(K_n^a(s_j,t_j))_j\convP(K^a(s_j,t_j))_j$.  Equivalently, for every
+finite threshold list the covariance matrix
+$(K_n^a(t_i,t_j))_{i,j}$ converges in probability to
+$(K^a(t_i,t_j))_{i,j}$; singular limiting matrices are allowed.
+
+\assumptionheading{(O3) Deterministic covariance-semimetric dominator.}
+There are a deterministic semimetric $\rho_{0,a}$ on $\R$ for which
+$(\R,\rho_{0,a})$ is totally bounded, and nonnegative random variables
+$\zeta_n^a$, measurable with respect to $\sigma(\bm y_n^a,\Dn)$, such
+that $\zeta_n^a\convP0$ and, outside a null set for each $n$,
+\begin{equation}
+ \rho_{n,a}^2(s,t)\le\rho_{0,a}^2(s,t)+\zeta_n^a
+ \qquad\text{for all }s,t\in\R.
+ \label{eq:rho0}
+\end{equation}
+
+\assumptionheading{(O3-L) Localized covariance-semimetric domination.}
+For every $\gamma>0$ there are $\sigma(\bm y_n^a,\Dn)$-measurable events
+$E_{n,\gamma}$ with $\limsup_n\Pr(E_{n,\gamma}^c)\le\gamma$, a
+deterministic semimetric $\rho_{\gamma,a}$ for which $(\R,\rho_{\gamma,a})$
+is totally bounded, and nonnegative $\sigma(\bm y_n^a,\Dn)$-measurable
+random variables $\zeta_{n,\gamma}^a\convP0$, such that on $E_{n,\gamma}$
+\begin{equation}
+ \rho_{n,a}^2(s,t)\le\rho_{\gamma,a}^2(s,t)+\zeta_{n,\gamma}^a
+ \qquad\text{for all }s,t\in\R.
+ \label{eq:rho0-local}
+\end{equation}
+
+(O3) implies (O3-L) with no exceptional event. (O1) is not needed for
+the process limits themselves; it supplies sufficient geometries below
+and enters the CvM mapping in Proposition~\ref{prop:pvalues}.
+
+\begin{proposition}[Sufficient conditions for (O3) and (O3-L)]
+\label{prop:O3-sufficient}
+Let $a\in\lab$ and $\lambda\in(0,\infty]$.
+\begin{enumerate}[label=(\alph*)]
+\item\textup{(Dominated ordering limit.)}  Suppose \textup{(O1)} holds and
+there are a deterministic distribution function $F_0^a$, a constant
+$0<C_a<\infty$, and an exponent $0<\alpha_a\le2$ such that, almost surely,
+\begin{equation}
+ F^a(t)-F^a(s)\le C_a|F_0^a(t)-F_0^a(s)|^{\alpha_a}
+ \qquad\text{for all }s\le t.
+ \label{eq:random-limit-dominator}
+\end{equation}
+Then \textup{(O3)} holds with
+$\rho_{0,a}(s,t)=\{C_a|F_0^a(t)-F_0^a(s)|^{\alpha_a}\}^{1/2}$ and
+$\zeta_n^a\le2\sup_r|F_n^a(r)-F^a(r)|$. In particular, if $F^a$ is
+deterministic, \textup{(O1)} implies \textup{(O3)} with $F_0^a=F^a$,
+$C_a=1$ and $\alpha_a=1$.
+\item\textup{(Continuous random ordering limit.)}  If \textup{(O1)} holds
+and $F^a$ is almost surely continuous, then \textup{(O3-L)} holds.  No
+density envelope is required.
+\item\textup{(Finite $\lambda$.)}  If $\lambda<\infty$, then \textup{(O1)}
+alone implies \textup{(O3-L)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of Proposition~\ref{prop:O3-sufficient}]
+(a) Put $\Delta_n=\sup_r|F_n^a(r)-F^a(r)|$.  For $s\le t$, by
+\eqref{eq:universal-modulus} and \eqref{eq:random-limit-dominator},
+\[
+ \rho_{n,a}^2(s,t)\le F_n^a(t)-F_n^a(s)\le F^a(t)-F^a(s)+2\Delta_n
+ \le C_a|F_0^a(t)-F_0^a(s)|^{\alpha_a}+2\Delta_n.
+\]
+Choose the observable excess
+$\zeta_n^a=\sup_{s\le t}[F_n^a(t)-F_n^a(s)-\rho_{0,a}^2(s,t)]_+$.
+Right-continuity permits a supremum over rational pairs, giving
+$\sigma(\bm y_n^a,\Dn)$-measurability; no measurability of $F^a$ for
+that smaller sigma-field is needed. The display gives
+$0\le\zeta_n^a\le2\Delta_n\convP0$. The restriction $\alpha_a\le2$
+makes $\rho_{0,a}$ a semimetric and Lemma~\ref{lem:covering} makes it
+totally bounded. For deterministic $F^a$, take $F_0^a=F^a$, $C_a=1$,
+$\alpha_a=1$.
+
+(b) Extend each continuous cdf to the compactified line
+$\overline\R$ with endpoint values zero and one.  The random $F^a$ is a
+Borel random element of the separable space $C(\overline\R)$, so its law is
+tight.  Fix $\gamma>0$, choose a compact $\mathcal C_\gamma\subset C(\overline\R)$
+with $\Pr(F^a\in\mathcal C_\gamma)\ge1-\gamma$, choose deterministic
+$a_n\downarrow0$ with $\Pr(\norm{F_n^a-F^a}_\infty>a_n)\to0$, and put
+\[
+ E_{n,\gamma}=\{\dist_\infty(F_n^a,\mathcal C_\gamma)\le a_n\},\qquad
+ \rho_{\gamma,a}(s,t)=\sup_{G\in\mathcal C_\gamma}|G(t)-G(s)|^{1/2}.
+\]
+The distance is measurable with respect to the fitted values and the
+design, since the infimum can be taken over a countable dense subset of
+$\mathcal C_\gamma$ and each supremum norm over rationals, and
+$\limsup_n\Pr(E_{n,\gamma}^c)\le\gamma$.  On $E_{n,\gamma}$ choose a
+minimizer $G$; then for $s\le t$,
+$\rho_{n,a}^2(s,t)\le F_n^a(t)-F_n^a(s)\le|G(t)-G(s)|+2a_n
+ \le\rho_{\gamma,a}^2(s,t)+2a_n$.  The supremum of the semimetrics
+$|G(t)-G(s)|^{1/2}$ is a semimetric, and compactness of $\mathcal C_\gamma$
+gives uniform equicontinuity, including at the endpoints, so it is totally
+bounded.  Take $\zeta_{n,\gamma}^a=2a_n$.
+
+(c) For finite $\lambda$ every $F_n^a$ is continuous, so its uniform limit
+in probability $F^a$ is almost surely continuous (take an almost surely
+uniformly convergent subsequence), and (b) applies.
+\end{proof}
+
+A finite coarse level can make $F^a$ random. (O1)--(O2) alone then do
+not ensure tightness: $Z1\{t\ge b\}$ with a nonatomic random jump location
+is a counterexample. The deterministic comparison geometry is substantive.
+
+\paragraph{The limit.}
+Let $\mathcal U$ make $F^a,K^a$ measurable (trivial for deterministic
+limits), and prescribe the finite laws of $\mathbb G^a\mid\mathcal U$
+as centred Gaussian with kernel $K^a$. The unconditional law can be a
+Gaussian mixture.
+
+\subsection{Conditions on the estimated parameters}
+\label{sec:estimated}
+
+Estimation can change the residuals, their ordering and their scale.
+The decomposition below separates the fixed-effect correction from the
+two remaining changes. Conditions (E3)--(E4) require those remainders to
+be negligible uniformly over thresholds; parameter consistency alone
+does not establish this.
+
+The fixed-effect error is normalised by a design-measurable symmetric
+positive definite $p\times p$ matrix $\bm N_n$. The default is the GLS information
+normalisation $\bm N_n=(\bm X_n^{\mathsf T}\bm V_n^{-1}\bm X_n)^{1/2}$; the
+choice $\bm N_n=\sqrt n\,\bm I_p$ gives the familiar root-$n$ form. Set
+\[
+ \bm\delta_n=\widehat{\bm\beta}-\bm\beta,\qquad
+ \overline{\bm e}_n^a=\sigma^{-1}\bm B_n^a(\bm e_n-\bm X_n\bm\delta_n),\qquad
+ \bm A_n^a(t)=\frac1{\sqrt n}\bm N_n^{-1}\bm X_n^{\mathsf T}(\bm B_n^a)^{\mathsf T}
+   \Sigf{\bm y_n^a}{t},
+\]
+so that $\bm A_n^a$ is a $p$-vector of bounded functions. For $F$ with the
+default normalisation, $\bm B_n^F\bm X_n\bm N_n^{-1}=\bm V_n^{-1/2}\bm X_n
+(\bm X_n^{\mathsf T}\bm V_n^{-1}\bm X_n)^{-1/2}$ has orthonormal columns, so
+$\sup_t\|\bm A_n^F(t)\|\le1$ whatever the design, and
+$\sigma^{-1}\bm N_n\bm\delta_n\sim N(\bm0,\bm I_p)$ exactly for GLS with the
+true covariance. Define the two plug-in remainders
+\begin{align}
+ R_{n,\mathrm{ord}}^a(t)
+ &=\frac1{\sqrt n}
+   \{\Sigf{\widehat{\bm y}_n^a}{t}-\Sigf{\bm y_n^a}{t}\}^{\mathsf T}
+   \overline{\bm e}_n^a,\nonumber\\
+ R_{n,\mathrm{cov}}^a(t)
+ &=\frac1{\sqrt n}\Sigf{\widehat{\bm y}_n^a}{t}^{\mathsf T}
+   \{\widehat s_a^{-1}\widehat{\bm B}_n^a-\sigma^{-1}\bm B_n^a\}
+   (\bm e_n-\bm X_n\bm\delta_n).
+ \label{eq:plugin-remainders}
+\end{align}
+
+
+These definitions give the
+exact identity
+\begin{equation}
+ \widehat W_n^a(t)
+ =W_n^a(t)-\bm A_n^a(t)^{\mathsf T}\sigma^{-1}\bm N_n\bm\delta_n
+  +R_{n,\mathrm{ord}}^a(t)+R_{n,\mathrm{cov}}^a(t).
+ \label{eq:feasible-identity}
+\end{equation}
+
+\assumptionheading{(E1) Fixed-effect estimator.}
+There is a tight sequence $\bm T_n$ with $\bm T_n\wconv\bm T$ such that
+$\sigma^{-1}\bm N_n\bm\delta_n=\bm T_n+o_p(1)$.
+
+\assumptionheading{(E2) Coefficient function and joint limit.}
+There is a bounded, Borel measurable, tight, possibly random element
+$\bm A^a\in\ell^\infty(\R)^p$ such that
+$\sup_t\norm{\bm A_n^a(t)-\bm A^a(t)}\convP0$, and for every finite
+$t_1,\ldots,t_k$, jointly,
+\[
+ \bigl((W_n^a(t_j))_{j=1}^k,\bm T_n,(\bm A_n^a(t_j))_{j=1}^k\bigr)
+ \wconv
+ \bigl((\mathbb G^a(t_j))_{j=1}^k,\bm T,(\bm A^a(t_j))_{j=1}^k\bigr).
+\]
+
+\assumptionheading{(E3) Ordering replacement.}
+$\sup_t|R_{n,\mathrm{ord}}^a(t)|\convP0$.
+
+\assumptionheading{(E4) Scale and covariance replacement.}
+$\sup_t|R_{n,\mathrm{cov}}^a(t)|\convP0$.
+
+(E3)--(E4) are process-level obligations, not consequences of fitting
+alone. For $O_S$, $\bm A_n^{O_S}=0$ and the mark projection is unchanged:
+(E1) and the estimator part of (E2) drop out, and (E4) concerns only the
+scale. Since $\bm R_n(\bm e_n-\bm X_n\bm\delta_n)=\bm R_n\bm e_n$, the
+remainder is
+$R_{n,\mathrm{cov}}^{O_S}=(\sigma/\widehat s_{O_S}-1)
+(W_n^{O_S}+R_{n,\mathrm{ord}}^{O_S})$.
+For the normalisation by $\widetilde\sigma_n$, under (M2), $(\widetilde\sigma_n/\sigma)^2\sim\chi^2_{r_n}/r_n$ whatever the
+fit, so $|\widetilde\sigma_n/\sigma-1|=O_p(r_n^{-1/2})$ (proof of
+Lemma~\ref{lem:radial-conditioning}). Hence, given (E3) and the tightness of
+$W_n^{O_S}$ (Theorem~\ref{thm:oracle}), (E4) holds for $O_S$ whenever
+$r_n\to\infty$, with $\sup_t|R_{n,\mathrm{cov}}^{O_S}(t)|=O_p(r_n^{-1/2})$
+for this normalisation. For the likelihood estimate $\widehat\sigma$ it
+suffices instead to verify
+$\widehat\sigma/\sigma\to_p1$ and oracle tightness and (E3). Equivalently,
+changing a tight primary projected path from $\widetilde\sigma$ to
+$\widehat\sigma$ multiplies it by $\widetilde\sigma/\widehat\sigma$;
+a ratio converging to one transfers its limit. A finite-sample rotation
+that scales every row by the same positive factor preserves ranks exactly.
+Proposition~\ref{prop:ml-F} verifies the $F$ remainders under explicit
+root-$n$ rates.
+
+\subsection{Conditions on the secondary processes}
+\label{sec:secondary}
+
+The secondary process must reproduce the primary limit conditionally on
+the data. The conditions below control its fitted covariance and
+fixed-effect correction, then match their limits to those of the primary
+process. They are properties of the secondary processes from Gaussian draws,
+not new sampling assumptions for the data.
+
+$\Es,\Prs$ integrate only over the Gaussian draw; all observed
+data and $\mathcal U$-measurable limits are held fixed.
+$o_{p,\#}(1)$ denotes conditional outer convergence in probability.
+
+Define the fitted analogues of the ordering
+distribution, kernel, semimetric and coefficient function,
+\begin{equation}
+\begin{aligned}
+ \widehat F_n^a(t)
+ &=\frac1n\bm1^{\mathsf T}\Sigf{\widehat{\bm y}_n^a}{t},&
+ \widehat K_n^a(s,t)
+ &=\frac1n\Sigf{\widehat{\bm y}_n^a}{s}^{\mathsf T}
+   \widehat{\bm B}_n^a\widehat{\bm V}_n(\widehat{\bm B}_n^a)^{\mathsf T}
+   \Sigf{\widehat{\bm y}_n^a}{t},\\
+ \widehat\rho_{n,a}^2(s,t)
+ &=\widehat K_n^a(s,s)+\widehat K_n^a(t,t)-2\widehat K_n^a(s,t),&
+ \widehat{\bm A}_n^a(t)
+ &=\frac1{\sqrt n}\widehat{\bm N}_n^{-1}\bm X_n^{\mathsf T}
+   (\widehat{\bm B}_n^a)^{\mathsf T}\Sigf{\widehat{\bm y}_n^a}{t},
+\end{aligned}
+\label{eq:shared-fitted-quantities}
+\end{equation}
+where $\widehat{\bm N}_n$ is a data-measurable symmetric positive definite
+normalisation, by default the fitted GLS information
+$(\bm X_n^{\mathsf T}\widehat{\bm V}_n^{-1}\bm X_n)^{1/2}$.
+The leading secondary process is centred Gaussian with kernel
+$\widehat K_n^a$ and semimetric $\widehat\rho_{n,a}$. Its mark covariance
+is again $\bm I_n$ or $\bm R_n$, so
+\begin{equation}
+ \widehat\rho_{n,a}^2(s,t)\le\widehat F_n^a(t)-\widehat F_n^a(s)
+ \qquad(s\le t).
+ \label{eq:shared-modulus-secondary}
+\end{equation}
+
+\assumptionheading{(S0) Feasible fitted covariance.}
+$\Pr\{\widehat\sigma>0\text{ and every }\widehat{\bm D}_l\text{ is
+nonnegative definite}\}\to1$.
+
+\assumptionheading{(S1) Re-estimated fixed effects.}
+There is a conditionally tight $\bm T_n^\#$ such that
+\begin{equation}
+ \widehat\sigma^{-1}\widehat{\bm N}_n(\widehat{\bm\beta}^{\#}-\widehat{\bm\beta})
+ =\bm T_n^\#+o_{p,\#}(1),
+ \label{eq:secondary-linearity}
+\end{equation}
+where conditional tightness means that for every $\varepsilon>0$ there is
+$R<\infty$ with $\Pro\{\Prs(\norm{\bm T_n^\#}>R)>\varepsilon\}\to0$.
+
+\assumptionheading{(S2) Fitted ordering distribution and kernel.}
+$\sup_t|\widehat F_n^a(t)-F^a(t)|\convP0$ and
+$\widehat K_n^a(s,t)\convP K^a(s,t)$ for every $s,t$.
+
+\assumptionheading{(S3) Joint conditional finite-dimensional limit.}
+For every finite $t_1,\ldots,t_k$, the conditional law of
+$\bigl((W_n^{a\#}(t_j))_{j=1}^k,\bm T_n^\#\bigr)$ converges, in outer
+probability with respect to the bounded-Lipschitz distance, to the
+conditional law of $\bigl((\mathbb G^a(t_j))_{j=1}^k,\bm T\bigr)$ given
+$\mathcal U$.
+
+\assumptionheading{(S4) Coefficient regularity and fitted covariance
+modulus.}
+$\bm A^a$ is $\mathcal U$-measurable,
+$\sup_t\norm{\widehat{\bm A}_n^a(t)-\bm A^a(t)}\convP0$, and almost all
+sample paths of $\bm A^a$ are uniformly $\rho_{0,a}$-continuous, with
+$\rho_{0,a}$ the semimetric of (O3).  Moreover, there are nonnegative,
+observed-data-measurable random variables $\widehat\zeta_n^{\,a}\convP0$
+such that
+\[
+ \widehat\rho_{n,a}^2(s,t)\le\rho_{0,a}^2(s,t)+\widehat\zeta_n^{\,a}
+ \qquad\text{for all }s,t\in\R.
+\]
+
+Constrained ML/REML satisfies (S0). GLS makes (S1) exact: with the
+default $\widehat{\bm N}_n$ the normalised re-estimation error is
+$N(\bm0,\bm I_p)$ given the data, and with $\widehat{\bm N}_n=\sqrt n\,\bm I_p$
+its conditional covariance is $n(\bm X_n^{\mathsf T}\widehat{\bm V}_n^{-1}
+\bm X_n)^{-1}$, for which a high-probability operator bound gives tightness.
+(S2) is used for CvM, not Theorem~\ref{thm:secondary}. Gaussian covariance
+matching verifies (S3) when applicable. The $\mathcal U$-measurability in
+(S4) permits conditional factorisation: enlarging $\mathcal U$ need not
+preserve the stipulated conditional law.
+
+\paragraph{Bound used for relative scales.}
+\assumptionheading{(P0) Normalized design.}
+$\|\widehat{\bm B}_n^a\bm X_n\widehat{\bm N}_n^{-1}\|_{\mathrm{op}}=O_p(1)$.
+It holds trivially for projected processes ($\bm R_n\bm X_n=\bm0$) and,
+with the default normalisation, for $F$, where the norm is one; with
+$\widehat{\bm N}_n=\sqrt n\,\bm I_p$ it reads
+$n^{-1/2}\|\widehat{\bm B}_n^a\bm X_n\|_{\mathrm{op}}=O_p(1)$.
+It bounds the secondary fixed-effect correction in
+Proposition~\ref{prop:minp-scales} for the whitened process.

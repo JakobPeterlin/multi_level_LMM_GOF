@@ -1,0 +1,12 @@
+{
+  "baseline_configuration": "paper",
+  "corrected_configuration": "paper_corrected",
+  "source_fingerprint": "599a9284a93023ee41f29aa69a2679e1701dd1974ea87a46676b241ed691f1e5",
+  "summary_sha256": "b69d8315b2e1704bb823ee333e1380d3b2ed08e53db0f220d6129bd966892706",
+  "csv_sha256": {
+    "rejection_rates.csv": "0156c711e26b024ddf9f277cb2bc45309545bc9b34d805caf3e8ad4eb5bb4c33",
+    "selected_scales.csv": "65446920b304e9f4f4818618e1b434d52be759f81317de8f9898849b4a0aa69d",
+    "failures.csv": "3eded0c36be5b0b5472b7b336f506c996ba2c583f4313954240bcc1cd02374ae",
+    "timings.csv": "cbf7d0c2ae2ee4c8e88beff02ebbca692957d6b83b8480edbc692258b36d134e"
+  }
+}

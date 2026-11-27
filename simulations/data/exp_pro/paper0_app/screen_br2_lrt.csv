@@ -1,0 +1,6 @@
+set,model0,model1,stat,ddof,ref,p
+br2,"M3 subject slopes trial, len, freq",M4 M3 + previous RTs,1050.0096974688086,3,chi2_3,2.548243701483589e-227
+br2,M4 M3 + previous RTs,M5 M4 + PC1 slope,160.20922086677547,5,mix chi2_4/chi2_5,5.125394992934199e-33
+br2,M5 M4 + PC1 slope,M6 M5 + word rs slope,23.575174131327003,2,mix chi2_1/chi2_2,4.399783176023081e-6
+br2,M1p M1 + previous RTs,M2p M2 + previous RTs,118.11659838809737,2,mix chi2_1/chi2_2,1.2044777708465104e-26
+br2,M2p M2 + previous RTs,M4 M3 + previous RTs,75.28062835328274,7,chi2_7,1.2577500608466446e-13

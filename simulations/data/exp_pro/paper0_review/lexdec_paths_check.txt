@@ -1,0 +1,19 @@
+D3 (D3 + subject length slope), ML, n = 1659, r = 1516; B = 999, Random.seed!(1), threads 4
+F: stored p-values reproduced (every scale, min-p, KS and CvM): true
+O0: stored p-values reproduced (every scale, min-p, KS and CvM): true
+F at c=2 (min-p choice for CvM): CvM p at this scale 0.049, min-p 0.088; observed CvM 11.43, secondary CvM median 6.22, 95% point 11.42
+  primary outside the pointwise 2.5/97.5% band at 494 of 1659 observations (29.8%), 488 of 1634 tie blocks
+  run t = 6.232 to 6.295 (290 obs., quantiles 0.05 to 0.23 of X b), sign +, max |path / pointwise SD| 2.55
+  run t = 6.419 to 6.470 (204 obs., quantiles 0.65 to 0.77 of X b), sign -, max |path / pointwise SD| 2.02
+  max |primary / pointwise SD| 2.55 at t = 6.264 (quantile 0.13 of X b); max |primary| 0.463 at t = 6.263; band half-width (hi-lo)/2 median 0.358
+  mean of (primary / pointwise SD)^2 over observations 2.541 (secondary paths: median 0.802)
+O0 at c=1 (min-p choice for CvM): CvM p at this scale 0.004, min-p 0.006; observed CvM 8.31, secondary CvM median 2.70, 95% point 5.88
+  primary outside the pointwise 2.5/97.5% band at 1051 of 1659 observations (63.4%), 1031 of 1634 tie blocks
+  run t = 6.301 to 6.504 (991 obs., quantiles 0.25 to 0.84 of X b), sign -, max |path / pointwise SD| 3.12
+  run t = 6.144 to 6.217 (60 obs., quantiles 0.00 to 0.04 of X b), sign +, max |path / pointwise SD| 3.09
+  max |primary / pointwise SD| 3.12 at t = 6.378 (quantile 0.53 of X b); max |primary| 0.311 at t = 6.144; band half-width (hi-lo)/2 median 0.174
+  mean of (primary / pointwise SD)^2 over observations 5.286 (secondary paths: median 0.741)
+F and O0: correlation of the primary paths over the blocks 0.472 (weighted by block size 0.466); of primary / band half-width 0.619
+F CvM p by scale: indicator 0.049, c=1 0.129, c=2 0.049, c=10 0.052, c=100 0.049, c=1000 0.049; min-p 0.088 (scale c=2)
+O0 CvM p by scale: indicator 0.011, c=1 0.004, c=2 0.004, c=10 0.011, c=100 0.011, c=1000 0.011; min-p 0.006 (scale c=1)
+range of X b: 6.144 to 6.733; quartiles 6.302, 6.371, 6.462

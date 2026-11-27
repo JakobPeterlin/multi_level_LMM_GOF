@@ -1,0 +1,23 @@
+# Rscript --vanilla screen_diag_het.R data/exp_raw/languageR/beginningReaders.csv data/exp_raw/languageR/lexdec.csv
+beginningReaders M4 : residual SD by Subject : min 0.199  median 0.318  max 0.509 ; cor(SD, BLUP intercept) = 0.104 ; Fligner p = 7.52e-78 
+beginningReaders M4 : residual SD by Word : min 0.225  median 0.324  max 0.487 ; cor(SD, BLUP intercept) = -0.099 ; Fligner p = 0.0373 
+lexdec L3 : residual SD by Subject : min 0.103  median 0.161  max 0.23 ; cor(SD, BLUP intercept) = 0.027 ; Fligner p = 1.95e-06 
+lexdec L3 : residual SD by Word : min 0.088  median 0.149  max 0.275 ; cor(SD, BLUP intercept) = 0.418 ; Fligner p = 0.0282 
+lexdec L3 resid skew 1.309  kurt 7.081 
+Data: lx
+Models:
+l3: RT ~ trial + freq + NativeLanguage * len + (1 | Word) + (1 + trial + len | Subject)
+l4: RT ~ 1 + Correct + trial + PrevType * meanWeight + freq + NativeLanguage * len + (1 | Word) + (1 + trial + len | Subject)
+   npar     AIC     BIC logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+l3   14 -1003.3 -927.55 515.67   -1031.3                         
+l4   18 -1074.1 -976.69 555.07   -1110.1 78.797  4  3.131e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+lexdec L4 : residual SD by Subject : min 0.099  median 0.155  max 0.231 ; cor(SD, BLUP intercept) = 0.061 ; Fligner p = 1.34e-06 
+lexdec L4 resid skew 1.354  kurt 7.275 
+lexdec Correct table:
+  correct incorrect 
+     1594        65 
+
+nonword    word 
+    855     804 

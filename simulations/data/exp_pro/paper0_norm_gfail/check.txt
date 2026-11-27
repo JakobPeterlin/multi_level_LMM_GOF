@@ -1,0 +1,1 @@
+28 cells (2 cases x KS, CvM x indicator, 5 scales, min-p; 2000 replicates): old-normalisation G identical to stored size_G in 28, exact E identical to stored size_E in 28, mean d identical in 28; r (package) = r (sparse QR) in every replicate: true

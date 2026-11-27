@@ -1,0 +1,133 @@
+set,model,process,statistic,gauss_ind,gauss_minp,exact_ind,exact_minp
+main,D1 random intercepts,O,KS,0.009,0.003,0.009,0.003
+main,D1 random intercepts,O,CvM,0.002,0.002,0.002,0.002
+main,D1 random intercepts,O_Word,KS,0.003,0.004,0.003,0.004
+main,D1 random intercepts,O_Word,CvM,0.006,0.01,0.006,0.011
+main,D1 random intercepts,O_Subject,KS,0.054,0.002,0.056,0.003
+main,D1 random intercepts,O_Subject,CvM,0.019,0.004,0.019,0.003
+main,D1 random intercepts,O0,KS,0.07,0.034,0.069,0.037
+main,D1 random intercepts,O0,CvM,0.034,0.018,0.033,0.018
+main,D1 random intercepts,joint,KS,NaN,0.007,NaN,0.007
+main,D1 random intercepts,joint_without_O0,KS,NaN,0.007,NaN,0.007
+main,D1 random intercepts,joint,CvM,NaN,0.007,NaN,0.006
+main,D1 random intercepts,joint_without_O0,CvM,NaN,0.007,NaN,0.006
+main,D2 + subject trial slope,O,KS,0.046,0.004,0.047,0.005
+main,D2 + subject trial slope,O,CvM,0.003,0.002,0.003,0.002
+main,D2 + subject trial slope,O_Word,KS,0.001,0.003,0.001,0.002
+main,D2 + subject trial slope,O_Word,CvM,0.006,0.008,0.006,0.008
+main,D2 + subject trial slope,O_Subject,KS,0.19,0.015,0.186,0.013
+main,D2 + subject trial slope,O_Subject,CvM,0.033,0.007,0.032,0.008
+main,D2 + subject trial slope,O0,KS,0.019,0.013,0.022,0.014
+main,D2 + subject trial slope,O0,CvM,0.016,0.006,0.017,0.006
+main,D2 + subject trial slope,joint,KS,NaN,0.008,NaN,0.009
+main,D2 + subject trial slope,joint_without_O0,KS,NaN,0.007,NaN,0.008
+main,D2 + subject trial slope,joint,CvM,NaN,0.007,NaN,0.007
+main,D2 + subject trial slope,joint_without_O0,CvM,NaN,0.007,NaN,0.007
+main,D3 + subject length slope,O,KS,0.188,0.034,0.182,0.033
+main,D3 + subject length slope,O,CvM,0.204,0.009,0.201,0.01
+main,D3 + subject length slope,O_Word,KS,0.001,0.002,0.001,0.002
+main,D3 + subject length slope,O_Word,CvM,0.005,0.008,0.005,0.008
+main,D3 + subject length slope,O_Subject,KS,0.36,0.225,0.357,0.231
+main,D3 + subject length slope,O_Subject,CvM,0.4,0.155,0.392,0.153
+main,D3 + subject length slope,O0,KS,0.016,0.013,0.016,0.01
+main,D3 + subject length slope,O0,CvM,0.011,0.006,0.011,0.006
+main,D3 + subject length slope,joint,KS,NaN,0.009,NaN,0.008
+main,D3 + subject length slope,joint_without_O0,KS,NaN,0.007,NaN,0.006
+main,D3 + subject length slope,joint,CvM,NaN,0.025,NaN,0.024
+main,D3 + subject length slope,joint_without_O0,CvM,NaN,0.024,NaN,0.025
+reml,D1 random intercepts,O,KS,0.009,0.003,0.011,0.003
+reml,D1 random intercepts,O,CvM,0.002,0.002,0.002,0.002
+reml,D1 random intercepts,O_Word,KS,0.003,0.004,0.002,0.004
+reml,D1 random intercepts,O_Word,CvM,0.006,0.01,0.006,0.01
+reml,D1 random intercepts,O_Subject,KS,0.055,0.002,0.055,0.003
+reml,D1 random intercepts,O_Subject,CvM,0.019,0.004,0.02,0.003
+reml,D1 random intercepts,O0,KS,0.07,0.034,0.067,0.037
+reml,D1 random intercepts,O0,CvM,0.034,0.018,0.033,0.018
+reml,D1 random intercepts,joint,KS,NaN,0.007,NaN,0.007
+reml,D1 random intercepts,joint_without_O0,KS,NaN,0.007,NaN,0.007
+reml,D1 random intercepts,joint,CvM,NaN,0.007,NaN,0.006
+reml,D1 random intercepts,joint_without_O0,CvM,NaN,0.007,NaN,0.006
+reml,D2 + subject trial slope,O,KS,0.069,0.004,0.064,0.004
+reml,D2 + subject trial slope,O,CvM,0.003,0.002,0.003,0.002
+reml,D2 + subject trial slope,O_Word,KS,0.001,0.003,0.001,0.002
+reml,D2 + subject trial slope,O_Word,CvM,0.006,0.008,0.006,0.008
+reml,D2 + subject trial slope,O_Subject,KS,0.162,0.015,0.16,0.013
+reml,D2 + subject trial slope,O_Subject,CvM,0.033,0.007,0.034,0.008
+reml,D2 + subject trial slope,O0,KS,0.02,0.013,0.022,0.014
+reml,D2 + subject trial slope,O0,CvM,0.016,0.006,0.017,0.006
+reml,D2 + subject trial slope,joint,KS,NaN,0.009,NaN,0.008
+reml,D2 + subject trial slope,joint_without_O0,KS,NaN,0.008,NaN,0.007
+reml,D2 + subject trial slope,joint,CvM,NaN,0.007,NaN,0.007
+reml,D2 + subject trial slope,joint_without_O0,CvM,NaN,0.007,NaN,0.007
+reml,D3 + subject length slope,O,KS,0.094,0.035,0.097,0.036
+reml,D3 + subject length slope,O,CvM,0.191,0.009,0.192,0.011
+reml,D3 + subject length slope,O_Word,KS,0.001,0.002,0.001,0.002
+reml,D3 + subject length slope,O_Word,CvM,0.005,0.008,0.005,0.008
+reml,D3 + subject length slope,O_Subject,KS,0.27,0.213,0.268,0.228
+reml,D3 + subject length slope,O_Subject,CvM,0.386,0.153,0.384,0.151
+reml,D3 + subject length slope,O0,KS,0.017,0.013,0.016,0.01
+reml,D3 + subject length slope,O0,CvM,0.011,0.006,0.011,0.006
+reml,D3 + subject length slope,joint,KS,NaN,0.008,NaN,0.008
+reml,D3 + subject length slope,joint_without_O0,KS,NaN,0.006,NaN,0.006
+reml,D3 + subject length slope,joint,CvM,NaN,0.025,NaN,0.024
+reml,D3 + subject length slope,joint_without_O0,CvM,NaN,0.024,NaN,0.026
+inverse,S1 random intercepts,O,KS,0.715,0.829,0.721,0.841
+inverse,S1 random intercepts,O,CvM,0.734,0.842,0.73,0.841
+inverse,S1 random intercepts,O_Word,KS,0.063,0.108,0.065,0.107
+inverse,S1 random intercepts,O_Word,CvM,0.229,0.325,0.228,0.325
+inverse,S1 random intercepts,O_Subject,KS,0.582,0.836,0.582,0.839
+inverse,S1 random intercepts,O_Subject,CvM,0.736,0.744,0.735,0.741
+inverse,S1 random intercepts,O0,KS,0.093,0.154,0.099,0.152
+inverse,S1 random intercepts,O0,CvM,0.181,0.203,0.179,0.2
+inverse,S1 random intercepts,joint,KS,NaN,0.29,NaN,0.29
+inverse,S1 random intercepts,joint_without_O0,KS,NaN,0.246,NaN,0.245
+inverse,S1 random intercepts,joint,CvM,NaN,0.495,NaN,0.49
+inverse,S1 random intercepts,joint_without_O0,CvM,NaN,0.627,NaN,0.621
+inverse,S2 + subject trial slope,O,KS,0.316,0.405,0.315,0.403
+inverse,S2 + subject trial slope,O,CvM,0.796,0.91,0.791,0.908
+inverse,S2 + subject trial slope,O_Word,KS,0.066,0.159,0.066,0.158
+inverse,S2 + subject trial slope,O_Word,CvM,0.187,0.266,0.191,0.267
+inverse,S2 + subject trial slope,O_Subject,KS,0.629,0.811,0.627,0.804
+inverse,S2 + subject trial slope,O_Subject,CvM,0.894,0.779,0.897,0.774
+inverse,S2 + subject trial slope,O0,KS,0.069,0.081,0.065,0.072
+inverse,S2 + subject trial slope,O0,CvM,0.085,0.088,0.087,0.083
+inverse,S2 + subject trial slope,joint,KS,NaN,0.253,NaN,0.23
+inverse,S2 + subject trial slope,joint_without_O0,KS,NaN,0.354,NaN,0.349
+inverse,S2 + subject trial slope,joint,CvM,NaN,0.235,NaN,0.228
+inverse,S2 + subject trial slope,joint_without_O0,CvM,NaN,0.521,NaN,0.525
+inverse,S3 + subject length slope,O,KS,0.282,0.378,0.282,0.378
+inverse,S3 + subject length slope,O,CvM,0.402,0.565,0.405,0.55
+inverse,S3 + subject length slope,O_Word,KS,0.103,0.19,0.1,0.187
+inverse,S3 + subject length slope,O_Word,CvM,0.205,0.292,0.205,0.295
+inverse,S3 + subject length slope,O_Subject,KS,0.487,0.5,0.484,0.497
+inverse,S3 + subject length slope,O_Subject,CvM,0.402,0.576,0.41,0.583
+inverse,S3 + subject length slope,O0,KS,0.06,0.069,0.059,0.07
+inverse,S3 + subject length slope,O0,CvM,0.081,0.087,0.08,0.082
+inverse,S3 + subject length slope,joint,KS,NaN,0.233,NaN,0.227
+inverse,S3 + subject length slope,joint_without_O0,KS,NaN,0.422,NaN,0.423
+inverse,S3 + subject length slope,joint,CvM,NaN,0.259,NaN,0.251
+inverse,S3 + subject length slope,joint_without_O0,CvM,NaN,0.587,NaN,0.592
+trimmed,D3 + subject length slope,O,KS,0.411,0.14,0.407,0.142
+trimmed,D3 + subject length slope,O,CvM,0.361,0.058,0.361,0.06
+trimmed,D3 + subject length slope,O_Word,KS,0.31,0.277,0.315,0.276
+trimmed,D3 + subject length slope,O_Word,CvM,0.211,0.217,0.216,0.221
+trimmed,D3 + subject length slope,O_Subject,KS,0.848,0.663,0.844,0.661
+trimmed,D3 + subject length slope,O_Subject,CvM,0.919,0.403,0.918,0.402
+trimmed,D3 + subject length slope,O0,KS,0.093,0.069,0.095,0.062
+trimmed,D3 + subject length slope,O0,CvM,0.036,0.035,0.035,0.034
+trimmed,D3 + subject length slope,joint,KS,NaN,0.242,NaN,0.224
+trimmed,D3 + subject length slope,joint_without_O0,KS,NaN,0.327,NaN,0.329
+trimmed,D3 + subject length slope,joint,CvM,NaN,0.149,NaN,0.143
+trimmed,D3 + subject length slope,joint_without_O0,CvM,NaN,0.149,NaN,0.149
+word slope,D4 + word native-language slope,O,KS,0.491,0.387,0.485,0.397
+word slope,D4 + word native-language slope,O,CvM,0.67,0.458,0.671,0.464
+word slope,D4 + word native-language slope,O_Word,KS,0.222,0.25,0.218,0.255
+word slope,D4 + word native-language slope,O_Word,CvM,0.301,0.176,0.308,0.171
+word slope,D4 + word native-language slope,O_Subject,KS,0.461,0.434,0.452,0.434
+word slope,D4 + word native-language slope,O_Subject,CvM,0.29,0.473,0.29,0.467
+word slope,D4 + word native-language slope,O0,KS,0.335,0.223,0.341,0.225
+word slope,D4 + word native-language slope,O0,CvM,0.345,0.142,0.347,0.139
+word slope,D4 + word native-language slope,joint,KS,NaN,0.559,NaN,0.562
+word slope,D4 + word native-language slope,joint_without_O0,KS,NaN,0.52,NaN,0.534
+word slope,D4 + word native-language slope,joint,CvM,NaN,0.392,NaN,0.385
+word slope,D4 + word native-language slope,joint_without_O0,CvM,NaN,0.39,NaN,0.388

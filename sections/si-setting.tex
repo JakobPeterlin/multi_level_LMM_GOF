@@ -1,0 +1,254 @@
+\section{Setting and notation}
+\label{sec:setting}\label{sec:si-conditions}
+
+This section collects the notation of the proofs. It repeats the
+definitions of Section~\ref{M-sec:model} of the paper with the sample-size
+index $n$ written on the design matrices and on the vectors. The processes
+are the projected processes $O_S$, $S\subseteq S_\star=\{1,\ldots,L\}$,
+among them $O=O_{S_\star}$, $O_l=O_{\{l\}}$ and $O_\varnothing$; the letter
+$a$ denotes one of them.
+
+\subsection{The model}
+\label{sec:model}
+
+\paragraph{Design.}
+The numbers of factors $L$, of fixed effects $p$ and of random coefficients
+per group $k_l$ do not depend on $n$. The matrix
+$\bm X_n\in\R^{n\times p}$ has rank $p$; factor $l$ has $m_{n,l}\ge1$
+groups and the design $\bm Z_{n,l}\in\R^{n\times q_{n,l}}$,
+$q_{n,l}=m_{n,l}k_l$, with its columns arranged by group. The factors may be
+nested or crossed, and no group count need diverge. Put
+$\bm Z_n=[\bm Z_{n,1},\ldots,\bm Z_{n,L}]$ and
+$\Dn=\sigma(\bm X_n,\bm Z_{n,1},\ldots,\bm Z_{n,L})$. Laws and moments are
+conditional on the design $\Dn$; convergence is under the joint law of
+design and outcome unless a fixed design is specified.
+
+\paragraph{Gaussian mixed model.}
+Let $\bm\beta\in\R^p$ and $\sigma>0$.  For each $l$, let
+$\bm D_l\in\R^{k_l\times k_l}$ be symmetric and nonnegative definite, and
+set $\bm\Lambda_{n,l}=\bm I_{m_{n,l}}\otimes\bm D_l$.  Conditionally on
+$\Dn$, the vectors $\bm b_{n,1},\ldots,\bm b_{n,L},\bm\epsilon_n$ are
+independent with
+$\bm b_{n,l}\sim N(\bm0,\sigma^2\bm\Lambda_{n,l})$ and
+$\bm\epsilon_n\sim N(\bm0,\sigma^2\bm I_n)$, and
+\begin{equation}
+  \label{eq:LMM_multi_level}
+  \bm y_n=\bm X_n\bm\beta+\sum_{l=1}^L\bm Z_{n,l}\bm b_{n,l}+\bm\epsilon_n.
+\end{equation}
+This is model \eqref{M-eq:model-main} of the paper. Define the covariance
+contribution of factor $l$, the total relative covariance, and the residual
+by
+\begin{equation}
+ \bm C_{n,l}=\bm Z_{n,l}\bm\Lambda_{n,l}\bm Z_{n,l}^{\mathsf T},\qquad
+ \bm V_n=\bm I_n+\sum_{l=1}^L\bm C_{n,l},\qquad
+ \bm e_n=\bm y_n-\bm X_n\bm\beta.
+\label{eq:Vn}
+\end{equation}
+Thus $\bm e_n\mid\Dn\sim N(\bm0,\sigma^2\bm V_n)$ and
+$\bm V_n\succeq\bm I_n$, including singular random-effect covariances.
+Lemma~\ref{lem:residual-space}(iii) and Proposition~\ref{prop:gaussian-O}
+hold under the wider null hypothesis of Section~\ref{M-sec:theory} of the
+paper, in which the random effects have an arbitrary law and only the
+errors are Gaussian; their statements say so.
+
+\paragraph{Projection and prediction matrices.}
+For $S\subseteq S_\star$ put $\bm C_{n,S}=\sum_{l\in S}\bm C_{n,l}$, with
+$\bm C_{n,\varnothing}=\bm0$.  Let
+\begin{align}
+ \bm R_n&=\bm I_n-[\bm X_n,\bm Z_n][\bm X_n,\bm Z_n]^{+},
+ \label{eq:P}\\
+ \bm H_{n,S}&=\bm C_{n,S}\bm V_n^{-1},
+ \label{eq:HS}
+\end{align}
+and $\bm\Pi_n=\bm I_n-\bm R_n$, the orthogonal projection onto
+$\col[\bm X_n,\bm Z_n]$. These are measurable functions of the design (the
+Moore--Penrose inverse remains measurable across rank changes). We assume
+$r_n=\rank\bm R_n\ge1$. Projection gives
+\begin{equation}
+ \bm R_n\bm X_n=\bm0,\quad\bm R_n\bm Z_n=\bm0,\quad
+ \bm R_n\bm C_{n,S}=\bm0,\quad\bm R_n\bm H_{n,S}=\bm0.
+ \label{eq:P-annihilates}
+\end{equation}
+The contribution of the factors in $S$ to the best linear unbiased
+prediction at the true parameters is $\bm H_{n,S}\bm e_n$
+\citep{Robinson91}.
+
+\subsection{The processes}
+\label{sec:processes}
+
+\paragraph{Weights.}
+Fix $\lambda\in(0,\infty]$.  For $\lambda=\infty$ let
+$\sigma_\infty(x)=1\{x\le0\}$.  For finite $\lambda$ let
+\begin{equation}
+ \sigma_\lambda(x)=
+ \begin{cases}
+  1, &x\le0,\\
+  p(\lambda x), &0<x<1/\lambda,\\
+  0, &x\ge1/\lambda,
+ \end{cases}
+ \qquad p(z)=1-10z^3+15z^4-6z^5,
+ \label{eq:sigma-lambda}
+\end{equation}
+a $C^2$ monotone weight \citep{LMMpaper}, and write $\Sigf{\bm v}{t}$ for
+the vector with coordinates $\sigf{v_i-t}$. Unless derivatives are
+explicitly used, the arguments require only a nonincreasing $[0,1]$-valued
+weight that equals one on a left half-line and zero on a right half-line,
+continuous for finite $\lambda$.
+
+\paragraph{Oracle processes.}
+For $S\subseteq S_\star$ the process $a=O_S$ has, at the true parameters,
+the ordering and the marks
+\begin{equation}
+ \bm y_n^{O_S}=\bm X_n\bm\beta+\bm H_{n,S}\bm e_n,\qquad
+ \bm e_n^{O}=\sigma^{-1}\bm R_n\bm e_n=\sigma^{-1}\bm R_n\bm\epsilon_n .
+ \label{eq:oracleOS}
+\end{equation}
+Changing $S$ changes only the ordering; all projected processes have the
+same marks. For $S=\varnothing$, $\bm H_{n,\varnothing}=\bm0$ and the
+ordering $\bm X_n\bm\beta$ of $O_\varnothing$ is design-measurable. The
+oracle process, its ordering distribution, its conditional covariance
+kernel and its increment semimetric are
+\begin{align}
+ W_n^a(t)&=\frac1{\sqrt n}\Sigf{\bm y_n^a}{t}^{\mathsf T}\bm e_n^{O},
+ \qquad t\in\R,
+ \label{eq:oracle-process}\\
+ F_n^a(t)&=\frac1n\bm1^{\mathsf T}\Sigf{\bm y_n^a}{t},\nonumber\\
+ K_n^a(s,t)&=\frac1n\Sigf{\bm y_n^a}{s}^{\mathsf T}\bm R_n
+             \Sigf{\bm y_n^a}{t},
+ \label{eq:kernel}\\
+ \rho_{n,a}^2(s,t)&=K_n^a(s,s)+K_n^a(t,t)-2K_n^a(s,t)
+ =\frac1n\bigl\|\bm R_n\{\Sigf{\bm y_n^a}{t}-\Sigf{\bm y_n^a}{s}\}\bigr\|^2 .
+ \nonumber
+\end{align}
+$F_n^a$ is a distribution function; for indicators it is the empirical
+distribution function of the ordering values.
+
+\paragraph{Primary processes.}
+Hats denote the estimates of a fit, by ML, by REML with the GLS fixed
+effects at the REML covariance, or by another method, and the matrices
+obtained by substituting them. The fit is \emph{feasible} when
+$\widehat\sigma>0$ and every $\widehat{\bm D}_l$ is nonnegative definite.
+Then $\widehat{\bm V}_n\succeq\bm I_n$ and the fitted orderings
+\begin{equation}
+ \widehat{\bm y}_n^{O_S}=\bm X_n\widehat{\bm\beta}
+   +\widehat{\bm H}_{n,S}(\bm y_n-\bm X_n\widehat{\bm\beta})
+ =\bm X_n\widehat{\bm\beta}+\sum_{l\in S}\bm Z_{n,l}\widehat{\bm b}_{n,l},
+ \qquad
+ \widehat{\bm b}_{n,l}=\widehat{\bm\Lambda}_{n,l}\bm Z_{n,l}^{\mathsf T}
+ \widehat{\bm V}_n^{-1}(\bm y_n-\bm X_n\widehat{\bm\beta}),
+ \label{eq:estimated-quantities}
+\end{equation}
+are defined. The marks do not involve the fit:
+\begin{equation}
+ \widetilde\sigma_n=\frac{\|\bm R_n\bm y_n\|}{\sqrt{r_n}},\qquad
+ \widehat{\bm e}_n=\frac{\bm R_n\bm y_n}{\widetilde\sigma_n},\qquad
+ \widehat W_n^a(t)=\frac1{\sqrt n}
+ \Sigf{\widehat{\bm y}_n^a}{t}^{\mathsf T}\widehat{\bm e}_n .
+ \label{eq:primary-process}
+\end{equation}
+Since $\bm R_n\bm X_n=\bm0$, $\bm R_n\bm y_n$ is the projected residual
+$\bm R_n(\bm y_n-\bm X_n\widehat{\bm\beta})$, and
+$\|\widehat{\bm e}_n\|^2=r_n$. Under \eqref{eq:LMM_multi_level},
+$\bm R_n\bm y_n=\bm R_n\bm\epsilon_n\ne\bm0$ almost surely; on the event
+$\bm R_n\bm y_n=\bm0$ we put $\widehat{\bm e}_n=\bm0$.
+
+\paragraph{Secondary processes.}
+Given the data, draw $\bm\xi_n\sim N(\bm0,\bm I_n)$ independently of
+everything else. The secondary process of a Gaussian draw,
+\eqref{M-eq:secondary-main} of the paper, is
+\begin{equation}
+ \widehat W_n^{a\#}(t)
+ =\frac1{\sqrt n}\Sigf{\widehat{\bm y}_n^a}{t}^{\mathsf T}\bm R_n\bm\xi_n ,
+ \label{eq:secondary-process}
+\end{equation}
+and that of a rotation (Section~\ref{M-sec:exact-link} of the paper) has
+the marks $\sqrt{r_n}\,\bm R_n\bm\xi_n/\|\bm R_n\bm\xi_n\|$ in place of
+$\bm R_n\bm\xi_n$. The ordering and the scale stay at their fitted values;
+only the marks are regenerated. $\Prs$ and $\Es$ denote probability and
+expectation over $\bm\xi_n$ with the data held fixed. Given the data,
+$\widehat W_n^{a\#}$ is a centred Gaussian process with the fitted ordering
+distribution, kernel and increment semimetric
+\begin{equation}
+\begin{aligned}
+ \widehat F_n^a(t)
+ &=\frac1n\bm1^{\mathsf T}\Sigf{\widehat{\bm y}_n^a}{t},\qquad
+ \widehat K_n^a(s,t)
+ =\frac1n\Sigf{\widehat{\bm y}_n^a}{s}^{\mathsf T}\bm R_n
+   \Sigf{\widehat{\bm y}_n^a}{t},\\
+ \widehat\rho_{n,a}^2(s,t)
+ &=\widehat K_n^a(s,s)+\widehat K_n^a(t,t)-2\widehat K_n^a(s,t).
+\end{aligned}
+\label{eq:fitted-quantities}
+\end{equation}
+With $B$ independent draws $\bm\xi_{n,1},\ldots,\bm\xi_{n,B}$ the secondary
+processes are $\widehat W_{n,1}^{a\#},\ldots,\widehat W_{n,B}^{a\#}$.
+
+\subsection{Test statistics and $p$-values}
+\label{sec:tests}
+
+For a bounded path $W$ on $\R$ put
+\begin{equation}
+ \Tks(W)=\sup_{t\in\R}|W(t)|,\qquad
+ K_n(W)=\max_{1\le i\le n}|W(\widehat y_{n,i}^a)|,\qquad
+ C_n(W)=\frac1n\sum_{i=1}^nW(\widehat y_{n,i}^a)^2=\int W^2\,dQ_n,
+ \label{eq:test-statistics}
+\end{equation}
+where $Q_n(t)=n^{-1}\sum_i1\{\widehat y_{n,i}^a\le t\}$ is the empirical
+distribution function of the fitted ordering values. The statistics
+\eqref{M-eq:statistics-main} of the paper are the grid statistics $K_n$
+(KS) and $C_n^{1/2}$ (root CvM); smoothing changes the path, not $Q_n$.
+$\Tks$ is the supremum over all thresholds; $K_n\le\Tks$, with equality for
+indicator weights (Lemma~\ref{lem:implemented-indicator}). The three
+statistics $\Tks$, $K_n$ and $C_n^{1/2}$ are positively homogeneous and
+1-Lipschitz in the supremum norm, the last by the reverse triangle
+inequality in $L^2(Q_n)$. The $p$-value of the test based on a statistic
+$T$ is the conditional probability
+\begin{equation}
+ p_n^a=\Prs\bigl\{T(\widehat W_n^{a\#})\ge T(\widehat W_n^a)\bigr\},
+ \label{eq:p-value}
+\end{equation}
+which is approximated by Monte Carlo, \eqref{M-eq:mc-main} of the paper:
+with $B$ independent secondary processes,
+\begin{equation}
+ \widehat p_n^a=\frac{1+\#\{b\le B:
+   T(\widehat W_{n,b}^{a\#})\ge T(\widehat W_n^a)\}}{B+1}.
+ \label{eq:mc-p-value}
+\end{equation}
+The minimum-$p$ value $\widehat p_{\min}$ over several columns, each a
+process with a scale, is \eqref{M-eq:minp-main} of the paper.
+
+\paragraph{Measurability.}
+Paths are bounded functions on $\R$ with the supremum norm. They are used
+in two ways. First, through conditional laws given the orderings and the
+scales: for a given ordering vector and scale a path is a linear function
+of its mark vector, with supremum norm at most the Euclidean norm of the
+marks, so these conditional laws are Borel laws on a finite-dimensional
+space of paths. Secondly, through real functionals: grid statistics, and
+suprema over the thresholds of a path or of the difference of two paths.
+These are measurable functions of the orderings, the scales and the marks:
+with indicator weights such a function of $t$ is a right-continuous step
+function that takes the value zero below all ordering values involved and
+otherwise only its values at these finitely many points, and at a finite
+scale it is continuous, so that its supremum is one over rational
+thresholds. The suprema just described are measurable. The general path convergence
+statements use outer probability when random indicator locations produce
+nonseparable bounded-path random elements.
+
+\paragraph{Ties and degenerate processes.}
+Identical fixed-design rows have equal fixed predictions, and identical
+random-design rows within one group have equal predicted contributions, so
+ties in the orderings are structural; the statistics keep tied
+observations together (Lemma~\ref{lem:implemented-indicator}). Let
+$\bm L_a$ be the indicator matrix of the blocks of tied fitted ordering
+values of the process $a$. At every scale and every threshold the weight
+vector is constant on these blocks, $\Sigf{\widehat{\bm y}_n^a}{t}=\bm L_a\bm c(t)$,
+so every primary and secondary path is
+$n^{-1/2}\bm c(t)^{\mathsf T}\bm L_a^{\mathsf T}\bm R_n\bm m$ with
+$\bm m=\bm y_n/\widetilde\sigma_n$ or $\bm m=\bm\xi_n$. If
+$\bm R_n\bm L_a=\bm0$, all paths of the process vanish identically, at every
+scale: the process is degenerate (Section~\ref{M-sec:model} of the paper).
+This happens when the ordering is constant on the sets of a partition
+whose indicators lie in $\col[\bm X_n,\bm Z_n]$, because every block is then
+a union of such sets and the columns of $\bm L_a$ lie in that span. The
+secondary variances $\widehat v_j$ of Proposition~\ref{prop:gaussian-O} are
+then zero and its condition (PN) fails.

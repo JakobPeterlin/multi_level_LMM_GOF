@@ -1,0 +1,4 @@
+reference data/exp_pro/paper0_fixedRS/rejection_rates.csv (cells with the same replicate count):
+  new normalisation: 944 common cells; singular share equal in 944; F (computed in the cheap cells only) identical in 128 of 128 (max |Δ| 0); O-type cells 816, identical 377, max |Δ| 0.005, median |Δ| 0.0005
+  old normalisation recomputed in this run (p_sigma), every process: 944 of 944 cells identical to the reference (O-type 816 of 816); max |Δ| 0
+  cells of this run with fewer replicates than the reference: 0

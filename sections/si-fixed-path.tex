@@ -1,0 +1,358 @@
+\section{Fixed-prediction limits, fitted weights and unit multipliers}
+\label{sec:si-fixed-path}
+
+This section proves Theorems~\ref{M-thm:fixed-path},
+\ref{M-thm:whole-profile} and~\ref{M-thm:gauss-path} and
+Propositions~\ref{M-prop:unit} and~\ref{M-prop:gauss-unit} of the paper.
+It uses the notation of the paper, without the sample-size index of
+Section~\ref{sec:setting}.
+
+\paragraph{Independent errors and the residual standard deviation.}
+All bounds below are conditional on a fixed design. Write $e_i=\epsilon_i/\sigma$.
+For a deterministic symmetric matrix $D$, independence, unit variance and
+a uniform fourth-moment bound give
+\[
+ \EE(e^{\mathsf T}De)=\tr D,\qquad
+ \VAR(e^{\mathsf T}De)=2\tr(D^2)+\sum_i(\EE e_i^4-3)D_{ii}^2
+ \le C\|D\|_F^2 .
+\]
+Taking $D=\bm R$ gives $\widetilde\sigma^2/\sigma^2\to_p1$, since
+$\tr(\bm R^2)=r\to\infty$. Events of zero residual length therefore have
+vanishing probability. The distribution of the random effects plays no
+role in these identities.
+
+\begin{proof}[Proof of Theorem~\ref{M-thm:fixed-path}]
+For any finite linear combination of oracle coordinates, the squared
+coefficient norm converges to its limiting variance. The largest
+coefficient vanishes by \eqref{M-eq:fixed-diffuse}. With positive limiting
+variance, bounded fourth moments give the Lindeberg condition; a zero
+variance gives convergence to zero in mean square. For fresh draws only
+a finite second moment is needed, since the squared draw has a uniformly
+vanishing tail expectation. This proves the
+joint finite-dimensional limits, including the cross-scale covariances.
+
+For smooth paths let $Y(t)=n^{-1/2}v(t)^{\mathsf T}\bm R e$, with $v$
+a vector of oracle weights. All thresholds lie on the compact interval $T$.
+The scales stay in a compact subset of $(0,\infty)$, since covariates are
+bounded and the oracle ranges used in the denominator are bounded away
+from zero. The weights and their first two derivatives in their
+arguments are bounded there. Contraction by $\bm R$ gives
+$\EE|Y(t_0)|^2+\EE\int_T|Y'(u)|^2du\le C_T$ at an endpoint $t_0$.
+Hence $|Y(t)-Y(s)|\le |t-s|^{1/2}(\int_T|Y'|^2)^{1/2}$.
+This proves tightness in $C(T)$ and applies unchanged to fresh draws. It also proves tightness of the random coefficient of
+each first parameter derivative of the weight, since the mixed derivative
+with respect to the parameter and $t$ is bounded.
+
+Measure thresholds from the intercept, as in the theorem. For every $i$
+and $t$,
+$(\widehat\beta_0+\tilde x_i^{\mathsf T}\widehat\gamma)-(\widehat\beta_0+t)
+=\tilde x_i^{\mathsf T}\widehat\gamma-t$, with the identical oracle identity.
+Translation also preserves differences of empirical quantiles.
+For each scale use $\theta=(\gamma,\lambda)$ with deterministic oracle
+value $\theta_n$. Each empirical quantile is 1-Lipschitz under the maximum
+coordinate perturbation, so the range and, away from zero, its reciprocal
+have error $O_p(\|\widehat\gamma-\gamma\|)$. Thus
+$\Delta=\widehat\theta-\theta_n=o_p(n^{-1/6})$.
+
+The quintic weight is $C^2$ and its second derivative is Lipschitz:
+its third derivative is bounded on each of its three pieces and the
+second derivatives agree at their endpoints. On the compact parameter
+neighbourhood under consideration the covariate rows are bounded, hence
+the weight as a function of $\theta$ has a uniformly Lipschitz Hessian.
+Each first and second parameter derivative at $\theta_n$ is absolutely
+continuous in $t$ with bounded derivative almost everywhere. Applying
+the preceding integral bound to each of these finitely many derivative
+vectors gives $O_p(1)$ supremum bounds on their projected error sums.
+Taylor expansion through the quadratic term thus bounds the fitted
+minus oracle weight contribution, uniformly on $T$, by
+\[
+ O_p(1)(\|\Delta\|+\|\Delta\|^2)
+  + C\|\Delta\|^3 n^{-1/2}\sum_i|(\bm R e)_i|=o_p(1).
+\]
+Here $\EE\|\bm R e\|^2=r\le n$. The calculation uses deterministic
+oracle derivatives even though the fit uses the same errors. For a fresh
+draw, condition on the data and couple both paths using the same vector
+$\bm\xi_b$. Its identity covariance gives the same bounds
+on the derivatives and expected residual norm, so the replacement is
+$o_{p,\#}(1)$ in probability. Division of the primary path by $\widetilde\sigma/\sigma$
+leaves the limit unchanged by tightness and consistency of $\widetilde\sigma$.
+
+The continuous paths have a common modulus in probability. Consequently
+weak convergence of the empirical grid measure transfers the integrated
+square to its limit, and Hausdorff convergence of the grid transfers the
+supremum. These assertions also follow by first approximating every path
+on a finite mesh of $T$. At the given design the resulting joint law
+is deterministic and each limiting marginal is continuous by assumption.
+Proposition~\ref{prop:joint-statistic-ranks} now gives the rank conclusions.
+\end{proof}
+
+\subsection{Indicators with a fitted multivariable ordering}
+\label{sec:si-indicator-order}
+Write $u_i=\tilde x_i^{\mathsf T}\gamma$, with thresholds measured from the
+intercept, condition on the design, and take $p$ fixed. Suppose there are deterministic $h_n>0$ such
+that $\Pr(\max_i|\widehat u_i-u_i|>h_n)\to0$ and
+\[
+ b_n=\sup_{t\in T}n^{-1}\#\{i:|u_i-t|\le h_n\},\qquad b_n\log(2n)\to0.
+\]
+Assume the normalised independent errors and the coordinates of the fresh
+draws have a common finite sub-Gaussian proxy bound. For the
+indicator require the oracle empirical cdf to converge uniformly on $T$
+to a continuous function. Under the remaining scale, joint kernel,
+diffuseness and grid conditions of Theorem~\ref{M-thm:fixed-path}, the
+indicator path and its secondary paths from fresh draws have the common limit
+in $\ell^\infty(T)$ and may be combined with the smooth columns. For the
+indicator alone the band conditions replace the smooth slope rate.
+
+Indeed, for any cut, a difference $d$ of the two indicator vectors on
+the high-probability event is supported on at most $nb_n$ observations.
+The class of all linear half-space indicators on the $n$ fixed rows has
+at most polynomially many distinct patterns for fixed $p$; the same is
+true of all differences of two such patterns. For every fixed pattern
+with this support bound, $n^{-1/2}d^{\mathsf T}\bm R e$ has sub-Gaussian
+variance proxy at most $C b_n$ by contraction. A union bound over the
+deterministic class gives $O_p(\sqrt{b_n\log(2n)})$ uniformly, without
+conditioning on the slope estimate. The same argument applies to a
+fresh draw independent of the fit. For oracle indicators the
+increment proxy is bounded by a constant times the increment of their
+cdf. Uniform cdf convergence and Lemma~\ref{lem:dyadic-modulus} give
+equicontinuity, and the joint finite-dimensional CLT and grid mapping
+are as above. A persistent tie may violate the band condition; an exact
+stable ordering, as in Section~\ref{M-sec:balanced}, supplies a separate
+argument in that case.
+
+\paragraph{Oracle, primary and secondary paths under Gaussian errors.}
+Here we prove Theorem~\ref{M-thm:gauss-path}. Given the design and all oracle
+orderings, the oracle marks have law $N(0,R)$: the orderings use only the
+independent random effects and $(I-R)\epsilon$. Oracle scales are fixed
+under this conditioning. Given the fitting summaries $\mathcal H_n$, the
+primary marks have the law of $R\xi/d^\#$, where $\xi$ is standard
+Gaussian and $d^\#=\|R\xi\|/\sqrt r$. The same $\xi$ enters the numerator
+and denominator in this representation. Given the data, a Gaussian draw
+uses $R\xi$ and its weights are $\mathcal H_n$-measurable.
+
+Take a subsequence along which the stated finite-dimensional covariance
+and cdf convergences hold almost surely on a countable dense set including
+the endpoints. For indicators, contraction and monotonicity bound squared
+increments by $F_{j,n}(t)-F_{j,n}(s)$ for $s\le t$; this supplies a
+sub-Gaussian variance proxy for Gaussian marks and, up to a fixed
+factor, for fresh sub-Gaussian draws. Uniform cdf convergence to
+a continuous function makes this bound uniformly small for nearby
+thresholds, realisation by realisation. Lemma~\ref{lem:dyadic-modulus}
+gives tightness and a continuous limit on the compact interval. Use
+right-continuity to pass from the dense set to all indicator thresholds.
+For smooth weights use the integral derivative bound above conditionally
+on the ordering, localising the scales to their compact interval. This
+bound needs only second moments. Tightness also controls the Gaussian
+numerator uniformly, so $d^\#\to1$ in probability transfers its law to
+the primary path by this coupling.
+
+For a finite list of thresholds and columns, Gaussian vectors converge
+when their covariance matrices do, including singular limits. For fresh
+non-Gaussian draws, diffuseness and convergence of the conditional
+Gram matrix give the scalar Lindeberg condition for every linear
+combination, hence the joint finite-dimensional limit. These arguments
+work along an almost surely convergent further subsequence of every
+subsequence. The coordinate laws on the countable set, together with
+tightness, determine the unique continuous Gaussian law with that
+realised kernel. The continuous version matters here. If $U$ has a
+continuous distribution on $T$, the random kernel
+$1\{s=U\}1\{t=U\}$ agrees almost surely with zero at each fixed pair.
+Given $U$, its Gaussian path has supremum $|Z|$ for a standard normal
+$Z$, whereas the zero kernel gives supremum zero. Continuous extensions
+from the same countable dense set agree simultaneously on $T^2$.
+The finite-dimensional laws also make the limit a measurable kernel (finite
+mesh interpolations are measurable and converge weakly). This proves
+the stated convergence in probability of the three conditional laws in
+bounded-Lipschitz distance, with the outer convention for indicator paths.
+
+Finally the fitted grid is fixed given $\mathcal H_n$. Carry the grid and
+its weak or Hausdorff limit along the same almost sure subsequence.
+Uniform approximation of each continuous limit path by a finite mesh
+transfers both the empirical root mean square and the grid maximum.
+The law of a secondary row from fresh draws depends on the fit only
+through the summaries, even when the draws are non-Gaussian. Thus the
+primary and secondary rows are conditionally independent given $\mathcal H_n$ and
+their conditional statistic laws approach the same realised law.
+Section~\ref{sec:rank-kernel} gives fixed- and growing-$B$ calibration.
+The more general arguments on the whole real line, for the oracle, primary
+and secondary processes, are in Sections~\ref{sec:shared-conditions} and~\ref{sec:si-asymptotic}.
+
+\paragraph{Unit scores on a finite grid.}
+For Proposition~\ref{M-prop:unit} apply the Cram\'er--Wold device given the
+data. For a scalar combination let $a_U$ be the resulting fitted
+coefficients. The conditional Lindeberg sum at tolerance $\delta>0$ is
+bounded by $\sum_Ua_U^2\,\EE[\xi^2 1\{|\xi|>\delta/\max_U|a_U|\}]$.
+It tends to zero in probability by the hypotheses. This also proves the
+conditional assertion along almost surely convergent subsequences.
+
+In the balanced designs let $f_j$ be a column of the matrix of weights
+on the profile grid with its slope sign fixed, and use $P_df_j$ as in
+Section~\ref{M-sec:balanced}. A unit is a union of complete profiles;
+in the crossed design a subject consists of complete profiles, \emph{one
+for each item}. Its zero-padded weight is orthogonal to $x$, every subject
+indicator and every item indicator (in the nested design, to every
+subject and centre indicator). The unit scores, before division by
+$\widetilde\sigma$, thus equal independent sums of the errors.
+For a scalar combination $u_U$ of these scores including the
+$n^{-1/2}$ factor, $\EE u_U=0$ and $\EE u_U^4\le C(|U|/n)^2$.
+Hence $\sum_U\EE u_U^4\le C\max_U|U|/n=o(1)$. It follows that
+$\max_U|u_U|\to_p0$ and
+$\sum_U(u_U^2-\EE u_U^2)\to_p0$. Polarisation gives the cross-kernels.
+Consistency of $\widetilde\sigma$ and the event that the fitted slope has
+the true sign transfer these statements to the fitted scores. The proof covers the indicator and relative-scale
+statistics on the finite profile grid, even if only the number of subjects
+(crossed design) or of centres (nested design) grows.
+
+\begin{proof}[Proof of Theorem~\ref{M-thm:whole-profile}]
+Write $x_c=x-\bar x\bm1$ for the within-profile covariate. Its repeated
+copies are orthogonal to every intercept column, so every fitted
+random-intercept GLS covariance acts on this vector by the observation
+variance alone. Consequently
+\[
+ \widehat\beta_1-\beta_1
+   =\frac{\sum_{g=1}^m x_c^{\mathsf T}u_g}{m\|x_c\|^2}=O_p(m^{-1/2}).
+\]
+The variance bound uses independence across profiles and their bounded
+second moments. On the event that the fitted slope has the true sign,
+indicator orderings
+and all relative-scale grid weights agree with the fixed profile weights.
+Intercept estimation cancels from the differences defining the weights.
+
+For a row $c=P_df_j$, pad $c$ by zero outside profile $g$. Its inner
+products with the fixed intercept, the slope and each fitted group
+intercept vanish because $\bm1^{\mathsf T}c=x^{\mathsf T}c=0$.
+Thus the padded vector is fixed by $\bm R$. Also $\bm R$ applied to the
+repeated weight $f_j$ repeats $c$, since $f_j-c$ is affine in $x$.
+By symmetry of $\bm R$ the observed profile score, before division by
+$\widetilde\sigma$, is exactly $a_g=Cu_g/\sqrt{md}$, even if the projection couples
+observations in different profiles. Both primary and secondary statistics
+are positively homogeneous. Multiplying every row by the observed
+$\widetilde\sigma>0$ preserves all within-column ranks and therefore
+the minimum-$p$ value. A nondegenerate limiting statistic makes the probability
+of a zero residual length tend to zero.
+
+For each fixed contrast $v$, $\sum_g\operatorname{Var}(v^{\mathsf T}a_g)
+\to v^{\mathsf T}K v$, while $\sum_g\EE|v^{\mathsf T}a_g|^3=O(m^{-1/2})$
+and $\sum_g\EE|v^{\mathsf T}a_g|^4=O(m^{-1})$. The scalar Lyapunov
+theorem and Cram\'er--Wold give $\sum_ga_g\Rightarrow N(0,K)$, allowing
+singular $K$. Independence and Cauchy--Schwarz give
+$\operatorname{Var}(\sum_ga_{gj}a_{gk})=O(m^{-1})$.
+Its expectation converges to $K_{jk}$, and
+$\Pr(\max_g\|a_g\|>\delta)\le\delta^{-4}\sum_g\EE\|a_g\|^4\to0$
+for each $\delta>0$. Conditional on the data, the multiplier covariance
+is precisely $\sum_ga_ga_g^{\mathsf T}$. The conditional Lindeberg
+argument of Proposition~\ref{M-prop:unit} now gives the same Gaussian
+law for every fixed centred, variance-one multiplier law. The grid
+statistics are continuous functions of this finite vector.
+Proposition~\ref{prop:joint-statistic-ranks} gives the fixed- and growing-$B$ conclusions.
+\end{proof}
+
+\paragraph{Covariance and consistency of leverage-corrected unit scores.}
+For deterministic weights set $c_j=\bm Rw_j$, $A=\operatorname{diag}_U A_U$,
+$\Xi=A\bm R A$ and $\chi=\|\Xi\|_{\rm op}$. Here $\operatorname{diag}_U$
+denotes block-diagonal assembly. The range of $R_{UU}$ equals the range
+of the restriction of $\bm R$ to rows $U$, since $R_{UU}$ is the Gram
+matrix of the corresponding columns. Thus $A_UR_{UU}A_U$ is the identity
+on $c_{j,U}$. Using the known $\sigma$ first, the corrected kernel is
+$e^{\mathsf T}\bm R A D A\bm R e/n$, where
+$D$ is block diagonal with blocks
+$(c_{j,U}c_{k,U}^{\mathsf T}+c_{k,U}c_{j,U}^{\mathsf T})/2$.
+Its mean is $\tr(D\Xi)/n=c_j^{\mathsf T}c_k/n$.
+Put $b_n=\max_{j,U}\|c_{j,U}\|^2$. For weights in $[0,1]$ the quadratic
+form bound above and $\|\bm R A\|_{\rm op}^2=\chi$ give variance at most
+$C\chi^2\|D\|_F^2/n^2\le C\chi^2 b_n/n$. The corrected scalar unit score
+has fourth moment at most $C\|c_{j,U}\|^4/n^2$, since its linear
+coefficient before division by $\sqrt n$ has squared norm
+$c_{j,U}^{\mathsf T}A_UR_{UU}A_Uc_{j,U}=\|c_{j,U}\|^2$.
+Summing bounds yields $Cb_n/n$ and gives negligibility of the largest
+unit score. Hence $\chi^2 b_n/n\to0$ and $r\to\infty$ suffice for
+consistency and studentisation on a fixed finite grid with a limiting
+kernel. The central limit theorem for the primary process additionally
+requires diffuse individual
+coefficients, as in \eqref{M-eq:fixed-diffuse} (also implied here when
+$\chi\ge1$). For singletons, $\chi\le1/\min_{R_{ii}>0}R_{ii}$.
+These proofs also apply to weights which, with probability tending to
+one, coincide on the grid with prespecified deterministic weights.
+For general data-dependent weights the argument requires a replacement
+step or conditioning that leaves the mark moments unchanged.
+
+\paragraph{A covariance error with no mean drift.}
+Take the crossed design of Section~\ref{M-sec:balanced}, both counts
+growing, $d=3$, $x=(-1,0,1)$, and let $q$ be the centred quadratic
+profile proportional to $(1,-2,1)$, normalised by $q^{\mathsf T}q=3$.
+Omit, for each subject--item pair, an independent mean-zero coefficient on
+$q$ of variance $\tau^2>0$ and bounded fourth moment. Its contribution is
+orthogonal to every fitted column, and every nonzero projected weight of
+the fixed-prediction ordering on the grid is proportional to $q$. If $c=P_df$ is such a profile,
+the variance of the unstudentised accumulated sum is
+$\sigma^2\|c\|^2/3+\tau^2(c^{\mathsf T}q)^2/3
+=(\sigma^2+3\tau^2)\|c\|^2/3$. The squared length of the omitted component
+divided by $n$ tends to $\tau^2$ by independence across pairs. Its cross
+product with the errors divided by $n$ vanishes in mean square; here
+$r/n\to1$. Thus $\widetilde\sigma^2\to_p\sigma^2+\tau^2$.
+The ratio of the limiting variance of the primary path to that of the
+secondary paths from Gaussian draws is
+$(\sigma^2+3\tau^2)/(\sigma^2+\tau^2)>1$. The oracle mean path is
+identically zero. When the variances are equal, the ratio is two. A
+two-sided test with Gaussian draws at nominal 5\% therefore has, as the
+number of draws grows, limiting rejection probability $2\Phi(-\Phi^{-1}(0.975)/\sqrt{2})=0.1658$,
+where $\Phi$ is the standard normal distribution function.
+For profile multipliers take $\Omega_g=\sigma^2 I_d+\tau^2qq^{\mathsf T}$
+in Theorem~\ref{M-thm:whole-profile}. At the same threshold their limiting
+unstudentised variance is $(\sigma^2+3\tau^2)\|c\|^2/3$, the observed
+variance. The single-column rejection probability tends to
+$\lfloor\alpha(B+1)\rfloor/(B+1)$ for fixed $B$ and to $\alpha$ for
+$B\to\infty$.
+
+As a numerical check we used 20 subjects crossed with 20 items and
+Gaussian errors and pair coefficients ($\sigma^2=1$). With 10,000 data
+sets and $B=999$ secondary processes per test, Gaussian draws and profile
+multipliers rejected in 5.02\% and 5.00\% of samples at $\tau^2=0$, and in 16.42\%
+and 5.55\% at $\tau^2=1$. The Monte Carlo standard error is about
+0.22 percentage points at 5\% and 0.37 at 16.6\%. For reproducibility,
+in each pair $g$ the unit-length quadratic contrast $q_g$ has variance
+$1+3\tau^2$. The remaining projected sum of squares is independent
+$\chi^2_{r-m}$, where $m=400$. For
+$|\sum_g q_g|/\sqrt m$ Gaussian draws have standard deviation
+$\widetilde\sigma$ and profile multipliers have standard deviation
+$(m^{-1}\sum_g q_g^2)^{1/2}$. The script
+\texttt{paper0\_profile\_dependence.R} uses the same standard normal
+draws for both comparisons.
+
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:gauss-unit}]
+Given $\mathcal H$, the marks have the law $\sqrt r\,Qv$ for an
+orthonormal basis matrix $Q$ of the residual space and a uniform unit
+vector $v$ in $\mathbb R^r$. They have covariance $\bm R$. For any
+symmetric $D$, the variance of their quadratic form is at most
+$2\|Q^{\mathsf T}DQ\|_F^2$, and a linear form of variance $s^2$ has
+fourth moment at most $3s^4$. Indeed, for a standard normal vector $g$ in
+$\mathbb R^r$, independence of $g/\|g\|$ and $\|g\|$ expresses the fourth
+moments as the corresponding Gaussian moments times $r/(r+2)$.
+The preceding corrected-kernel calculation now applies given $\mathcal H$
+with these moments and the fixed weights. It gives the same mean and
+variance bound and a vanishing largest unit score. Conditional
+Lindeberg, applied along subsequences where the bounded covariance
+matrices converge, compares the secondary vector with the Gaussian law
+with the current fitted covariance. Equivalently, any deterministic
+array of negligible coefficients with bounded covariance has this
+Gaussian approximation, by compactness of the finite-dimensional
+covariance matrices and the ordinary triangular-array CLT.
+For smooth paths, differentiate the weight at fixed fit and scale.
+The same trace identity for the derivative gives a bounded expected
+conditional integral of the squared derivative over $T$, since
+$n^{-1}\| \bm R w'_j(t)\|^2$ is bounded. The endpoint second moments
+are bounded as well. Markov's inequality and the integral modulus used
+above give conditional tightness in probability and hence the asserted
+joint path limit.
+
+When $\bm R$ is block diagonal, $A_U=R_{UU}$ and block sign matrices
+commute with $\bm R$. Each sign matrix acts orthogonally on the residual
+space, preserving the conditional uniform law. Conditional on the orbit
+under these signs, the signs of the primary row and the independently
+drawn sign rows are exchangeable. Equivalently multiply every row's sign
+matrix, including the identity for the primary row, by one common fresh
+uniform sign matrix. The resulting matrices are iid uniform and the
+joint law of the paths is unchanged by conditional invariance. The
+finite-sample rank bound follows.
+\end{proof}

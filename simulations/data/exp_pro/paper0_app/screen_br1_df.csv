@@ -1,0 +1,10 @@
+set,model,method,process,blocks,df,maxeig
+br1,M1 intercepts,ML,O,7923,7680,NaN
+br1,M1 intercepts,ML,O_Word,7869,7632,0.9916295920519582
+br1,M1 intercepts,ML,O_Subject,7923,7680,NaN
+br1,M2 subject trial slope,ML,O,7923,7622,NaN
+br1,M2 subject trial slope,ML,O_Word,7869,7579,0.999999943285108
+br1,M2 subject trial slope,ML,O_Subject,7923,7622,NaN
+br1,"M3 subject slopes trial, len, freq",ML,O,7923,7506,NaN
+br1,"M3 subject slopes trial, len, freq",ML,O_Subject,7923,7506,NaN
+br1,"M3 subject slopes trial, len, freq",ML,O_Word,7869,7469,0.9991628042606449

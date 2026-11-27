@@ -1,0 +1,225 @@
+process,weights,KS,CvM,c_sel_KS,c_sel_CvM,KS_norm,CvM_norm,set,model,oscale
+F,indicator,0.145,0.115,NaN,NaN,0.145,0.115,lex3,D1 intercepts,sigma
+O,indicator,0.008,0.002,NaN,NaN,0.009,0.002,lex3,D1 intercepts,sigma
+O_Word,indicator,0.002,0.006,NaN,NaN,0.003,0.006,lex3,D1 intercepts,sigma
+O_Subject,indicator,0.053,0.018,NaN,NaN,0.054,0.019,lex3,D1 intercepts,sigma
+F,c=1,0.089,0.077,NaN,NaN,0.089,0.077,lex3,D1 intercepts,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,lex3,D1 intercepts,sigma
+O_Word,c=1,0.012,0.009,NaN,NaN,0.013,0.009,lex3,D1 intercepts,sigma
+O_Subject,c=1,0.001,0.001,NaN,NaN,0.001,0.001,lex3,D1 intercepts,sigma
+F,c=2,0.122,0.067,NaN,NaN,0.122,0.067,lex3,D1 intercepts,sigma
+O,c=2,0.003,0.002,NaN,NaN,0.003,0.002,lex3,D1 intercepts,sigma
+O_Word,c=2,0.007,0.008,NaN,NaN,0.007,0.008,lex3,D1 intercepts,sigma
+O_Subject,c=2,0.003,0.012,NaN,NaN,0.003,0.012,lex3,D1 intercepts,sigma
+F,c=10,0.108,0.11,NaN,NaN,0.108,0.11,lex3,D1 intercepts,sigma
+O,c=10,0.01,0.002,NaN,NaN,0.01,0.002,lex3,D1 intercepts,sigma
+O_Word,c=10,0.001,0.006,NaN,NaN,0.001,0.006,lex3,D1 intercepts,sigma
+O_Subject,c=10,0.046,0.022,NaN,NaN,0.046,0.022,lex3,D1 intercepts,sigma
+F,c=100,0.151,0.116,NaN,NaN,0.151,0.116,lex3,D1 intercepts,sigma
+O,c=100,0.014,0.002,NaN,NaN,0.014,0.002,lex3,D1 intercepts,sigma
+O_Word,c=100,0.002,0.006,NaN,NaN,0.002,0.006,lex3,D1 intercepts,sigma
+O_Subject,c=100,0.059,0.019,NaN,NaN,0.06,0.019,lex3,D1 intercepts,sigma
+F,c=1000,0.142,0.115,NaN,NaN,0.142,0.115,lex3,D1 intercepts,sigma
+O,c=1000,0.01,0.002,NaN,NaN,0.01,0.002,lex3,D1 intercepts,sigma
+O_Word,c=1000,0.002,0.006,NaN,NaN,0.002,0.006,lex3,D1 intercepts,sigma
+O_Subject,c=1000,0.047,0.018,NaN,NaN,0.048,0.018,lex3,D1 intercepts,sigma
+F,adaptive,0.143,0.116,1000.0,1000.0,0.143,0.116,lex3,D1 intercepts,sigma
+F,minp,0.157,0.113,1.0,2.0,0.157,0.113,lex3,D1 intercepts,sigma
+O,adaptive,0.004,0.001,1.0,1.0,0.004,0.001,lex3,D1 intercepts,sigma
+O,minp,0.003,0.002,1.0,1.0,0.003,0.002,lex3,D1 intercepts,sigma
+O_Word,adaptive,0.002,0.006,1000.0,1000.0,0.002,0.006,lex3,D1 intercepts,sigma
+O_Word,minp,0.004,0.01,10.0,10.0,0.004,0.01,lex3,D1 intercepts,sigma
+O_Subject,adaptive,0.036,0.013,1.0,1.0,0.037,0.013,lex3,D1 intercepts,sigma
+O_Subject,minp,0.002,0.004,1.0,1.0,0.002,0.004,lex3,D1 intercepts,sigma
+F,indicator,0.074,0.074,NaN,NaN,0.074,0.074,lex3,D2 subject trial slope,sigma
+O,indicator,0.046,0.003,NaN,NaN,0.046,0.003,lex3,D2 subject trial slope,sigma
+O_Word,indicator,0.001,0.006,NaN,NaN,0.001,0.006,lex3,D2 subject trial slope,sigma
+O_Subject,indicator,0.19,0.032,NaN,NaN,0.19,0.033,lex3,D2 subject trial slope,sigma
+F,c=1,0.137,0.146,NaN,NaN,0.137,0.146,lex3,D2 subject trial slope,sigma
+O,c=1,0.001,0.001,NaN,NaN,0.001,0.001,lex3,D2 subject trial slope,sigma
+O_Word,c=1,0.007,0.005,NaN,NaN,0.007,0.005,lex3,D2 subject trial slope,sigma
+O_Subject,c=1,0.006,0.003,NaN,NaN,0.006,0.003,lex3,D2 subject trial slope,sigma
+F,c=2,0.092,0.07,NaN,NaN,0.092,0.07,lex3,D2 subject trial slope,sigma
+O,c=2,0.006,0.002,NaN,NaN,0.006,0.002,lex3,D2 subject trial slope,sigma
+O_Word,c=2,0.004,0.007,NaN,NaN,0.004,0.007,lex3,D2 subject trial slope,sigma
+O_Subject,c=2,0.011,0.016,NaN,NaN,0.011,0.016,lex3,D2 subject trial slope,sigma
+F,c=10,0.076,0.073,NaN,NaN,0.076,0.073,lex3,D2 subject trial slope,sigma
+O,c=10,0.035,0.003,NaN,NaN,0.036,0.003,lex3,D2 subject trial slope,sigma
+O_Word,c=10,0.001,0.005,NaN,NaN,0.001,0.005,lex3,D2 subject trial slope,sigma
+O_Subject,c=10,0.103,0.038,NaN,NaN,0.104,0.039,lex3,D2 subject trial slope,sigma
+F,c=100,0.064,0.071,NaN,NaN,0.064,0.071,lex3,D2 subject trial slope,sigma
+O,c=100,0.061,0.003,NaN,NaN,0.061,0.003,lex3,D2 subject trial slope,sigma
+O_Word,c=100,0.001,0.006,NaN,NaN,0.001,0.006,lex3,D2 subject trial slope,sigma
+O_Subject,c=100,0.158,0.034,NaN,NaN,0.158,0.035,lex3,D2 subject trial slope,sigma
+F,c=1000,0.068,0.074,NaN,NaN,0.068,0.074,lex3,D2 subject trial slope,sigma
+O,c=1000,0.061,0.003,NaN,NaN,0.062,0.003,lex3,D2 subject trial slope,sigma
+O_Word,c=1000,0.001,0.006,NaN,NaN,0.001,0.006,lex3,D2 subject trial slope,sigma
+O_Subject,c=1000,0.195,0.033,NaN,NaN,0.195,0.034,lex3,D2 subject trial slope,sigma
+F,adaptive,0.068,0.074,1000.0,1000.0,0.068,0.074,lex3,D2 subject trial slope,sigma
+F,minp,0.119,0.118,100.0,2.0,0.119,0.118,lex3,D2 subject trial slope,sigma
+O,adaptive,0.009,0.001,1.0,1.0,0.009,0.001,lex3,D2 subject trial slope,sigma
+O,minp,0.004,0.002,1.0,1.0,0.004,0.002,lex3,D2 subject trial slope,sigma
+O_Word,adaptive,0.001,0.006,1000.0,1000.0,0.001,0.006,lex3,D2 subject trial slope,sigma
+O_Word,minp,0.003,0.008,10.0,1.0,0.003,0.008,lex3,D2 subject trial slope,sigma
+O_Subject,adaptive,0.076,0.017,1.0,1.0,0.077,0.018,lex3,D2 subject trial slope,sigma
+O_Subject,minp,0.015,0.007,1.0,1.0,0.015,0.007,lex3,D2 subject trial slope,sigma
+F,indicator,0.057,0.049,NaN,NaN,0.057,0.049,lex3,D3 subject trial and length slopes,sigma
+O,indicator,0.184,0.202,NaN,NaN,0.188,0.204,lex3,D3 subject trial and length slopes,sigma
+O_Word,indicator,0.001,0.005,NaN,NaN,0.001,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Subject,indicator,0.356,0.4,NaN,NaN,0.36,0.4,lex3,D3 subject trial and length slopes,sigma
+F,c=1,0.127,0.129,NaN,NaN,0.127,0.129,lex3,D3 subject trial and length slopes,sigma
+O,c=1,0.015,0.005,NaN,NaN,0.015,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Word,c=1,0.005,0.005,NaN,NaN,0.005,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Subject,c=1,0.215,0.082,NaN,NaN,0.216,0.082,lex3,D3 subject trial and length slopes,sigma
+F,c=2,0.07,0.049,NaN,NaN,0.07,0.049,lex3,D3 subject trial and length slopes,sigma
+O,c=2,0.051,0.126,NaN,NaN,0.051,0.126,lex3,D3 subject trial and length slopes,sigma
+O_Word,c=2,0.004,0.006,NaN,NaN,0.004,0.006,lex3,D3 subject trial and length slopes,sigma
+O_Subject,c=2,0.118,0.451,NaN,NaN,0.119,0.452,lex3,D3 subject trial and length slopes,sigma
+F,c=10,0.054,0.052,NaN,NaN,0.054,0.052,lex3,D3 subject trial and length slopes,sigma
+O,c=10,0.07,0.255,NaN,NaN,0.072,0.255,lex3,D3 subject trial and length slopes,sigma
+O_Word,c=10,0.001,0.005,NaN,NaN,0.001,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Subject,c=10,0.318,0.474,NaN,NaN,0.32,0.476,lex3,D3 subject trial and length slopes,sigma
+F,c=100,0.05,0.049,NaN,NaN,0.05,0.049,lex3,D3 subject trial and length slopes,sigma
+O,c=100,0.141,0.21,NaN,NaN,0.143,0.211,lex3,D3 subject trial and length slopes,sigma
+O_Word,c=100,0.001,0.005,NaN,NaN,0.001,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Subject,c=100,0.323,0.414,NaN,NaN,0.326,0.415,lex3,D3 subject trial and length slopes,sigma
+F,c=1000,0.053,0.049,NaN,NaN,0.053,0.049,lex3,D3 subject trial and length slopes,sigma
+O,c=1000,0.168,0.203,NaN,NaN,0.168,0.204,lex3,D3 subject trial and length slopes,sigma
+O_Word,c=1000,0.001,0.005,NaN,NaN,0.001,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Subject,c=1000,0.353,0.403,NaN,NaN,0.353,0.404,lex3,D3 subject trial and length slopes,sigma
+F,adaptive,0.053,0.049,1000.0,1000.0,0.053,0.049,lex3,D3 subject trial and length slopes,sigma
+F,minp,0.105,0.088,100.0,2.0,0.105,0.088,lex3,D3 subject trial and length slopes,sigma
+O,adaptive,0.168,0.089,1000.0,1.0,0.168,0.089,lex3,D3 subject trial and length slopes,sigma
+O,minp,0.034,0.009,1.0,1.0,0.034,0.009,lex3,D3 subject trial and length slopes,sigma
+O_Word,adaptive,0.001,0.005,1000.0,1000.0,0.001,0.005,lex3,D3 subject trial and length slopes,sigma
+O_Word,minp,0.002,0.008,10.0,1.0,0.002,0.008,lex3,D3 subject trial and length slopes,sigma
+O_Subject,adaptive,0.355,0.405,1000.0,1000.0,0.355,0.406,lex3,D3 subject trial and length slopes,sigma
+O_Subject,minp,0.223,0.155,2.0,1.0,0.225,0.155,lex3,D3 subject trial and length slopes,sigma
+F,indicator,0.108,0.171,NaN,NaN,0.108,0.171,lex3,D4 D3 + word native-language slope,sigma
+O,indicator,0.49,0.668,NaN,NaN,0.491,0.67,lex3,D4 D3 + word native-language slope,sigma
+O_Word,indicator,0.222,0.3,NaN,NaN,0.222,0.301,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,indicator,0.458,0.289,NaN,NaN,0.461,0.29,lex3,D4 D3 + word native-language slope,sigma
+F,c=1,0.322,0.266,NaN,NaN,0.322,0.266,lex3,D4 D3 + word native-language slope,sigma
+O,c=1,0.412,0.299,NaN,NaN,0.412,0.299,lex3,D4 D3 + word native-language slope,sigma
+O_Word,c=1,0.177,0.098,NaN,NaN,0.177,0.099,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,c=1,0.456,0.837,NaN,NaN,0.458,0.837,lex3,D4 D3 + word native-language slope,sigma
+F,c=2,0.279,0.183,NaN,NaN,0.279,0.183,lex3,D4 D3 + word native-language slope,sigma
+O,c=2,0.382,0.765,NaN,NaN,0.383,0.765,lex3,D4 D3 + word native-language slope,sigma
+O_Word,c=2,0.181,0.206,NaN,NaN,0.183,0.206,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,c=2,0.249,0.311,NaN,NaN,0.25,0.311,lex3,D4 D3 + word native-language slope,sigma
+F,c=10,0.175,0.193,NaN,NaN,0.175,0.193,lex3,D4 D3 + word native-language slope,sigma
+O,c=10,0.235,0.699,NaN,NaN,0.235,0.699,lex3,D4 D3 + word native-language slope,sigma
+O_Word,c=10,0.134,0.273,NaN,NaN,0.134,0.273,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,c=10,0.444,0.289,NaN,NaN,0.445,0.289,lex3,D4 D3 + word native-language slope,sigma
+F,c=100,0.151,0.171,NaN,NaN,0.151,0.171,lex3,D4 D3 + word native-language slope,sigma
+O,c=100,0.4,0.656,NaN,NaN,0.402,0.656,lex3,D4 D3 + word native-language slope,sigma
+O_Word,c=100,0.184,0.31,NaN,NaN,0.185,0.31,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,c=100,0.507,0.294,NaN,NaN,0.507,0.296,lex3,D4 D3 + word native-language slope,sigma
+F,c=1000,0.143,0.172,NaN,NaN,0.143,0.172,lex3,D4 D3 + word native-language slope,sigma
+O,c=1000,0.466,0.666,NaN,NaN,0.467,0.667,lex3,D4 D3 + word native-language slope,sigma
+O_Word,c=1000,0.211,0.3,NaN,NaN,0.212,0.302,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,c=1000,0.489,0.292,NaN,NaN,0.489,0.292,lex3,D4 D3 + word native-language slope,sigma
+F,adaptive,0.143,0.173,1000.0,1000.0,0.143,0.173,lex3,D4 D3 + word native-language slope,sigma
+F,minp,0.248,0.277,1000.0,100.0,0.248,0.277,lex3,D4 D3 + word native-language slope,sigma
+O,adaptive,0.468,0.669,1000.0,1000.0,0.469,0.67,lex3,D4 D3 + word native-language slope,sigma
+O,minp,0.387,0.458,10.0,1.0,0.387,0.458,lex3,D4 D3 + word native-language slope,sigma
+O_Word,adaptive,0.211,0.3,1000.0,1000.0,0.212,0.302,lex3,D4 D3 + word native-language slope,sigma
+O_Word,minp,0.25,0.174,10.0,1.0,0.25,0.176,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,adaptive,0.493,0.297,1000.0,1000.0,0.493,0.297,lex3,D4 D3 + word native-language slope,sigma
+O_Subject,minp,0.432,0.473,2.0,10.0,0.434,0.473,lex3,D4 D3 + word native-language slope,sigma
+F,indicator,0.398,0.347,NaN,NaN,0.398,0.347,lex3,D1w D1 + word native-language slope,sigma
+O,indicator,0.077,0.035,NaN,NaN,0.078,0.035,lex3,D1w D1 + word native-language slope,sigma
+O_Word,indicator,0.431,0.273,NaN,NaN,0.434,0.274,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,indicator,0.349,0.13,NaN,NaN,0.352,0.13,lex3,D1w D1 + word native-language slope,sigma
+F,c=1,0.196,0.182,NaN,NaN,0.196,0.182,lex3,D1w D1 + word native-language slope,sigma
+O,c=1,0.004,0.001,NaN,NaN,0.004,0.001,lex3,D1w D1 + word native-language slope,sigma
+O_Word,c=1,0.113,0.061,NaN,NaN,0.113,0.061,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,c=1,0.04,0.024,NaN,NaN,0.04,0.024,lex3,D1w D1 + word native-language slope,sigma
+F,c=2,0.411,0.232,NaN,NaN,0.411,0.232,lex3,D1w D1 + word native-language slope,sigma
+O,c=2,0.026,0.011,NaN,NaN,0.027,0.012,lex3,D1w D1 + word native-language slope,sigma
+O_Word,c=2,0.23,0.166,NaN,NaN,0.23,0.167,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,c=2,0.031,0.249,NaN,NaN,0.032,0.249,lex3,D1w D1 + word native-language slope,sigma
+F,c=10,0.339,0.354,NaN,NaN,0.339,0.354,lex3,D1w D1 + word native-language slope,sigma
+O,c=10,0.122,0.037,NaN,NaN,0.123,0.037,lex3,D1w D1 + word native-language slope,sigma
+O_Word,c=10,0.296,0.228,NaN,NaN,0.297,0.228,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,c=10,0.149,0.147,NaN,NaN,0.149,0.149,lex3,D1w D1 + word native-language slope,sigma
+F,c=100,0.416,0.339,NaN,NaN,0.416,0.339,lex3,D1w D1 + word native-language slope,sigma
+O,c=100,0.061,0.035,NaN,NaN,0.062,0.035,lex3,D1w D1 + word native-language slope,sigma
+O_Word,c=100,0.379,0.276,NaN,NaN,0.381,0.277,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,c=100,0.303,0.132,NaN,NaN,0.304,0.132,lex3,D1w D1 + word native-language slope,sigma
+F,c=1000,0.387,0.344,NaN,NaN,0.387,0.344,lex3,D1w D1 + word native-language slope,sigma
+O,c=1000,0.071,0.035,NaN,NaN,0.071,0.035,lex3,D1w D1 + word native-language slope,sigma
+O_Word,c=1000,0.399,0.272,NaN,NaN,0.402,0.273,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,c=1000,0.322,0.13,NaN,NaN,0.322,0.13,lex3,D1w D1 + word native-language slope,sigma
+F,adaptive,0.387,0.344,1000.0,1000.0,0.387,0.344,lex3,D1w D1 + word native-language slope,sigma
+F,minp,0.306,0.273,1.0,1.0,0.306,0.273,lex3,D1w D1 + word native-language slope,sigma
+O,adaptive,0.071,0.022,1000.0,1.0,0.071,0.022,lex3,D1w D1 + word native-language slope,sigma
+O,minp,0.01,0.002,1.0,1.0,0.01,0.002,lex3,D1w D1 + word native-language slope,sigma
+O_Word,adaptive,0.399,0.272,1000.0,1000.0,0.402,0.273,lex3,D1w D1 + word native-language slope,sigma
+O_Word,minp,0.212,0.116,1.0,1.0,0.212,0.116,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,adaptive,0.324,0.134,1000.0,1000.0,0.324,0.134,lex3,D1w D1 + word native-language slope,sigma
+O_Subject,minp,0.069,0.049,2.0,1.0,0.072,0.049,lex3,D1w D1 + word native-language slope,sigma
+F,indicator,0.095,0.114,NaN,NaN,0.095,0.114,lex3,S3 D3 on the speed scale,sigma
+O,indicator,0.281,0.401,NaN,NaN,0.282,0.402,lex3,S3 D3 on the speed scale,sigma
+O_Word,indicator,0.103,0.205,NaN,NaN,0.103,0.205,lex3,S3 D3 on the speed scale,sigma
+O_Subject,indicator,0.487,0.402,NaN,NaN,0.487,0.402,lex3,S3 D3 on the speed scale,sigma
+F,c=1,0.22,0.483,NaN,NaN,0.22,0.483,lex3,S3 D3 on the speed scale,sigma
+O,c=1,0.26,0.396,NaN,NaN,0.26,0.399,lex3,S3 D3 on the speed scale,sigma
+O_Word,c=1,0.376,0.521,NaN,NaN,0.376,0.521,lex3,S3 D3 on the speed scale,sigma
+O_Subject,c=1,0.323,0.614,NaN,NaN,0.323,0.614,lex3,S3 D3 on the speed scale,sigma
+F,c=2,0.116,0.146,NaN,NaN,0.116,0.146,lex3,S3 D3 on the speed scale,sigma
+O,c=2,0.237,0.514,NaN,NaN,0.237,0.515,lex3,S3 D3 on the speed scale,sigma
+O_Word,c=2,0.178,0.312,NaN,NaN,0.178,0.312,lex3,S3 D3 on the speed scale,sigma
+O_Subject,c=2,0.316,0.505,NaN,NaN,0.316,0.505,lex3,S3 D3 on the speed scale,sigma
+F,c=10,0.081,0.114,NaN,NaN,0.081,0.114,lex3,S3 D3 on the speed scale,sigma
+O,c=10,0.387,0.456,NaN,NaN,0.388,0.457,lex3,S3 D3 on the speed scale,sigma
+O_Word,c=10,0.113,0.223,NaN,NaN,0.113,0.223,lex3,S3 D3 on the speed scale,sigma
+O_Subject,c=10,0.738,0.476,NaN,NaN,0.739,0.476,lex3,S3 D3 on the speed scale,sigma
+F,c=100,0.088,0.111,NaN,NaN,0.088,0.111,lex3,S3 D3 on the speed scale,sigma
+O,c=100,0.252,0.417,NaN,NaN,0.253,0.419,lex3,S3 D3 on the speed scale,sigma
+O_Word,c=100,0.121,0.209,NaN,NaN,0.122,0.211,lex3,S3 D3 on the speed scale,sigma
+O_Subject,c=100,0.547,0.405,NaN,NaN,0.549,0.407,lex3,S3 D3 on the speed scale,sigma
+F,c=1000,0.099,0.116,NaN,NaN,0.099,0.116,lex3,S3 D3 on the speed scale,sigma
+O,c=1000,0.279,0.405,NaN,NaN,0.279,0.405,lex3,S3 D3 on the speed scale,sigma
+O_Word,c=1000,0.105,0.205,NaN,NaN,0.106,0.205,lex3,S3 D3 on the speed scale,sigma
+O_Subject,c=1000,0.577,0.399,NaN,NaN,0.577,0.4,lex3,S3 D3 on the speed scale,sigma
+F,adaptive,0.099,0.116,1000.0,1000.0,0.099,0.116,lex3,S3 D3 on the speed scale,sigma
+F,minp,0.156,0.178,10.0,100.0,0.156,0.178,lex3,S3 D3 on the speed scale,sigma
+O,adaptive,0.279,0.408,1000.0,1000.0,0.279,0.408,lex3,S3 D3 on the speed scale,sigma
+O,minp,0.378,0.561,2.0,1.0,0.378,0.565,lex3,S3 D3 on the speed scale,sigma
+O_Word,adaptive,0.105,0.205,1000.0,1000.0,0.106,0.205,lex3,S3 D3 on the speed scale,sigma
+O_Word,minp,0.189,0.292,1000.0,1000.0,0.19,0.292,lex3,S3 D3 on the speed scale,sigma
+O_Subject,adaptive,0.579,0.401,1000.0,1000.0,0.579,0.403,lex3,S3 D3 on the speed scale,sigma
+O_Subject,minp,0.5,0.574,2.0,1000.0,0.5,0.576,lex3,S3 D3 on the speed scale,sigma
+F,indicator,0.105,0.134,NaN,NaN,0.105,0.134,lex3,S4 D4 on the speed scale,sigma
+O,indicator,0.129,0.129,NaN,NaN,0.13,0.129,lex3,S4 D4 on the speed scale,sigma
+O_Word,indicator,0.204,0.174,NaN,NaN,0.204,0.174,lex3,S4 D4 on the speed scale,sigma
+O_Subject,indicator,0.204,0.083,NaN,NaN,0.206,0.083,lex3,S4 D4 on the speed scale,sigma
+F,c=1,0.198,0.433,NaN,NaN,0.198,0.433,lex3,S4 D4 on the speed scale,sigma
+O,c=1,0.022,0.033,NaN,NaN,0.022,0.033,lex3,S4 D4 on the speed scale,sigma
+O_Word,c=1,0.074,0.02,NaN,NaN,0.074,0.02,lex3,S4 D4 on the speed scale,sigma
+O_Subject,c=1,0.019,0.043,NaN,NaN,0.019,0.043,lex3,S4 D4 on the speed scale,sigma
+F,c=2,0.115,0.163,NaN,NaN,0.115,0.163,lex3,S4 D4 on the speed scale,sigma
+O,c=2,0.04,0.09,NaN,NaN,0.041,0.091,lex3,S4 D4 on the speed scale,sigma
+O_Word,c=2,0.121,0.153,NaN,NaN,0.122,0.154,lex3,S4 D4 on the speed scale,sigma
+O_Subject,c=2,0.035,0.049,NaN,NaN,0.035,0.049,lex3,S4 D4 on the speed scale,sigma
+F,c=10,0.069,0.155,NaN,NaN,0.069,0.155,lex3,S4 D4 on the speed scale,sigma
+O,c=10,0.116,0.142,NaN,NaN,0.116,0.142,lex3,S4 D4 on the speed scale,sigma
+O_Word,c=10,0.192,0.211,NaN,NaN,0.192,0.212,lex3,S4 D4 on the speed scale,sigma
+O_Subject,c=10,0.153,0.078,NaN,NaN,0.153,0.078,lex3,S4 D4 on the speed scale,sigma
+F,c=100,0.109,0.137,NaN,NaN,0.109,0.137,lex3,S4 D4 on the speed scale,sigma
+O,c=100,0.136,0.131,NaN,NaN,0.138,0.131,lex3,S4 D4 on the speed scale,sigma
+O_Word,c=100,0.159,0.175,NaN,NaN,0.159,0.175,lex3,S4 D4 on the speed scale,sigma
+O_Subject,c=100,0.178,0.078,NaN,NaN,0.181,0.078,lex3,S4 D4 on the speed scale,sigma
+F,c=1000,0.107,0.137,NaN,NaN,0.107,0.137,lex3,S4 D4 on the speed scale,sigma
+O,c=1000,0.145,0.127,NaN,NaN,0.145,0.128,lex3,S4 D4 on the speed scale,sigma
+O_Word,c=1000,0.187,0.172,NaN,NaN,0.188,0.175,lex3,S4 D4 on the speed scale,sigma
+O_Subject,c=1000,0.226,0.083,NaN,NaN,0.228,0.083,lex3,S4 D4 on the speed scale,sigma
+F,adaptive,0.107,0.137,1000.0,1000.0,0.107,0.137,lex3,S4 D4 on the speed scale,sigma
+F,minp,0.125,0.218,10.0,100.0,0.125,0.218,lex3,S4 D4 on the speed scale,sigma
+O,adaptive,0.145,0.127,1000.0,1000.0,0.145,0.129,lex3,S4 D4 on the speed scale,sigma
+O,minp,0.053,0.064,1.0,1.0,0.053,0.064,lex3,S4 D4 on the speed scale,sigma
+O_Word,adaptive,0.187,0.172,1000.0,1000.0,0.188,0.175,lex3,S4 D4 on the speed scale,sigma
+O_Word,minp,0.153,0.039,1.0,1.0,0.153,0.039,lex3,S4 D4 on the speed scale,sigma
+O_Subject,adaptive,0.227,0.083,1000.0,1000.0,0.229,0.083,lex3,S4 D4 on the speed scale,sigma
+O_Subject,minp,0.045,0.082,1.0,1.0,0.045,0.082,lex3,S4 D4 on the speed scale,sigma

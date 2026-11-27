@@ -1,0 +1,15 @@
+# Numbers of tables/sim-nongauss.tex (projected processes O, O_1, O_2, O_empty; CvM, minimum-p), written by scripts/paper0_nongauss_table.jl
+main grid (n = 250, 1000, 4000; 2000 replicates; 99% band 0.0374 to 0.0626), cells per law: 30
+  gauss   all 0.0420 to 0.0620 (rounded 0.042 to 0.062); single 0.0480 to 0.0590 (rounded 0.048 to 0.059); crossed 0.0445 to 0.0620 (rounded 0.045 to 0.062); finite 0.0420 to 0.0525 (rounded 0.042 to 0.053); outside the band 0; largest |z| 2.46
+  t5      all 0.0415 to 0.0620 (rounded 0.042 to 0.062); single 0.0485 to 0.0555 (rounded 0.049 to 0.056); crossed 0.0415 to 0.0550 (rounded 0.042 to 0.055); finite 0.0415 to 0.0620 (rounded 0.042 to 0.062); outside the band 0; largest |z| 2.46
+  chisq4  all 0.0390 to 0.0615 (rounded 0.039 to 0.062); single 0.0460 to 0.0590 (rounded 0.046 to 0.059); crossed 0.0390 to 0.0610 (rounded 0.039 to 0.061); finite 0.0465 to 0.0615 (rounded 0.047 to 0.062); outside the band 0; largest |z| 2.36
+  hetero  all 0.0460 to 0.1025 (rounded 0.046 to 0.103); single 0.0530 to 0.1015 (rounded 0.053 to 0.102); crossed 0.0480 to 0.0610 (rounded 0.048 to 0.061); finite 0.0460 to 0.1025 (rounded 0.046 to 0.103); outside the band 5 (single/O/n=1000 0.0655, single/O/n=4000 0.1015, finite/O_1/n=1000 0.0705, finite/O/n=4000 0.0820, finite/O_1/n=4000 0.1025); largest |z| 10.77
+t5 and chisq4 together: 60 cells, 0.0390 to 0.0620 (rounded 0.039 to 0.062), outside the band 0
+unequal variance, single, O: n=250 0.0530 (0.053; 2000 replicates), n=1000 0.0655 (0.066; 2000 replicates), n=4000 0.1015 (0.102; 2000 replicates), n=16000 0.3130 (0.313; 1000 replicates)
+unequal variance, finite, O: n=250 0.0510 (0.051; 2000 replicates), n=1000 0.0540 (0.054; 2000 replicates), n=4000 0.0820 (0.082; 2000 replicates), n=16000 0.2290 (0.229; 1000 replicates)
+unequal variance, finite, O_1: n=250 0.0575 (0.058; 2000 replicates), n=1000 0.0705 (0.071; 2000 replicates), n=4000 0.1025 (0.103; 2000 replicates), n=16000 0.3100 (0.310; 1000 replicates)
+unequal variance, single, O0: n=250 0.0580 (0.058; 2000 replicates), n=1000 0.0600 (0.060; 2000 replicates), n=4000 0.0545 (0.055; 2000 replicates), n=16000 0.0480 (0.048; 1000 replicates)
+unequal variance, finite, O0: n=250 0.0555 (0.056; 2000 replicates), n=1000 0.0540 (0.054; 2000 replicates), n=4000 0.0480 (0.048; 2000 replicates), n=16000 0.0620 (0.062; 1000 replicates)
+unequal variance, finite, O_2: n=250 0.0460 (0.046; 2000 replicates), n=1000 0.0485 (0.049; 2000 replicates), n=4000 0.0545 (0.055; 2000 replicates), n=16000 0.0540 (0.054; 1000 replicates)
+unequal variance, crossed design, every process (n = 250, 1000, 4000): 0.0480 to 0.0610 (rounded 0.048 to 0.061); O_empty of the three designs, main grid: 0.0480 to 0.0600 (rounded 0.048 to 0.060); O_empty with the two rows at n = 16000: 0.0480 to 0.0620 (rounded 0.048 to 0.062)
+unequal variance: O_empty, the second-factor process O_2 and every process of the crossed design, all rows of the table: 24 cells, 0.0460 to 0.0620 (rounded 0.046 to 0.062); outside the band of their replicates: 0

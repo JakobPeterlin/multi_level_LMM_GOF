@@ -1,0 +1,41 @@
+set,model,weights,KS,CvM,blocks,df,r
+main,D1 random intercepts,indicator,0.07,0.034,1634,1544,1555
+main,D1 random intercepts,c=1,0.017,0.01,1634,1544,1555
+main,D1 random intercepts,c=2,0.044,0.02,1634,1544,1555
+main,D1 random intercepts,c=10,0.062,0.033,1634,1544,1555
+main,D1 random intercepts,c=100,0.075,0.033,1634,1544,1555
+main,D1 random intercepts,c=1000,0.069,0.034,1634,1544,1555
+main,D1 random intercepts,adaptive,0.07,0.034,1634,1544,1555
+main,D1 random intercepts,minp,0.034,0.018,1634,1544,1555
+main,D2 + subject trial slope,indicator,0.019,0.016,1634,1532,1535
+main,D2 + subject trial slope,c=1,0.006,0.004,1634,1532,1535
+main,D2 + subject trial slope,c=2,0.016,0.007,1634,1532,1535
+main,D2 + subject trial slope,c=10,0.023,0.014,1634,1532,1535
+main,D2 + subject trial slope,c=100,0.021,0.015,1634,1532,1535
+main,D2 + subject trial slope,c=1000,0.017,0.016,1634,1532,1535
+main,D2 + subject trial slope,adaptive,0.017,0.016,1634,1532,1535
+main,D2 + subject trial slope,minp,0.013,0.006,1634,1532,1535
+main,D3 + subject length slope,indicator,0.016,0.011,1634,1516,1516
+main,D3 + subject length slope,c=1,0.005,0.004,1634,1516,1516
+main,D3 + subject length slope,c=2,0.015,0.004,1634,1516,1516
+main,D3 + subject length slope,c=10,0.017,0.011,1634,1516,1516
+main,D3 + subject length slope,c=100,0.016,0.011,1634,1516,1516
+main,D3 + subject length slope,c=1000,0.016,0.011,1634,1516,1516
+main,D3 + subject length slope,adaptive,0.016,0.011,1634,1516,1516
+main,D3 + subject length slope,minp,0.013,0.006,1634,1516,1516
+trimmed,D3 + subject length slope,indicator,0.093,0.036,1559,1438,1438
+trimmed,D3 + subject length slope,c=1,0.058,0.041,1559,1438,1438
+trimmed,D3 + subject length slope,c=2,0.038,0.024,1559,1438,1438
+trimmed,D3 + subject length slope,c=10,0.108,0.032,1559,1438,1438
+trimmed,D3 + subject length slope,c=100,0.095,0.036,1559,1438,1438
+trimmed,D3 + subject length slope,c=1000,0.105,0.036,1559,1438,1438
+trimmed,D3 + subject length slope,adaptive,0.105,0.036,1559,1438,1438
+trimmed,D3 + subject length slope,minp,0.069,0.035,1559,1438,1438
+inverse,S3 + subject length slope,indicator,0.06,0.081,1634,1516,1516
+inverse,S3 + subject length slope,c=1,0.088,0.105,1634,1516,1516
+inverse,S3 + subject length slope,c=2,0.071,0.054,1634,1516,1516
+inverse,S3 + subject length slope,c=10,0.036,0.083,1634,1516,1516
+inverse,S3 + subject length slope,c=100,0.047,0.082,1634,1516,1516
+inverse,S3 + subject length slope,c=1000,0.059,0.082,1634,1516,1516
+inverse,S3 + subject length slope,adaptive,0.059,0.082,1634,1516,1516
+inverse,S3 + subject length slope,minp,0.069,0.087,1634,1516,1516

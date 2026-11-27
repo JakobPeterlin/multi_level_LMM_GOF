@@ -1,0 +1,4 @@
+reference stored/data/exp_pro/remlRS/rejection_rates.csv (cells with the same replicate count):
+  new normalisation: 4096 common cells; singular share equal in 4096; F (computed in the cheap cells only) identical in 576 of 576 (max |Δ| 0); O-type cells 3520, identical 2108, max |Δ| 0.009, median |Δ| 0
+  old normalisation recomputed in this run (p_sigma), every process: 4096 of 4096 cells identical to the reference (O-type 3520 of 3520); max |Δ| 0
+  cells of this run with fewer replicates than the reference: 0

@@ -1,0 +1,159 @@
+%% Residual-process goodness-of-fit tests for linear mixed models with
+%% several levels of random effects. Springer Nature template (sn-jnl),
+%% author-year references (sn-basic bibliography style) as the Springer journal template provides.
+\RequirePackage{xr-hyper}
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+%% Packages. The class loads geometry, hyperref and natbib itself.
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs}
+\usepackage{graphicx,xcolor,textcomp}
+\usepackage{bm,booktabs,multirow,array,enumitem}
+\usepackage{algorithm,algpseudocode,float}
+\usepackage[title]{appendix}
+\usepackage{placeins}
+\hypersetup{hidelinks,pdftitle={Asymptotic calibration of projected residual processes in multilevel linear mixed models},pdfauthor={Jakob Peterlin}}
+\graphicspath{{figures/}}
+
+%% Theorem environments (class styles).
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+%% Macros shared with the supplement (the same as myMathCommands.tex, which
+%% supplement.tex reads).
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% Auto-sized parentheses
+\newcommand{\fun}[1]{\left(#1\right)}
+\newcommand{\ldo}[1]{\left(#1\right)}
+
+% Indicator function used in the empirical-process definitions
+\newcommand{\sfun}[2]{\mathbf{1}\left\{#1 \le #2\right\}}
+
+% Variance operator
+\DeclareMathOperator{\VAR}{var}
+\newcommand{\Var}[1]{\VAR\fun{#1}}
+
+% Probability operators
+\DeclareMathOperator{\EE}{E}
+\DeclareMathOperator{\COV}{cov}
+\newcommand{\E}[1]{\EE\left[#1\right]}
+\newcommand{\Cov}[1]{\COV\left(#1\right)}
+
+% Norms and linear-algebra notation
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\col}{col}
+
+\newcommand{\assumptionheading}[1]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\noindent}
+\newcommand{\Sigf}[2]{\bm{\sigma}_{\lambda}\!\left(#1,#2\right)}
+\newcommand{\sigf}[1]{\sigma_{\lambda}\!\left(#1\right)}
+\newcommand{\wconv}{\rightsquigarrow}
+\newcommand{\convP}{\overset{p}{\longrightarrow}}
+\newcommand{\Prs}{\Pr\nolimits_{\#}}
+\newcommand{\Es}{\EE\nolimits_{\#}}
+\newcommand{\Pro}{\Pr\nolimits^{*}}
+\newcommand{\Eo}{\EE\nolimits^{*}}
+\newcommand{\BL}{\mathrm{BL}_1}
+\newcommand{\Tks}{T_{\mathrm{KS}}}
+\newcommand{\Tcvm}{T_{\mathrm{CvM}}}
+\newcommand{\lab}{\mathcal{A}}
+\newcommand{\Dn}{\mathcal{D}_n}
+\newcommand{\bT}{\mathsf{T}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\pdfstringdefDisableCommands{\def\lambda{lambda}\def\rho{rho}\def\bm#1{#1}\def\mathcal#1{#1}\def\#{secondary}}
+
+%% Alt-text minipages of the source figures are not used in this version.
+\newcommand{\figalt}[1]{}
+
+
+\externaldocument[S-]{supplement}
+
+\begin{document}
+
+\title[Projected residual processes in multilevel mixed models]{Asymptotic calibration of projected residual processes in multilevel linear mixed models}
+
+\author*[1]{\fnm{Jakob} \sur{Peterlin}}\email{jakob.peterlin@mf.uni-lj.si}
+\affil*[1]{\orgdiv{Institute for Biostatistics and Medical Informatics}, \orgname{Faculty of Medicine, University of Ljubljana}, \orgaddress{\street{Vrazov trg 2}, \city{Ljubljana}, \postcode{1000}, \country{Slovenia}}}
+
+\abstract{A cumulative residual test checks a fitted regression model: residuals are added up in the order of a fitted prediction, and their path is compared with paths simulated under the model. A path that stands out indicates lack of fit and shows where it occurs. For linear mixed models the large-sample theory covers one grouping factor and simulates by perturbing independent groups. With nested or crossed factors such groups may be few or absent. We therefore project residuals off all fixed and random design columns, and order the observations by the fixed prediction alone or with predicted random effects added. The ordering determines what a test can detect and what its calibration requires. Along the fixed prediction the test is sensitive to the mean; for smooth weights and under conditions on design and fit, it is valid for independent errors, Gaussian or not, with simulated paths from fresh draws of any standardised law. In balanced designs with complete repeated profiles, one multiplier per profile keeps it valid for any covariance within a profile. Orderings that include random effects can reveal an omitted random slope; there we assume Gaussian errors, and Gaussian draws are valid in any design as the residual dimension grows. In simulations with nested and crossed factors, the tests rejected 4.2--5.7\% of null samples at the 5\% level; an omitted quadratic term was detected best along the fixed prediction and an omitted subject slope along the subject ordering. Crossed lexical-decision data illustrate the tests.}
+
+\keywords{Cumulative residual process, Crossed random effects, Goodness of fit, Linear mixed model, Multiplier bootstrap, Weak convergence}
+
+\pacs[MSC Classification]{62J10, 62G10, 62F03, 62E20}
+
+\maketitle
+
+\input{sections/intro.tex}
+\input{sections/model.tex}
+\input{sections/fixed-order.tex}
+\input{sections/unit-reference.tex}
+\input{sections/theory.tex}
+\input{sections/detection.tex}
+\input{sections/simulations.tex}
+\FloatBarrier
+\input{sections/application.tex}
+\input{sections/discussion.tex}
+\backmatter
+\bmhead{Supplementary information}
+The Supplementary Information, cited with the prefix S, contains the
+proofs, the simulation protocol and the tables of the application
+(Section~\ref{S-sec:si-simulations}), and the Lean formalisation of
+the proofs (Section~\ref{S-sec:si-lean}).
+\bmhead{Acknowledgements}
+The author thanks Nata\v{s}a Kej\v{z}ar and Rok Blagus, the co-authors of
+\citet{LMMpaper}, for discussions that shaped the processes studied here.
+
+\section*{Statements and Declarations}
+\bmhead{Funding}
+This work was supported by the Slovenian Research and Innovation Agency
+(ARIS; programme P3-0154).
+
+\bmhead{Conflict of interest}
+The author has no competing interests to declare that are relevant to the
+content of this article.
+
+\bmhead{Data availability}
+The lexical decision data \texttt{lexdec} are distributed in the R package
+\texttt{languageR}, version 1.6 \citep{languageR}, under the GNU General
+Public License; the files read by the analysis, with checksums and source
+address, are in the \texttt{simulations/} directory of the repository
+named below. Simulated data
+are reproducible from the recorded seeds.
+
+\bmhead{Code availability}
+The code is available at
+\url{https://github.com/JakobPeterlin/multi_level_LMM_GOF}. Its
+\texttt{simulations/} directory contains the
+implementation of the tests (Julia package \texttt{GOFLMM} 0.1.0), the
+pinned Julia 1.12 environment, and the scripts and summarised results.
+The repeated-profile experiments and Figure~\ref{fig:intro-projection} use base R. The \texttt{lean/} directory contains the Lean~4 project with its
+check script (Section~\ref{S-sec:si-lean}).
+
+\bmhead{Use of large language models}
+Large language models were used in the preparation of this work in 2026:
+OpenAI's Astra and Sol and Anthropic's Claude Opus and Claude Fable.
+They assisted in drafting and editing the text, in developing and checking
+the proofs, in writing the simulation and analysis code, and in writing the
+Lean formalisation of the proofs described in Section~\ref{sec:lean} and
+the Supplementary Information, Section~\ref{S-sec:si-lean}; the formal
+verification itself is performed by the Lean proof checker, not by a
+language model, and no numerical result depends on the formalisation. The author is responsible for the content of the manuscript.
+
+\bmhead{Author contributions}
+Single author.
+
+\bmhead{Ethics approval, consent and materials availability}
+Not applicable.
+
+\bibliography{refs}
+\end{document}

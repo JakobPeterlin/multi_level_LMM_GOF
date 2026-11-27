@@ -1,0 +1,272 @@
+\section{Model, processes and tests}
+\label{sec:model}
+
+\subsection{The model}
+The design $\mathcal D_n$ records the covariates and group memberships;
+we treat it as given. The working Gaussian likelihood for maximum
+likelihood (ML) or restricted maximum likelihood (REML) uses
+\begin{equation}
+ \bm y=\bm X\bm\beta+\sum_{l=1}^L\bm Z_l\bm b_l+\bm\epsilon,
+ \qquad \bm b_l\sim N(\bm0,\sigma^2\bm\Lambda_l),\qquad
+ \bm\epsilon\sim N(\bm0,\sigma^2\bm I),
+ \label{eq:model-main}
+\end{equation}
+with independent terms, $\sigma>0$ and $\bm\Lambda_l=\bm I_{m_l}\otimes\bm
+D_l$, $\bm D_l\succeq0$. Here $\bm X\in\R^{n\times p}$ has full column rank;
+grouping factor $l$ has $m_l$ groups and $k_l$ random coefficients per
+group, with covariance $\sigma^2\bm D_l$, and $\bm Z_l\in\R^{n\times m_lk_l}$
+is its design. The numbers $L$, $p$ and $k_1,\ldots,k_L$ are fixed, the
+group counts may grow with $n$ or stay fixed, and the factors may be nested
+or crossed in any way. Let $\bm Z=[\bm Z_1,\ldots,\bm Z_L]$ and, for a set
+$S$ of factors ($\bm C_\varnothing=\bm0$),
+\begin{equation}
+ \bm R=\bm I-[\bm X,\bm Z][\bm X,\bm Z]^+,\quad
+ \bm C_S=\sum_{l\in S}\bm Z_l\bm\Lambda_l\bm Z_l^{\mathsf T},\quad
+ \bm V=\bm I+\bm C_{\{1,\ldots,L\}},\quad
+ \bm H_S=\bm C_S\bm V^{-1},
+ \label{eq:matrices-main}
+\end{equation}
+where $^+$ denotes the Moore--Penrose inverse. We call
+$\col[\bm X,\bm Z]$, the span of the fixed and random-effect design
+columns, the \emph{fitted span}. Thus $\sigma^2\bm V$ is the covariance of
+$\bm y$ and $\bm R$ the orthogonal projection onto the orthogonal
+complement of the fitted span, so that $\bm R\bm X=\bm0$,
+$\bm R\bm Z=\bm0$ and $\bm R\bm H_S=\bm0$. With $\bm e=\bm y-\bm X\bm\beta$,
+the vector $\bm H_S\bm e$ is the contribution of the factors in $S$ to the
+best linear unbiased prediction (BLUP) \citep{Robinson91}, and
+$\bm R\bm e=\bm R\bm\epsilon$ contains neither fixed nor random effects. We
+assume $r=\rank\bm R>0$. Model \eqref{eq:model-main} is the working model
+of the fit. Section~\ref{sec:fixed-order} needs less: independent errors
+that need not be Gaussian, and a random component that lies in the fitted
+span.
+
+\subsection{The projected processes}
+A process accumulates \emph{marks}, one per observation, in the order given
+by \emph{ordering values}. For a set $S$ of factors the process $O_S$
+orders by the fixed prediction plus the predicted contribution of the
+factors in $S$, and its marks are the residuals projected by $\bm R$. At
+the true parameters,
+\begin{equation}
+ \bm y^{O_S}=\bm X\bm\beta+\bm H_S\bm e,\qquad
+ \bm e^{O}=\sigma^{-1}\bm R\bm e,
+ \label{eq:orderings-main}
+\end{equation}
+and the \emph{oracle process}, a theoretical benchmark, is
+\begin{equation}
+ W_n^a(t)=n^{-1/2}\bm\sigma_\lambda(\bm y^a,t)^{\mathsf T}\bm e^{O},
+ \qquad t\in\R,\quad a=O_S .
+ \label{eq:processes-main}
+\end{equation}
+Here $\lambda\in(0,\infty]$ is the smoothing \emph{scale},
+$\sigma_\lambda(x)=1$ for $x\le0$,
+$1-10(\lambda x)^3+15(\lambda x)^4-6(\lambda x)^5$ for $0<x<1/\lambda$ and
+$0$ for $x\ge1/\lambda$, with $\sigma_\infty(x)=1\{x\le0\}$, is the quintic
+weight of \citet{LMMpaper}, and $\bm\sigma_\lambda(\bm v,t)$ is the vector
+with coordinates $\sigma_\lambda(v_i-t)$. With indicator weights
+($\lambda=\infty$) the process is $n^{-1/2}$ times the sum of the marks of
+the observations ordered at or below the threshold $t$; a finite scale
+lets each mark enter gradually over a window of width $1/\lambda$. The
+\emph{primary process}, computed from the data as in \citet{LMMpaper}, is
+\begin{equation}
+ \widehat W_n^a(t)=n^{-1/2}\bm\sigma_\lambda(\widehat{\bm y}^a,t)^{\mathsf T}
+ \widehat{\bm e},\qquad
+ \widehat{\bm y}^{O_S}=\bm X\widehat{\bm\beta}+\sum_{l\in S}\bm Z_l\widehat{\bm b}_l,
+ \qquad
+ \widehat{\bm e}=\frac{\bm R\bm y}{\widetilde\sigma},
+ \label{eq:fitted-process-main}
+\end{equation}
+where $\widetilde\sigma=\|\bm R\bm y\|/\sqrt r$, hats denote ML estimates,
+or REML covariance estimates with their generalised least squares (GLS)
+fixed effects, and
+$\widehat{\bm b}_l=\widehat{\bm\Lambda}_l\bm Z_l^{\mathsf T}
+\widehat{\bm V}^{-1}(\bm y-\bm X\widehat{\bm\beta})$ are the predicted random
+effects of factor $l$. A \emph{path} is a process as a function of $t$.
+
+All processes share the \emph{primary marks} $\widehat{\bm e}$ and differ
+only in the ordering. We call $\bm X\widehat{\bm\beta}$ the
+\emph{fixed-prediction ordering} and $O_\varnothing$ the fixed-prediction
+process; an ordering with $S\ne\varnothing$ is a \emph{random-effect
+ordering}. We write $O=O_{\{1,\ldots,L\}}$ for all factors together and
+$O_l=O_{\{l\}}$ for factor $l$ alone. With subjects crossed with items,
+for example, $O_{\rm subj}$ orders by the fixed prediction plus the
+predicted subject effects.
+
+Projecting off $\bm Z$ alone, as in the one-factor construction, would
+leave $(\bm I-\bm Z\bm Z^+)\bm X(\bm\beta-\widehat{\bm\beta})$ in the fitted
+residual. Including $\bm X$ in the projection removes that estimation term
+at every sample size. Since $\bm R\bm X=\bm0$ and $\bm R\bm Z=\bm0$, the
+primary marks are $\bm R\bm\epsilon/\widetilde\sigma$: they depend on no
+fitted parameter, and their squared length is exactly $r$. The square of
+the \emph{residual standard deviation} $\widetilde\sigma$,
+$\widetilde\sigma^2=\bm y^{\mathsf T}\bm R\bm y/r$, is the residual mean
+square of the least-squares fit of $\bm y$ on $[\bm X,\bm Z]$, which is
+unbiased for $\sigma^2$ whatever the random effects. With random intercepts
+only, the mark of an observation is roughly its residual centred within its
+groups.
+
+A process is \emph{degenerate} when its weight vectors
+$\bm\sigma_\lambda(\widehat{\bm y}^a,t)$ lie in the fitted span, so that
+its paths vanish identically. This happens when the ordering is constant on
+sets of observations whose indicators lie in that span: the groups of a
+factor with a random intercept, as with group-level covariates only, or the
+observations of one group at one value of a binary covariate that has a
+random slope. With $\bm L_a$ the indicator matrix of the blocks of tied
+ordering values, the process is degenerate at every scale when
+$\mathrm{df}_a=\rank(\bm R\bm L_a)=0$. The computed paths are then rounding
+errors that still give a Monte Carlo $p$-value, and an untestable model is
+not thereby confirmed; Algorithm~\ref{alg:test} checks this.
+
+\subsection{Secondary processes}
+\label{sec:secondary}
+A secondary process keeps the fitted ordering and scale and replaces the
+primary marks by simulated ones. We use three constructions
+(Table~\ref{tab:constructions}). For \emph{fresh draws}, generate for each
+draw $b=1,\ldots,B$ an independent vector $\bm\xi_b$ whose coordinates are
+independent and identically distributed (iid) with mean zero and variance
+one, and put
+\begin{equation}
+ \widehat W_{n,b}^{a\#}(t)=n^{-1/2}
+ \bm\sigma_\lambda(\widehat{\bm y}^a,t)^{\mathsf T}\bm R\bm\xi_b .
+ \label{eq:secondary-main}
+\end{equation}
+Standard normal coordinates give \emph{Gaussian draws}; random signs are
+another choice. A \emph{rotation} is a Gaussian draw normalised to the
+length of the primary marks,
+\begin{equation}
+ \sqrt r\,\bm R\bm\xi_b/\|\bm R\bm\xi_b\|,\qquad
+ \bm\xi_b\sim N(\bm0,\bm I),
+ \label{eq:exact-draw-main}
+\end{equation}
+used as the marks in \eqref{eq:secondary-main}. Under Gaussian errors it
+reproduces the conditional law of the primary marks exactly. The exact
+test that it gives is the subject of the companion paper
+\citep{exactpaper}; here it is the benchmark for Gaussian draws
+(Section~\ref{sec:exact-link}). \emph{Unit multipliers}
+(Section~\ref{sec:unit-reference}) do not generate new marks: they
+multiply the observed contribution of each unit of observations by one
+random draw.
+
+\begin{table}[tb]
+\caption{The three constructions of secondary processes and where each
+is proved valid; the multipliers $\xi_{b,U}$ of the units $U$ are iid with
+mean zero and variance one.}
+\label{tab:constructions}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.47\textwidth}@{}}
+\toprule
+Construction & Secondary marks & Proved valid for\\
+\midrule
+Fresh draws & $\bm R\bm\xi_b$
+ & $O_\varnothing$ with smooth weights under independent errors
+ (Theorem~\ref{thm:fixed-path}); Gaussian draws for every $O_S$ under
+ Gaussian errors (Theorem~\ref{thm:gauss-path},
+ Proposition~\ref{prop:gaussian-O-main})\\
+Rotations & $\sqrt r\,\bm R\bm\xi_b/\|\bm R\bm\xi_b\|$
+ & every $O_S$ under Gaussian errors, exactly at every sample size; the
+ benchmark for Gaussian draws\\
+Unit multipliers & $\bm R\bm g_b/\widetilde\sigma$,
+ $(\bm g_b)_U=\xi_{b,U}(\bm R\bm y)_U$
+ & $O_\varnothing$ with complete repeated profiles, any covariance within
+ a profile (Theorem~\ref{thm:whole-profile}); with a leverage correction,
+ every $O_S$ under Gaussian errors
+ (Proposition~\ref{prop:gauss-unit})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistics, $p$-values and the minimum-$p$ rule}
+\label{sec:pvalues}
+The Kolmogorov--Smirnov (KS) and root CvM statistics evaluate a path at
+the fitted ordering values, which we call the \emph{fitted grid},
+\begin{equation}
+ T_{{\rm KS},n}(W)=\max_i|W(\widehat y_i^a)|,\qquad
+ T_{{\rm CvM},n}(W)=\Bigl\{n^{-1}\textstyle\sum_iW(\widehat y_i^a)^2\Bigr\}^{1/2}.
+ \label{eq:statistics-main}
+\end{equation}
+KS records the largest absolute excursion. Observations with equal
+ordering values are kept together.
+With the statistic $T_0$ of the primary process and $T_1,\ldots,T_B$ of the
+secondary processes, the Monte Carlo $p$-value is
+\begin{equation}
+ \widehat p=\Bigl\{1+\textstyle\sum_{b=1}^B1\{T_b\ge T_0\}\Bigr\}/(B+1).
+ \label{eq:mc-main}
+\end{equation}
+Small $\lambda$ emphasises broad patterns, large $\lambda$ local variation.
+For each process let $I_n$ be the range between the 5th and 95th
+percentiles of its fitted ordering values and use the relative scales
+$\lambda=c/I_n$ with $c\in\mathcal C=\{1,2,10,100,1000\}$, so that $c=1$
+smooths over most of the range and $c=1000$ is close to indicator weights,
+which are reported alongside.
+
+Which scale shows a departure is not known in advance. We take the smallest
+$p$-value over the scales and calibrate that minimum with the same draws,
+the single-step minimum-$p$ adjustment of \citet{WestfallYoung1993};
+\citet{LMMpaper} maximised standardised statistics instead. A
+\emph{column} is a combination of a process, a scale and a statistic, and
+a \emph{row} collects the statistics of one process over the columns:
+row $b=0$ is the \emph{primary row} and rows
+$b=1,\ldots,B$ are the secondary rows. With $T_{bc}$ the statistic of
+row $b$ in column $c$,
+\begin{equation}
+ p_{bc}=\frac{\sum_{b'=0}^B1\{T_{b'c}\ge T_{bc}\}}{B+1},\qquad
+ M_b=\min_{c\in\mathcal C}p_{bc},\qquad
+ \widehat p_{\min}=\frac{\sum_{b=0}^B1\{M_b\le M_0\}}{B+1}.
+ \label{eq:minp-main}
+\end{equation}
+Each secondary row repeats the selection made for the primary row. The
+columns may be the five scales of one process, or any prespecified set of
+processes, scales and statistics; one draw then serves every column of
+its row, and the construction must reproduce the joint law across the
+columns. The following bound is the standard validity result for Monte
+Carlo tests \citep{Barnard1963,Hemerik2018}, with a lower bound for the
+ties that the minimisation creates; exchangeability of the rows means that
+permuting the row labels leaves their joint law unchanged.
+
+\begin{proposition}[Rank bounds for the minimum-$p$ rule]
+\label{prop:finite-rank-main}
+Let $N=B+1$, let $\mathcal C$ be any fixed set of $J\ge1$ columns and
+$k_\alpha=\lfloor\alpha N\rfloor$ for
+$0<\alpha<1$. If the $N$ rows $(T_{bc})_{c\in\mathcal C}$, $b=0,\ldots,B$,
+are exchangeable, then $\Pr(\widehat p_{\min}\le\alpha)\le k_\alpha/N$. If,
+in addition, the $N$ statistics of each column are pairwise distinct almost
+surely, then
+$\max\{0,(k_\alpha+1-J)/N\}\le\Pr(\widehat p_{\min}\le\alpha)\le k_\alpha/N$.
+No independence between columns is required.
+\end{proposition}
+
+For $B=999$ and five scales the bounds are $[0.046,0.050]$ at
+$\alpha=0.05$ when the columns have no ties. The same bounds hold in the
+limit if the primary row and the conditional law of a secondary row
+converge to the same deterministic law with continuous marginals. For
+$B_n\to\infty$ the minimum-$p$ value then tends in law to uniformity
+(Supplementary Proposition~\ref{S-prop:joint-statistic-ranks}).
+
+\paragraph{Choosing the construction.}
+Table~\ref{tab:constructions} and step~3 of Algorithm~\ref{alg:test} give
+the choice. Under Gaussian errors we use Gaussian draws, valid for every
+ordering once the residual rank $r$ is large; the rotation test is
+exact at every $r$ and preferable when $r$ is small. Without Gaussian errors, fresh draws serve the fixed-prediction
+ordering under independent errors, and profile multipliers when the
+covariance within profiles is unknown. A joint test needs one
+construction that is justified for all its columns. Our main test is
+root CvM with the minimum-$p$ rule over the five relative scales. The
+projection requires one factorisation of $[\bm X,\bm Z]$.
+
+\begin{algorithm}[tb]
+\caption{The test on the fitted grid}\label{alg:test}
+\begin{algorithmic}[1]
+\State Fit the model. Compute $\bm R\bm y$, $\widetilde\sigma$, the chosen
+orderings and their scales. If $\bm R\bm y=\bm0$ there is no test.
+\State Drop orderings with $\rank(\bm R\bm L_a)=0$. Compute the primary
+row from \eqref{eq:fitted-process-main}.
+\State Generate $B$ secondary rows: Gaussian draws
+\eqref{eq:secondary-main} under Gaussian errors, or their rotations
+\eqref{eq:exact-draw-main} when $r$ is small; fresh draws for smooth
+fixed-prediction columns under independent errors
+(Theorem~\ref{thm:fixed-path}); or profile multipliers \eqref{eq:scores}
+(Theorem~\ref{thm:whole-profile}). Share each draw across columns.
+\State Rank the primary row by \eqref{eq:mc-main} or by the minimum-$p$
+rule \eqref{eq:minp-main}. Plot the primary path with secondary paths.
+\end{algorithmic}
+\end{algorithm}

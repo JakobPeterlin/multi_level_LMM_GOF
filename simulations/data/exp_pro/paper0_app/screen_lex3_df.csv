@@ -1,0 +1,22 @@
+set,model,method,process,blocks,df,maxeig
+lex3,D1 intercepts,ML,O,1659,1555,NaN
+lex3,D1 intercepts,ML,O_Word,1634,1544,0.9977559265526124
+lex3,D1 intercepts,ML,O_Subject,1659,1555,NaN
+lex3,D2 subject trial slope,ML,O,1659,1535,NaN
+lex3,D2 subject trial slope,ML,O_Word,1634,1532,0.9999862533486268
+lex3,D2 subject trial slope,ML,O_Subject,1659,1535,NaN
+lex3,D3 subject trial and length slopes,ML,O,1659,1516,NaN
+lex3,D3 subject trial and length slopes,ML,O_Word,1634,1516,0.9999282429298153
+lex3,D3 subject trial and length slopes,ML,O_Subject,1659,1516,NaN
+lex3,D4 D3 + word native-language slope,ML,O,1659,1439,NaN
+lex3,D4 D3 + word native-language slope,ML,O_Word,1634,1439,0.9999275578736093
+lex3,D4 D3 + word native-language slope,ML,O_Subject,1659,1439,NaN
+lex3,D1w D1 + word native-language slope,ML,O,1659,1478,NaN
+lex3,D1w D1 + word native-language slope,ML,O_Word,1634,1467,0.9977554855192817
+lex3,D1w D1 + word native-language slope,ML,O_Subject,1659,1478,NaN
+lex3,S3 D3 on the speed scale,ML,O,1659,1516,NaN
+lex3,S3 D3 on the speed scale,ML,O_Word,1634,1516,0.9999282429298155
+lex3,S3 D3 on the speed scale,ML,O_Subject,1659,1516,NaN
+lex3,S4 D4 on the speed scale,ML,O,1659,1439,NaN
+lex3,S4 D4 on the speed scale,ML,O_Word,1634,1439,0.9999275578736083
+lex3,S4 D4 on the speed scale,ML,O_Subject,1659,1439,NaN

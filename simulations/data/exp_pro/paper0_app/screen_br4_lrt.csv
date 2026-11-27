@@ -1,0 +1,2 @@
+set,model0,model1,stat,ddof,ref,p
+br4,M2 subject trial slope,B50 M2 + subject-block intercepts (50),303.48048012183244,1,mix chi2_0/chi2_1,2.8739307484895483e-68

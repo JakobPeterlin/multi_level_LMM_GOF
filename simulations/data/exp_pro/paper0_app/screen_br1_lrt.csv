@@ -1,0 +1,3 @@
+set,model0,model1,stat,ddof,ref,p
+br1,M1 intercepts,M2 subject trial slope,520.42266056062,2,mix chi2_1/chi2_2,5.076064092147227e-114
+br1,M2 subject trial slope,"M3 subject slopes trial, len, freq",68.63810480767825,7,mix chi2_2/chi2_3,4.799362943852954e-15

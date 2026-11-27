@@ -1,0 +1,225 @@
+\section{Auxiliary lemmas}
+\label{app:lemmas}
+
+The proof of Theorem~\ref{thm:power} bounds the supremum of a
+secondary process from Gaussian draws by a chaining bound that needs only the modulus of
+Lemma~\ref{lem:modulus} (Lemmas~\ref{lem:dyadic-modulus}
+and~\ref{lem:anchored-supremum}), and it uses the form of the statistics of
+an indicator path with ties (Lemma~\ref{lem:implemented-indicator}). The
+chaining bound is standard in substance but is stated with
+explicit constants and an explicit measurability assertion, both of which
+are used in the proofs and in the formal verification
+(Section~\ref{sec:si-lean}), and is proved.
+
+\begin{lemma}[A finite-pattern Gaussian modulus]
+\label{lem:dyadic-modulus}
+Let $X=(X(t):t\in T)$ have sub-Gaussian increments with respect to a
+semimetric $\rho$, that is,
+$\E{e^{v\{X(s)-X(t)\}}}\le e^{v^2\rho(s,t)^2/2}$ for all $v\in\R$, and
+suppose $F:T\to[0,1]$ satisfies $\rho(s,t)^2\le|F(s)-F(t)|$.  If $T$ is
+finite then, for every integer $k\ge0$,
+\begin{equation}
+ \Pr\Bigl\{\sup_{\rho(s,t)\le2^{-k}}|X(s)-X(t)|>(96k+160)2^{-k}\Bigr\}
+ \le60\cdot2^{-k}.
+ \label{eq:dyadic-modulus}
+\end{equation}
+The same bound holds in outer probability when $T$ is countable, and on an
+arbitrary index set with finitely many patterns, where equal patterns give
+identical process values and zero $\rho$-distance.  In the latter case the
+modulus event is a finite union of measurable events when the coefficients
+and the covariance are measurable, so its conditional probability bound can
+be integrated.  The constants do not depend on the number of patterns.
+\end{lemma}
+
+\begin{proof}
+This is the finite-link chaining argument of
+\citet[Section~2.2]{vdVW} with explicit tail budgets.  For $j\ge0$
+partition $[0,1]$ into the $4^j$ intervals $[m4^{-j},(m+1)4^{-j})$,
+$0\le m<4^j$, and the point $\{1\}$; in each of these $4^j+1$ sets that
+meets $F(T)$ choose one index whose value of $F$ lies in it, let
+$T_j\subseteq T$ be the set of the chosen indices, and let $\pi_jt$ be the
+chosen index of the set that contains $F(t)$. Then $|T_j|\le4^j+1$ and
+$|F(t)-F(\pi_jt)|\le4^{-j}$, hence $\rho(t,\pi_jt)\le2^{-j}$. For finite
+$T$ and all large $j$ each of the sets contains at most one value of $F$,
+so that $F(\pi_jt)=F(t)$, $\rho(t,\pi_jt)=0$ and $X(\pi_jt)=X(t)$ almost
+surely.  There are at most $10\cdot16^j$ links
+$(\pi_{j+1}t,\pi_jt)$, each with variance proxy at most $4\cdot4^{-j}$.
+With $b_j=16(j+1)2^{-j}$, the sub-Gaussian tail bound and a union bound
+give
+$\Pr\{\max_t|X(\pi_{j+1}t)-X(\pi_jt)|>b_j\}\le20\cdot16^je^{-32(j+1)^2}
+ \le20\cdot2^{-j}$.
+Telescoping bounds every $|X(t)-X(\pi_kt)|$ by
+$a_k=\sum_{j\ge k}b_j=32(k+2)2^{-k}$ outside an event of probability at
+most $40\cdot2^{-k}$.  If $\rho(s,t)\le2^{-k}$ then
+$\rho(\pi_ks,\pi_kt)\le3\cdot2^{-k}$; there are at most
+$(4^k+1)^2\le10\cdot16^k$ such pairs of net points, with variance proxy at
+most $16\cdot4^{-k}$, so their maximum increment exceeds $2b_k$ with
+probability at most $20\cdot2^{-k}$.  The full increment is bounded by
+$2a_k+2b_k=(96k+160)2^{-k}$ on the intersection of the two good events.
+For countable $T$ the modulus event is the increasing union of its finite
+restrictions, each measurable; continuity from below of probability
+preserves the bound.  For finitely many patterns, select one representative of each
+attained pattern and apply the finite result.  For $\lambda=\infty$ and
+ordering values $y_1,\ldots,y_n$, the list $\{-1-\sum_i|y_i|,y_1,\ldots,y_n\}$
+represents every attained indicator pattern, including the empty one and
+all ties, which gives the measurability assertion.
+\end{proof}
+
+\begin{lemma}[Supremum of an anchored sub-Gaussian process]
+\label{lem:anchored-supremum}
+Let $X$, $\rho$ and $F$ be as in Lemma~\ref{lem:dyadic-modulus} with $T$
+countable or with finitely many patterns, and suppose $X(t_0)=0$ for some
+$t_0\in T$.  Then, for every integer $k\ge0$,
+$\Pro\{\sup_t|X(t)|>96k+160\}\le60\cdot2^{-k}$.
+\end{lemma}
+
+\begin{proof}
+Put $r=2^{-k}$ and apply Lemma~\ref{lem:dyadic-modulus} to $rX$, which has
+sub-Gaussian increments with respect to $r\rho\le\rho$ and satisfies
+$(r\rho)^2\le|F(s)-F(t)|$.  Since $\rho(t,t_0)\le1$ for every $t$, all
+pairs $(t,t_0)$ are at $r\rho$-distance at most $r$, and
+\eqref{eq:dyadic-modulus} gives
+$\Pro\{\sup_tr|X(t)|>(96k+160)r\}\le60r$.
+\end{proof}
+
+\begin{lemma}[Exact indicator statistics with ties]
+\label{lem:implemented-indicator}
+Let $n\ge1$, $u_1\le\cdots\le u_n$, $r_i\in\R$, and
+$w(t)=\sum_i r_i1\{u_i\le t\}$. Put
+$e(j)=\max\{i:u_i=u_j\}$ and $g_j=\sum_{i\le e(j)}r_i$.
+Then $g_j=w(u_j)$,
+\[
+ \sup_{t\in\R}|w(t)|=\max_j|g_j|,\qquad
+ \int w^2\,dQ_n=\frac1n\sum_jg_j^2
+ =\frac1n\sum_{v\in\{u_1,\ldots,u_n\}}
+       \#\{j:u_j=v\}\,w(v)^2,
+\]
+where $Q_n$ is the empirical distribution function of $u_1,\ldots,u_n$.
+The scalar KS and CvM statistics are invariant under a simultaneous
+permutation of orderings and marks; prefix evaluation uses their sorted
+order. In particular $K_n(w)=\Tks(w)$ for every indicator path $w$ with the
+ordering $\widehat{\bm y}_n^a$.
+\end{lemma}
+\begin{proof}
+Monotonicity gives $u_i\le u_j$ if and only if $i\le e(j)$, so
+$w(u_j)=g_j$. Between consecutive distinct orderings the path is constant,
+and it is zero before the first ordering; its values are therefore zero and
+the $g_j$, which gives the supremum. Each atom of $Q_n$ has its observed
+multiplicity divided by $n$. Permutation only reindexes finite sums, and
+$K_n(w)=\max_j|w(u_j)|$ when the $u_j$ are the fitted ordering values.
+\end{proof}
+
+\begin{lemma}[Quantile covering bound]
+\label{lem:covering}
+Let $F:\R\to[0,1]$ be nondecreasing, let $0<C<\infty$ and $\alpha>0$, and
+let $\rho$ be a semimetric on $\R$ with
+$\rho^2(s,t)\le C|F(t)-F(s)|^\alpha$ for all $s\le t$.  Then for every
+$\varepsilon>0$ the covering number of $\R$ by closed $\rho$-balls of
+radius $\varepsilon$ satisfies
+$N(\varepsilon,\R,\rho)\le1+(C/\varepsilon^2)^{1/\alpha}$.  In particular
+$(\R,\rho)$ is totally bounded.
+\end{lemma}
+
+The proof partitions $[0,1]$ into intervals of length $(\varepsilon^2/C)^{1/\alpha}$
+and picks one index in each occupied interval.
+
+\begin{lemma}[Finite Gaussian mixtures and covariance limits]
+\label{lem:finite-gaussian-limit}
+Let $C_n$, $C$ be measurable random positive semidefinite $d\times d$
+matrices on $(\Omega,\mathcal A,P)$ with $C_n\convP C$, and let
+$X_n\in\R^d$ have law $\int N(0,C_n(\omega))\,P(d\omega)$.  If
+$Z\sim N(0,I_d)$ is independent of $\omega$, then
+$X_n\wconv C(\omega)^{1/2}Z$.  For any kernel with measurable coordinates
+that is positive semidefinite almost surely on each finite index set, the
+mixed Gaussian finite-dimensional laws are consistent, and on every
+countable index set they are the finite-dimensional laws of a process on a
+probability space.
+\end{lemma}
+
+The proof uses the measurability and continuity of the square-root map on
+the positive semidefinite cone, the subsequence criterion for convergence
+in probability, and the Kolmogorov extension theorem.
+
+\begin{lemma}[Tight limits from finite laws and equicontinuity]
+\label{lem:constructed-functional}
+Let $(T,\rho)$ be a totally bounded semimetric space and let $X_n$ have
+bounded sample paths and measurable coordinates whose finite-dimensional
+distributions converge to a consistent family of laws.  Suppose that for
+every $\varepsilon,\eta>0$ some $\delta>0$ satisfies, eventually in $n$,
+\[
+ \Pro\{\exists s,t\in T:\rho(s,t)\le\delta,|X_n(s)-X_n(t)|>\varepsilon\}
+ <\eta.
+\]
+Then there is a Borel measurable tight random element $G$ of
+$\ell^\infty(T)$ with uniformly $\rho$-continuous paths and the prescribed
+finite-dimensional laws such that $X_n\wconv G$.
+\end{lemma}
+
+This is \citet[Theorems~1.5.4 and~1.5.7 and Addendum~1.5.8]{vdVW}.  The
+formal verification constructs $G$ explicitly on the compact completion of
+$(T,\rho)$ and transfers the modulus bounds by the portmanteau theorem and
+the Borel--Cantelli lemma.
+
+\begin{lemma}[Combining localized comparison geometries]
+\label{lem:localized-geometries}
+Let $\rho_k$, $k\ge1$, be deterministic semimetrics making $T$ totally
+bounded, and assume the bounded-path and finite-law hypotheses of
+Lemma~\ref{lem:constructed-functional}.  Suppose that for every
+$\varepsilon,\eta>0$ there are $k$ and $\delta>0$ such that, eventually in
+$n$,
+$\Pro\{\exists s,t\in T:\rho_k(s,t)\le\delta,|X_n(s)-X_n(t)|>\varepsilon\}
+ <\eta$.
+Then the conclusion of Lemma~\ref{lem:constructed-functional} holds, with
+a measurable tight limit having the prescribed finite-dimensional laws.
+\end{lemma}
+
+The proof pulls a metric of the compact product of the completions of
+$(T,\rho_k)$ back to $T$ and applies Lemma~\ref{lem:constructed-functional}
+in that single semimetric.
+
+\begin{lemma}[Finite approximation of tight bounded paths]
+\label{lem:tight-finite-approximation}
+Let $T$ be nonempty.  Every compact $K\subset\ell^\infty(T)$ admits, for
+every $\varepsilon>0$, a finite set $S\subset T$ and a map
+$\pi:T\to S$ with $\sup_{f\in K}\norm{f-f\circ\pi}_\infty\le\varepsilon$;
+hence every measurable tight bounded-path random element admits such
+finite approximations in probability, simultaneously for finitely many
+coefficient paths.  If $X_n\wconv Y$ with $Y$ measurable and tight, then
+for every $\varepsilon,\eta>0$ some such $\pi$ satisfies, eventually in
+$n$,
+\begin{equation}
+ \Pro\{\norm{X_n-X_n\circ\pi}_\infty>\varepsilon\}<\eta.
+ \label{eq:finite-approximation}
+\end{equation}
+Conversely, \eqref{eq:finite-approximation}, measurable coordinates and
+finite-dimensional convergence to a measurable tight $Y$ imply
+$X_n\wconv Y$.
+\end{lemma}
+
+The proof covers $K$ by finitely many balls, takes a finite net of the
+range of their centres, and uses the test function
+$\min\{1,\norm{x-x\circ\pi}_\infty/\varepsilon\}$ for the forward
+implication and \citet[Theorem~1.3.4]{vdVW} for the converse.
+
+\begin{lemma}[A uniform supremum bound for marked empirical processes]
+\label{lem:marked-supremum}
+Let $M_1,\ldots,M_m$ be random orderings independent of iid standard
+normal marks $\eta_1,\ldots,\eta_m$, and let
+$Z_m(x)=m^{-1/2}\sum_j\eta_j1\{M_j\le x\}$.  Then for every integer
+$k\ge0$, $\Pr\{\sup_x|Z_m(x)|>96k+160\}\le60\cdot2^{-k}$; consequently
+$\norm{Z_m}_\infty=O_p(1)$ uniformly in $m$, and so is
+$\norm{\widetilde Z_m}_\infty$ for
+$\widetilde Z_m(x)=m^{-1/2}\sum_j(\eta_j-\overline\eta_m)1\{M_j\le x\}$.
+\end{lemma}
+
+\begin{proof}
+Conditionally on the orderings, $Z_m$ is centered Gaussian with squared
+increment semimetric $|J_m(x)-J_m(y)|$, $J_m$ the empirical cdf of the
+$M_j$, and $Z_m(x_0)=0$ for $x_0$ below all observations.
+Lemma~\ref{lem:anchored-supremum} applies to the finitely many indicator
+patterns, whose measurable representatives are the observations and one
+point below their minimum, so the bound integrates over the orderings.
+Finally $\widetilde Z_m=Z_m-\sqrt m\,\overline\eta_mJ_m$ with
+$0\le J_m\le1$, and $\sqrt m\,\overline\eta_m=O_p(1)$ by Chebyshev's
+inequality; no independence between the two terms is needed.
+\end{proof}

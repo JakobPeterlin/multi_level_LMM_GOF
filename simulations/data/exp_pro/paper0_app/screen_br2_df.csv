@@ -1,0 +1,25 @@
+set,model,method,process,blocks,df,maxeig
+br2,"M3 subject slopes trial, len, freq",ML,O,7923,7506,NaN
+br2,"M3 subject slopes trial, len, freq",ML,O_Subject,7923,7506,NaN
+br2,"M3 subject slopes trial, len, freq",ML,O_Word,7869,7469,0.9991628042606449
+br2,M4 M3 + previous RTs,ML,O,7923,7503,NaN
+br2,M4 M3 + previous RTs,ML,O_Subject,7923,7503,NaN
+br2,M4 M3 + previous RTs,ML,O_Word,7923,7503,NaN
+br2,M5 M4 + PC1 slope,ML,O,7923,7445,NaN
+br2,M5 M4 + PC1 slope,ML,O_Subject,7923,7445,NaN
+br2,M5 M4 + PC1 slope,ML,O_Word,7923,7445,NaN
+br2,M6 M5 + word rs slope,ML,O,7923,7264,NaN
+br2,M6 M5 + word rs slope,ML,O_Word,7923,7264,NaN
+br2,M6 M5 + word rs slope,ML,O_Subject,7923,7264,NaN
+br2,D documented,ML,O,7923,7504,NaN
+br2,D documented,ML,O_Subject,7923,7504,NaN
+br2,D documented,ML,O_Word,7923,7504,NaN
+br2,M2 subject trial slope,ML,O,7923,7622,NaN
+br2,M2 subject trial slope,ML,O_Word,7869,7579,0.999999943285108
+br2,M2 subject trial slope,ML,O_Subject,7923,7622,NaN
+br2,M2p M2 + previous RTs,ML,O,7923,7619,NaN
+br2,M2p M2 + previous RTs,ML,O_Word,7923,7619,NaN
+br2,M2p M2 + previous RTs,ML,O_Subject,7923,7619,NaN
+br2,M1p M1 + previous RTs,ML,O,7923,7677,NaN
+br2,M1p M1 + previous RTs,ML,O_Word,7923,7677,NaN
+br2,M1p M1 + previous RTs,ML,O_Subject,7923,7677,NaN

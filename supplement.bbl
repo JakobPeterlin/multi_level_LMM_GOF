@@ -1,0 +1,86 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baayen(2008)]{BaayenBook2008}
+R.~H. Baayen.
+\newblock \emph{Analyzing Linguistic Data: A Practical Introduction to
+  Statistics using {R}}.
+\newblock Cambridge University Press, 2008.
+\newblock \doi{10.1017/CBO9780511801686}.
+
+\bibitem[Baayen and Shafaei-Bajestan(2025)]{languageR}
+R.~H. Baayen and E.~Shafaei-Bajestan.
+\newblock \emph{{languageR}: Data Sets and Functions with Analyzing Linguistic
+  Data: A Practical Introduction to Statistics}, 2025.
+\newblock {R} package version 1.6.
+
+\bibitem[{de Moura} and Ullrich(2021)]{Moura2021}
+L.~{de Moura} and S.~Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In A.~Platzer and G.~Sutcliffe, editors, \emph{Automated Deduction --
+  CADE 28}, volume 12699 of \emph{Lecture Notes in Computer Science}, pages
+  625--635, Cham, 2021. Springer.
+
+\bibitem[Jiang(2017)]{jiang2017}
+J.~Jiang.
+\newblock \emph{Asymptotic Analysis of Mixed Effects Models: Theory,
+  Applications, and Open Problems}.
+\newblock CRC Press, Boca Raton, 2017.
+
+\bibitem[Kosorok(2008)]{kosorokBook}
+M.~R. Kosorok.
+\newblock \emph{Introduction to Empirical Processes and Semiparametric
+  Inference}.
+\newblock Springer, New York, 2008.
+
+\bibitem[Peterlin et~al.(2023)Peterlin, Kej{\v z}ar, and Blagus]{LMMpaper}
+J.~Peterlin, N.~Kej{\v z}ar, and R.~Blagus.
+\newblock Correct specification of design matrices in linear mixed effects
+  models: tests with graphical representation.
+\newblock \emph{TEST}, 32\penalty0 (1):\penalty0 184--210, 2023.
+\newblock \doi{10.1007/s11749-022-00830-1}.
+
+\bibitem[Ramsey(1969)]{Ramsey1969}
+J.~B. Ramsey.
+\newblock Tests for specification errors in classical linear least-squares
+  regression analysis.
+\newblock \emph{Journal of the Royal Statistical Society, Series B},
+  31\penalty0 (2):\penalty0 350--371, 1969.
+\newblock \doi{10.1111/j.2517-6161.1969.tb00796.x}.
+
+\bibitem[Robinson(1991)]{Robinson91}
+G.~K. Robinson.
+\newblock That {BLUP} is a good thing: the estimation of random effects.
+\newblock \emph{Statistical Science}, 6:\penalty0 15--32, 1991.
+
+\bibitem[Stram and Lee(1994)]{StramLee1994}
+D.~O. Stram and J.~W. Lee.
+\newblock Variance components testing in the longitudinal mixed effects model.
+\newblock \emph{Biometrics}, 50\penalty0 (4):\penalty0 1171--1177, 1994.
+\newblock \doi{10.2307/2533455}.
+
+\bibitem[{The mathlib Community}(2020)]{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs}, pages 367--381, New York, 2020. ACM.
+
+\bibitem[Tsirel'son(1976)]{Tsirelson76}
+B.~S. Tsirel'son.
+\newblock The density of the distribution of the maximum of a {Gaussian}
+  process.
+\newblock \emph{Theory of Probability and its Applications}, 20\penalty0
+  (4):\penalty0 847--856, 1976.
+\newblock \doi{10.1137/1120092}.
+
+\bibitem[van~der Vaart and Wellner(1996)]{vdVW}
+A.~W. van~der Vaart and J.~A. Wellner.
+\newblock \emph{Weak Convergence and Empirical Processes: With Applications to
+  Statistics}.
+\newblock Springer, New York, 1996.
+
+\end{thebibliography}

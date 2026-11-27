@@ -1,0 +1,157 @@
+\section{The fixed-prediction process under independent errors}
+\label{sec:fixed-order}
+
+For the fixed-prediction ordering write
+$x_i^{\mathsf T}\beta=\beta_0+\tilde x_i^{\mathsf T}\gamma$, where
+$\tilde x_i$ is the design row without its intercept entry and $\gamma$
+collects the slopes, and measure thresholds from the intercept: $t$ below
+corresponds to $\beta_0+t$ for the oracle process and to
+$\widehat\beta_0+t$ for the primary process. Subtracting the intercept from
+the predictions and from the thresholds changes no weight on the fitted
+grid. It therefore changes neither statistic, no rank and not the central
+range used for the relative scales, and the intercept needs no rate of
+convergence. If the model has no intercept, use the ordering as fitted. Set
+$w_{\lambda,\gamma,i}(t)=\sigma_\lambda(\tilde x_i^{\mathsf T}\gamma-t)$ and
+$c_{\lambda,\gamma}(t)=\bm Rw_{\lambda,\gamma}(t)$. For a fixed design,
+the oracle process for $O_\varnothing$ has the representation
+\begin{equation}
+ W_{n,\lambda}(t)=
+ \frac{1}{\sqrt n}\sum_i c_{\lambda,\gamma,i}(t)\,\epsilon_i/\sigma,
+ \qquad
+ K_{jk,n}(s,t)=n^{-1}c_{\lambda_j,\gamma}(s)^{\mathsf T}
+                         c_{\lambda_k,\gamma}(t).
+ \label{eq:fixed-kernel}
+\end{equation}
+This follows from $\bm R\bm y=\bm R\bm\epsilon$ and symmetry of $\bm R$.
+The errors in the sum are independent even if every pair of subjects shares
+an item. Thus the mean of the oracle process is zero and its covariance is
+$K_{jk,n}$ for any independent centred errors with common variance
+$\sigma^2$. The primary process uses estimated weights and the residual
+standard deviation $\widetilde\sigma$.
+
+\begin{theorem}[Fixed-prediction paths and fresh draws]
+\label{thm:fixed-path}
+Condition on a sequence of designs. Suppose the observation errors are
+independent, centred, independent of the random effects, with variance
+$\sigma^2>0$ and uniformly bounded fourth moments. Suppose $r\to\infty$,
+$p$ is fixed, the design rows $\bm x_i$ are uniformly bounded and
+$\|\widehat\gamma-\gamma\|=o_p(n^{-1/6})$.
+Take a fixed finite collection of $J$ smooth scales, each either a positive
+constant or $c/I_n$ with $c>0$ and $I_n$ the central 90\% range of the
+fitted fixed predictions. For an oracle relative scale use $c/I_n^0$,
+where $I_n^0$ is the corresponding range of the oracle predictions.
+Assume $I_n^0$ is bounded away from zero. On a fixed compact interval $T$
+that contains the oracle predictions and, with probability tending to one,
+the fitted predictions, both measured from their intercepts, suppose
+\begin{equation}
+ \max_{j,i}\sup_{t\in T}|c_{\lambda_j,\gamma,i}(t)|/\sqrt n\longrightarrow0,
+ \qquad K_{jk,n}(s,t)\longrightarrow K_{jk}(s,t)
+ \quad(s,t\in T).
+ \label{eq:fixed-diffuse}
+\end{equation}
+Then the oracle and primary paths, measured from their intercepts, converge
+jointly over the scales in $C(T)^J$ to the same centred Gaussian process
+with kernel $K$, and their supremum-norm difference tends to zero in
+probability. Given the data, the secondary paths \eqref{eq:secondary-main}
+from fresh draws converge in law to this process, in probability, for any
+iid law of the draws with mean zero and variance one, independent of the
+data.
+\end{theorem}
+
+In particular Gaussian draws, random signs and standardised asymmetric
+two-point draws all give the same limit. The first condition in
+\eqref{eq:fixed-diffuse} asks that no single error carries a nonvanishing
+share of a path; we then call the projected coefficients \emph{diffuse}. A
+bounded maximum absolute row sum of $\bm R$ suffices. The assertion is
+about the distribution under repeated samples at the given design.
+Conditioning additionally on the fitted ordering of a non-Gaussian sample
+would require another argument.
+
+\paragraph{From paths to the tests.}
+For root CvM assume that the empirical probability measure of the fitted
+grid, measured from the intercept, converges weakly to $Q$ on $T$. The
+limiting statistic for column $j$ is $(\int G_j^2\,dQ)^{1/2}$, where $G$ is
+the limit process. For KS assume that the grid converges in Hausdorff
+distance to a compact $D\subseteq T$. Its limit is $\sup_{t\in D}|G_j(t)|$.
+Here the limits $Q,D$ are fixed given the design. If each chosen statistic
+has a continuous limiting distribution, the primary row and any fixed
+number $B$ of secondary rows converge jointly to independent copies of the
+same row. A single-column test therefore has limiting rejection
+probability $\lfloor\alpha(B+1)\rfloor/(B+1)$. The minimum-$p$ rule over
+the scales has the bounds of Proposition~\ref{prop:finite-rank-main} up to
+$o(1)$. For $B_n\to\infty$ the minimum-$p$ value converges to the uniform
+law by Supplementary Proposition~\ref{S-prop:joint-statistic-ranks}. These
+conclusions allow perfect dependence between columns. The proof, including
+the replacement of the fitted weights, is in
+Section~\ref{S-sec:si-fixed-path}.
+
+\subsection{Two balanced designs in which the conditions hold}
+\label{sec:balanced}
+In two designs the conditions of Theorem~\ref{thm:fixed-path} can be
+checked directly, and its conclusions for the tests hold with
+\emph{indicator weights as well as relative smooth scales}. In the
+\emph{nested design} each subject in a centre is observed once at each of
+$d\ge3$ distinct fixed values $x_1,\ldots,x_d$, for example at $d$
+visits. In the \emph{crossed design} every subject meets every item at
+the same $d$ values. The model has centre and subject intercepts, or
+subject and item intercepts, and the fixed prediction
+$\beta_0+\beta_1x$ with $\beta_1>0$. The $d$ observations of one
+subject, or of one subject--item pair, form a \emph{profile}; there are
+$m$ profiles.
+
+Two facts give the result. First, the projection acts within profiles. A
+weight depends on an observation only through its value of $x$, so a
+weight vector repeats one $f\in\R^d$ in every profile, and $\bm R$ maps
+it to the repeated copies of $P_df$, where $P_d$ projects off the
+intercept and $x$ in $\R^d$. Indeed, these copies sum to zero within
+every profile, where every intercept column is constant, and are
+orthogonal to $x$, and the removed component is in $\col(\bm X)$. Hence
+each projected coefficient is bounded, and the kernel on the grid is
+$d^{-1}(P_df_s)^{\mathsf T}P_df_t$ for every $m$.
+
+Second, the fitted ordering is the ordering by $x$. After centring $x$,
+the intercept columns are orthogonal to it, so the slope estimator at any
+feasible working covariance equals
+$\beta_1+\sum_ix_i\epsilon_i/\sum_ix_i^2$ and has the true sign with
+probability tending to one as $m\to\infty$. On that event the ranks of
+the ordering values are the ranks of $x$. The fitted intercept shifts all
+ordering values alike and changes no weight, and at relative scales the
+slope cancels between the fitted differences and their central range.
+The weights on the grid are then deterministic, so the central limit
+theorem applies with fixed coefficients. The conclusions on the
+fitted grid follow when the central range of the $x_k$ is positive and
+the statistic has a nondegenerate limit. The residual rank $r$ is
+$md-m-1$ in the nested design and $dm_1m_2-m_1-m_2$ for $m_1$ subjects
+and $m_2$ items in the crossed design.
+Section~\ref{S-sec:si-fixed-path} gives the corresponding proof for unit
+multipliers.
+
+Elsewhere the conditions remain assumptions.
+Theorem~\ref{thm:fixed-path} imposes no convergence rate on the
+intercept, which matters with a fixed number of centres, whose realised
+mean effect does not average out, and its slope rate is mild: an error of
+order $n^{-1/4}$, as with random slopes on crossed factors, still meets
+it. For a particular ML or REML fit the slope rate and the kernel and
+grid conditions remain to be verified; the argument above does not cover
+the two-covariate simulations of Section~\ref{sec:sim-power}.
+
+\paragraph{Indicator weights.}
+With indicator weights, a change in slope can move observations across a
+threshold, which the balanced designs exclude once the fitted slope has
+the true sign. For a multivariable ordering, Section~\ref{S-sec:si-indicator-order} gives a
+sufficient condition in terms of the number of observations near a
+threshold, under sub-Gaussian errors. Theorem~\ref{thm:fixed-path} by
+itself gives no guarantee for indicator weights.
+
+\paragraph{What a rejection means.}
+If the random-effect covariance is wrong inside the fitted span,
+$\bm R\bm Z=0$ still removes the entire random contribution, and
+Theorem~\ref{thm:fixed-path} continues to hold under its condition on the
+fit. An omitted random coefficient with design outside that span changes
+the covariance of the marks to $\bm R\bm\Omega\bm R$, where $\bm\Omega$ is
+the actual response covariance. At a fixed ordering the mean path can
+still be zero. A single estimate of residual variance cannot generally
+reproduce the resulting kernel across thresholds.
+Section~\ref{sec:unit-reference} uses an omitted curvature that is specific
+to each subject--item pair, in profiles of three points, to show when a
+construction can recover the variance of the path.
