@@ -6,7 +6,7 @@ This repository holds the sources of the paper and of its Supplementary Informat
 
 The paper studies cumulative residual tests for linear mixed models with nested or crossed random effects. Residuals are projected off all fixed and random design columns and summed in the order of a fitted prediction, and the path is compared with paths simulated under the model. The paper gives the conditions under which fresh draws, Gaussian draws and unit multipliers calibrate the Kolmogorov–Smirnov and Cramér–von Mises tests, examines them in simulations with nested and crossed factors, and applies them to crossed lexical-decision data.
 
-The exact rotation test, which is the benchmark for Gaussian draws in this paper, is the subject of the companion paper, "Exact conditional calibration of residual processes in linear mixed models", whose repository is <https://github.com/JakobPeterlin/exact_LMM_GOF>.
+The exact rotation test, which is the benchmark for Gaussian draws in this paper, is the subject of the companion paper, "Exact conditional calibration of residual processes in linear mixed models" ([arXiv:2611.40832](https://arxiv.org/abs/2611.40832)), whose repository is <https://github.com/JakobPeterlin/exact_LMM_GOF>.
 
 ## Layout
 
@@ -59,9 +59,7 @@ The lexical decision data `lexdec` are distributed in the R package `languageR`,
 
 ## How to cite
 
-Peterlin, J. (2026). *Asymptotic calibration of projected residual processes in multilevel linear mixed models*. Preprint. Code and Lean proofs: <https://github.com/JakobPeterlin/multi_level_LMM_GOF>.
-
-The identifier of the preprint will be added here when it is assigned.
+Peterlin, J. (2026). *Asymptotic calibration of projected residual processes in multilevel linear mixed models*. arXiv:2611.40802. <https://arxiv.org/abs/2611.40802>. Code and Lean proofs: <https://github.com/JakobPeterlin/multi_level_LMM_GOF>.
 
 ## Licence
 
